@@ -1,0 +1,1002 @@
+{
+  "API-2500.attack": {
+    "cc": 20,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "attack"
+  },
+  "API-2500.attack_0_03": {
+    "cc": 21,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "attack_0_03"
+  },
+  "API-2500.attack_0_1": {
+    "cc": 22,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "attack_0_1"
+  },
+  "API-2500.attack_0_3": {
+    "cc": 23,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "attack_0_3"
+  },
+  "API-2500.attack_1": {
+    "cc": 24,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "attack_1"
+  },
+  "API-2500.attack_3": {
+    "cc": 25,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "attack_3"
+  },
+  "API-2500.attack_10": {
+    "cc": 26,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "attack_10"
+  },
+  "API-2500.attack_30": {
+    "cc": 27,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "attack_30"
+  },
+  "API-2500.ratio": {
+    "cc": 28,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "ratio"
+  },
+  "API-2500.ratio_1_5": {
+    "cc": 29,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "ratio_1_5"
+  },
+  "API-2500.ratio_2": {
+    "cc": 30,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "ratio_2"
+  },
+  "API-2500.ratio_3": {
+    "cc": 31,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "ratio_3"
+  },
+  "API-2500.ratio_4": {
+    "cc": 32,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "ratio_4"
+  },
+  "API-2500.ratio_6": {
+    "cc": 33,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "ratio_6"
+  },
+  "API-2500.ratio_10": {
+    "cc": 34,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "ratio_10"
+  },
+  "API-2500.ratio_inf": {
+    "cc": 35,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "ratio_inf"
+  },
+  "API-2500.release": {
+    "cc": 36,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "release"
+  },
+  "API-2500.release_0_05": {
+    "cc": 37,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "release_0_05"
+  },
+  "API-2500.release_0_1": {
+    "cc": 38,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "release_0_1"
+  },
+  "API-2500.release_0_2": {
+    "cc": 39,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "release_0_2"
+  },
+  "API-2500.release_0_5": {
+    "cc": 40,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "release_0_5"
+  },
+  "API-2500.release_1": {
+    "cc": 41,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "release_1"
+  },
+  "API-2500.release_2": {
+    "cc": 42,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "release_2"
+  },
+  "API-2500.release_last": {
+    "cc": 43,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "release_last"
+  },
+  "API-2500.release_variable": {
+    "cc": 44,
+    "range": [
+      0.05,
+      3.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "release_variable"
+  },
+  "API-2500.mix": {
+    "cc": 45,
+    "range": [
+      0.0,
+      100.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "mix"
+  },
+  "API-2500.thresh": {
+    "cc": 46,
+    "range": [
+      10.0,
+      11.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "thresh"
+  },
+  "API-2500.kneehard": {
+    "cc": 47,
+    "range": [
+      0.0,
+      2.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "kneehard"
+  },
+  "API-2500.kneemed": {
+    "cc": 48,
+    "range": [
+      0.0,
+      2.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "kneemed"
+  },
+  "API-2500.kneesoft": {
+    "cc": 49,
+    "range": [
+      0.0,
+      2.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "kneesoft"
+  },
+  "API-2500.knee": {
+    "cc": 50,
+    "range": [
+      0.0,
+      2.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "knee"
+  },
+  "API-2500.thrustloud": {
+    "cc": 51,
+    "range": [
+      0.0,
+      2.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "thrustloud"
+  },
+  "API-2500.thrustmed": {
+    "cc": 52,
+    "range": [
+      0.0,
+      2.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "thrustmed"
+  },
+  "API-2500.thrustnorm": {
+    "cc": 53,
+    "range": [
+      0.0,
+      2.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "thrustnorm"
+  },
+  "API-2500.thrust": {
+    "cc": 54,
+    "range": [
+      0.0,
+      2.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "thrust"
+  },
+  "API-2500.typenew": {
+    "cc": 55,
+    "range": [
+      0.0,
+      1.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "typenew"
+  },
+  "API-2500.typeold": {
+    "cc": 56,
+    "range": [
+      0.0,
+      1.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "typeold"
+  },
+  "API-2500.type": {
+    "cc": 57,
+    "range": [
+      0.0,
+      1.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "type"
+  },
+  "API-2500.link_shape": {
+    "cc": 58,
+    "range": [
+      0.0,
+      3.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "link_shape"
+  },
+  "API-2500.shapehp": {
+    "cc": 59,
+    "range": [
+      0.0,
+      3.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "shapehp"
+  },
+  "API-2500.shapelp": {
+    "cc": 60,
+    "range": [
+      0.0,
+      3.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "shapelp"
+  },
+  "API-2500.l_r_link": {
+    "cc": 61,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "l_r_link"
+  },
+  "API-2500.link_ind": {
+    "cc": 62,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "link_ind"
+  },
+  "API-2500.link_50": {
+    "cc": 63,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "link_50"
+  },
+  "API-2500.link_60": {
+    "cc": 64,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "link_60"
+  },
+  "API-2500.link_70": {
+    "cc": 65,
+    "range": [
+      0.0,
+      6.0
+    ],
+    "type": "continuous",
+    "plugin": "API-2500",
+    "parameter": "link_70"
+  },
+  "API-550.high_gain": {
+    "cc": 66,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain"
+  },
+  "API-550.high_gain_12": {
+    "cc": 67,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_12"
+  },
+  "API-550.high_gain_9": {
+    "cc": 68,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_9"
+  },
+  "API-550.high_gain_6": {
+    "cc": 69,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_6"
+  },
+  "API-550.high_gain_4": {
+    "cc": 70,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_4"
+  },
+  "API-550.high_gain_2": {
+    "cc": 71,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_2"
+  },
+  "API-550.high_gain_0": {
+    "cc": 72,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_0"
+  },
+  "API-550.param_hf_gain": {
+    "cc": 73,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "param_hf_gain"
+  },
+  "API-550.high_gain_4_2": {
+    "cc": 74,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_4_2"
+  },
+  "API-550.high_gain_6_2": {
+    "cc": 75,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_6_2"
+  },
+  "API-550.high_gain_9_2": {
+    "cc": 76,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_9_2"
+  },
+  "API-550.high_gain_12_2": {
+    "cc": 77,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_12_2"
+  },
+  "API-550.mid_gain": {
+    "cc": 78,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain"
+  },
+  "API-550.mid_gain_12": {
+    "cc": 79,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain_12"
+  },
+  "API-550.mid_gain_9": {
+    "cc": 80,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain_9"
+  },
+  "API-550.mid_gain_6": {
+    "cc": 81,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain_6"
+  },
+  "API-550.mid_gain_4": {
+    "cc": 82,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain_4"
+  },
+  "API-550.mid_gain_2": {
+    "cc": 83,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain_2"
+  },
+  "API-550.mid_gain_0": {
+    "cc": 84,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain_0"
+  },
+  "API-550.param_mf_gain": {
+    "cc": 85,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "param_mf_gain"
+  },
+  "API-550.mid_gain_4_2": {
+    "cc": 86,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain_4_2"
+  },
+  "API-550.mid_gain_6_2": {
+    "cc": 87,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain_6_2"
+  },
+  "API-550.mid_gain_9_2": {
+    "cc": 88,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain_9_2"
+  },
+  "API-550.mid_gain_12_2": {
+    "cc": 89,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "mid_gain_12_2"
+  },
+  "API-550.low_gain": {
+    "cc": 90,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain"
+  },
+  "API-550.low_gain_12": {
+    "cc": 91,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain_12"
+  },
+  "API-550.low_gain_9": {
+    "cc": 92,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain_9"
+  },
+  "API-550.low_gain_6": {
+    "cc": 93,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain_6"
+  },
+  "API-550.low_gain_4": {
+    "cc": 94,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain_4"
+  },
+  "API-550.low_gain_2": {
+    "cc": 95,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain_2"
+  },
+  "API-550.low_gain_0": {
+    "cc": 96,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain_0"
+  },
+  "API-550.param_lf_gain": {
+    "cc": 97,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "param_lf_gain"
+  },
+  "API-550.low_gain_4_2": {
+    "cc": 98,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain_4_2"
+  },
+  "API-550.low_gain_6_2": {
+    "cc": 99,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain_6_2"
+  },
+  "API-550.low_gain_9_2": {
+    "cc": 100,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain_9_2"
+  },
+  "API-550.low_gain_12_2": {
+    "cc": 101,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "low_gain_12_2"
+  },
+  "API-550.high_gain_3": {
+    "cc": 102,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_3"
+  },
+  "API-550.high_gain_12_3": {
+    "cc": 103,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_12_3"
+  },
+  "API-550.high_gain_9_3": {
+    "cc": 104,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_9_3"
+  },
+  "API-550.high_gain_6_3": {
+    "cc": 105,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_6_3"
+  },
+  "API-550.high_gain_4_3": {
+    "cc": 106,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_4_3"
+  },
+  "API-550.high_gain_2_2": {
+    "cc": 107,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_2_2"
+  },
+  "API-550.high_gain_0_2": {
+    "cc": 108,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_0_2"
+  },
+  "API-550.high_gain_2_3": {
+    "cc": 109,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_2_3"
+  },
+  "API-550.high_gain_4_4": {
+    "cc": 110,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_4_4"
+  },
+  "API-550.high_gain_6_4": {
+    "cc": 111,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_6_4"
+  },
+  "API-550.high_gain_9_4": {
+    "cc": 112,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_9_4"
+  },
+  "API-550.high_gain_12_4": {
+    "cc": 113,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_gain_12_4"
+  },
+  "API-550.high_mid_gain": {
+    "cc": 114,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_mid_gain"
+  },
+  "API-550.high_mid_gain_12": {
+    "cc": 115,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_mid_gain_12"
+  },
+  "API-550.high_mid_gain_9": {
+    "cc": 116,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_mid_gain_9"
+  },
+  "API-550.high_mid_gain_6": {
+    "cc": 117,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_mid_gain_6"
+  },
+  "API-550.high_mid_gain_4": {
+    "cc": 118,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_mid_gain_4"
+  },
+  "API-550.high_mid_gain_2": {
+    "cc": 119,
+    "range": [
+      0.0,
+      10.0
+    ],
+    "type": "continuous",
+    "plugin": "API-550",
+    "parameter": "high_mid_gain_2"
+  }
+}

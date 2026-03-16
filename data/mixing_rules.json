@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "description": "First-pass heuristic rules for FORTRESS mix decisions. These feed the future decision engine rather than driving direct automation today.",
+  "rules": [
+    {
+      "id": "select_sonic_anchor_lead_vocal",
+      "priority": 100,
+      "when": {
+        "required_roles": [
+          "lead_vocal"
+        ]
+      },
+      "goal": "Choose the lead vocal as the primary emotional anchor when present.",
+      "recommendations": [
+        {
+          "target_role": "lead_vocal",
+          "plugin": "CLA-2A",
+          "type": "leveling",
+          "reason": "smooth front-focused vocal control"
+        },
+        {
+          "target_role": "lead_vocal",
+          "plugin": "Renaissance Vox",
+          "type": "fast_control",
+          "reason": "rapid intelligibility management"
+        }
+      ],
+      "review_checks": [
+        "vocal_intelligibility_above_mix",
+        "vocal_depth_is_front"
+      ]
+    },
+    {
+      "id": "kick_bass_low_end_masking",
+      "priority": 98,
+      "when": {
+        "track_pair_roles": [
+          "kick",
+          "bass"
+        ],
+        "masking_score_min": 0.35,
+        "conflict_band_hz": [
+          45,
+          90
+        ]
+      },
+      "goal": "Create a low-end pocket without broadband pumping.",
+      "recommendations": [
+        {
+          "target_role": "bass",
+          "plugin": "F6",
+          "type": "dynamic_eq_sidechain",
+          "reason": "notch only the clashing kick band on demand"
+        }
+      ],
+      "review_checks": [
+        "kick_transient_remains_clear",
+        "bass_weight_remains_intact"
+      ]
+    },
+    {
+      "id": "kick_808_priority_split",
+      "priority": 96,
+      "when": {
+        "track_pair_roles": [
+          "kick",
+          "808"
+        ],
+        "masking_score_min": 0.32,
+        "conflict_band_hz": [
+          35,
+          80
+        ]
+      },
+      "goal": "Separate kick attack from 808 sustain in trap and related genres.",
+      "recommendations": [
+        {
+          "target_role": "808",
+          "plugin": "F6",
+          "type": "dynamic_eq_sidechain",
+          "reason": "dip the kick fundamental region only when needed"
+        },
+        {
+          "target_role": "kick",
+          "plugin": "API-2500",
+          "type": "envelope_control",
+          "reason": "shape punch if attack is too soft after carving"
+        }
+      ],
+      "review_checks": [
+        "low_end_is_clear_in_mono",
+        "808_note_definition_is_preserved"
+      ]
+    },
+    {
+      "id": "lead_vocal_front_position",
+      "priority": 95,
+      "when": {
+        "required_roles": [
+          "lead_vocal"
+        ],
+        "max_depth_target": "front_mid"
+      },
+      "goal": "Keep the lead vocal at the front of the soundstage.",
+      "recommendations": [
+        {
+          "target_role": "lead_vocal",
+          "plugin": "CLA-2A",
+          "type": "leveling",
+          "reason": "retain smooth density without flattening the vocal"
+        },
+        {
+          "target_role": "lead_vocal",
+          "plugin": "REQ",
+          "type": "tone_shape",
+          "reason": "broad presence shaping when intelligibility lags"
+        }
+      ],
+      "review_checks": [
+        "reverb_send_not_overpowering_vocal",
+        "vocal_presence_band_not_masked"
+      ]
+    },
+    {
+      "id": "background_depth_push",
+      "priority": 82,
+      "when": {
+        "required_roles": [
+          "backing_vocal",
+          "pads"
+        ]
+      },
+      "goal": "Push support layers behind the anchor without erasing them.",
+      "recommendations": [
+        {
+          "target_role": "backing_vocal",
+          "plugin": "Abbey Road Chambers",
+          "type": "depth_send",
+          "reason": "dark, glued chamber depth"
+        },
+        {
+          "target_role": "pads",
+          "plugin": "H-Reverb",
+          "type": "depth_design",
+          "reason": "tempo-aware long-tail depth"
+        }
+      ],
+      "review_checks": [
+        "support_layers_do_not_compete_with_anchor",
+        "rear_layers_are_darker_than_front_layers"
+      ]
+    },
+    {
+      "id": "snare_front_snap",
+      "priority": 88,
+      "when": {
+        "required_roles": [
+          "snare"
+        ],
+        "transient_density_min": 0.5
+      },
+      "goal": "Bring the snare forward when it lacks crack or urgency.",
+      "recommendations": [
+        {
+          "target_role": "snare",
+          "plugin": "CLA-76",
+          "type": "character_compression",
+          "reason": "fast FET grip for snap"
+        }
+      ],
+      "review_checks": [
+        "snare_attack_not_smearing_transients",
+        "snare_still_supports_vocal"
+      ]
+    },
+    {
+      "id": "drum_bus_glue",
+      "priority": 84,
+      "when": {
+        "required_roles": [
+          "drum_bus"
+        ],
+        "crest_factor_min_db": 8.0
+      },
+      "goal": "Add cohesion and forward motion to the drum bus.",
+      "recommendations": [
+        {
+          "target_role": "drum_bus",
+          "plugin": "API-2500",
+          "type": "bus_compression",
+          "reason": "glue and punch without killing attack"
+        },
+        {
+          "target_role": "drum_bus",
+          "plugin": "J37",
+          "type": "harmonic_glue",
+          "reason": "soften edges and add tape density"
+        }
+      ],
+      "review_checks": [
+        "drums_still_breathe",
+        "kick_and_snare_transients_survive"
+      ]
+    },
+    {
+      "id": "support_width_control",
+      "priority": 78,
+      "when": {
+        "required_roles": [
+          "pads",
+          "keys",
+          "guitar"
+        ]
+      },
+      "goal": "Widen support elements while protecting the mono center.",
+      "recommendations": [
+        {
+          "target_role": "pads",
+          "plugin": "S1",
+          "type": "stereo_imaging",
+          "reason": "push supporting textures outward"
+        }
+      ],
+      "review_checks": [
+        "mono_correlation_above_zero",
+        "lead_elements_remain_centered"
+      ]
+    },
+    {
+      "id": "phase_before_width",
+      "priority": 92,
+      "when": {
+        "mono_correlation_max": 0.1,
+        "applicable_roles": [
+          "drum_bus",
+          "guitar",
+          "mix_bus"
+        ]
+      },
+      "goal": "Fix phase alignment before widening or enhancement.",
+      "recommendations": [
+        {
+          "target_role": "drum_bus",
+          "plugin": "InPhase",
+          "type": "phase_alignment",
+          "reason": "recover center and low-end focus before any imaging"
+        }
+      ],
+      "review_checks": [
+        "center_energy_recovers_after_alignment",
+        "width_changes_applied_only_after_phase_fix"
+      ]
+    },
+    {
+      "id": "master_bus_loudness_guardrail",
+      "priority": 97,
+      "when": {
+        "required_roles": [
+          "mix_bus"
+        ]
+      },
+      "goal": "Reach delivery loudness without crushing dynamics.",
+      "recommendations": [
+        {
+          "target_role": "mix_bus",
+          "plugin": "WLM",
+          "type": "metering",
+          "reason": "measure loudness and short-term behavior"
+        },
+        {
+          "target_role": "mix_bus",
+          "plugin": "L2",
+          "type": "final_limiting",
+          "reason": "apply only the last stage of peak control"
+        }
+      ],
+      "review_checks": [
+        "crest_factor_not_collapsed",
+        "integrated_loudness_matches_release_target"
+      ]
+    },
+    {
+      "id": "channel_strip_before_specialists",
+      "priority": 70,
+      "when": {
+        "applicable_roles": [
+          "lead_vocal",
+          "bass",
+          "guitar",
+          "keys",
+          "snare"
+        ]
+      },
+      "goal": "Start with broad corrective moves before specialist color tools.",
+      "recommendations": [
+        {
+          "target_role": "lead_vocal",
+          "plugin": "Scheps Omni Channel",
+          "type": "channel_strip",
+          "reason": "solve filtering, tone, compression, and de-essing in one place"
+        },
+        {
+          "target_role": "guitar",
+          "plugin": "SSL EV2 Channel",
+          "type": "channel_strip",
+          "reason": "broad musical shaping with fast workflow"
+        }
+      ],
+      "review_checks": [
+        "major_problems_removed_before_color_plugins",
+        "gain_staging_still_has_headroom"
+      ]
+    }
+  ]
+}

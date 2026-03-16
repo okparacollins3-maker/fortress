@@ -1,0 +1,502 @@
+{
+  "run_id": "overnight_20260316_091349",
+  "started": "2026-03-16T08:13:49+00:00",
+  "finished": "2026-03-16T08:26:05+00:00",
+  "total_plugins": 3,
+  "plugins_attempted": 3,
+  "plugins_passed": 0,
+  "plugins_partial": 3,
+  "plugins_failed": 0,
+  "plugins_skipped": 0,
+  "total_steps_run": 33,
+  "total_steps_passed": 3,
+  "total_steps_failed": 3,
+  "total_steps_unsupported": 27,
+  "total_harness_failures": 3,
+  "total_plugin_failures": 0,
+  "logic_crashes": 4,
+  "passes": 1,
+  "dry_run": false,
+  "track": 1,
+  "session_size": 5,
+  "max_minutes": null,
+  "interrupted": false,
+  "stop_reason": "completed",
+  "plugins_selected": [
+    "Abbey Road Chambers",
+    "Abbey Road RS124",
+    "Abbey Road Saturator"
+  ],
+  "plugin_results": [
+    {
+      "plugin_name": "Abbey Road Chambers",
+      "priority_tier": "tier_1_critical",
+      "host_kind": "standard_fx",
+      "theory_context": {
+        "plugin": "Abbey Road Chambers",
+        "mixing_role": "Pad",
+        "gibson_coordinates": {
+          "x": 3,
+          "y": -10,
+          "z": -10
+        },
+        "owsinski_use_case": "vintage depth, front to back contrast, glued space",
+        "sonic_signature": "Vintage and deep",
+        "manual_trusted": true
+      },
+      "started": "2026-03-16T08:14:10+00:00",
+      "steps": [
+        {
+          "step": "cold_insert",
+          "status": "failed",
+          "duration_ms": 52653,
+          "detail": "",
+          "error": "no_mixer",
+          "failure_kind": "harness",
+          "metadata": {
+            "success": false,
+            "plugin": "Abbey Road Chambers",
+            "slot": 0,
+            "track_index": 0,
+            "slot_kind": "audio_fx",
+            "error": "no_mixer",
+            "retry_attempts": 2
+          }
+        },
+        {
+          "step": "window_open",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "parameter_sweep",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "rapid_fire",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "boundary_probe",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "reopen_stress",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "bypass_toggle",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "slot_change",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "multi_instance",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "remove_reinsert",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "logic_health",
+          "status": "passed",
+          "duration_ms": 624,
+          "detail": "alive=True windows=2 tracks=ok",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        }
+      ],
+      "finished": "2026-03-16T08:17:55+00:00",
+      "total_ms": 225000,
+      "logic_crashed": true,
+      "recovered": true,
+      "skip_reason": "cold_insert_harness_failure",
+      "failure_lesson_id": null
+    },
+    {
+      "plugin_name": "Abbey Road RS124",
+      "priority_tier": "tier_1_critical",
+      "host_kind": "standard_fx",
+      "theory_context": {
+        "plugin": "Abbey Road RS124",
+        "mixing_role": "Foundation",
+        "gibson_coordinates": {
+          "x": 1,
+          "y": -5,
+          "z": 10
+        },
+        "owsinski_use_case": "vintage glue, thickening, smooth tube control",
+        "sonic_signature": "Vintage thickening with assertive tube compression",
+        "manual_trusted": true
+      },
+      "started": "2026-03-16T08:17:57+00:00",
+      "steps": [
+        {
+          "step": "cold_insert",
+          "status": "failed",
+          "duration_ms": 52676,
+          "detail": "",
+          "error": "no_mixer",
+          "failure_kind": "harness",
+          "metadata": {
+            "success": false,
+            "plugin": "Abbey Road RS124",
+            "slot": 0,
+            "track_index": 0,
+            "slot_kind": "audio_fx",
+            "error": "no_mixer",
+            "retry_attempts": 2
+          }
+        },
+        {
+          "step": "window_open",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "parameter_sweep",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "rapid_fire",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "boundary_probe",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "reopen_stress",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "bypass_toggle",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "slot_change",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "multi_instance",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "remove_reinsert",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "logic_health",
+          "status": "passed",
+          "duration_ms": 622,
+          "detail": "alive=True windows=1 tracks=ok",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        }
+      ],
+      "finished": "2026-03-16T08:21:32+00:00",
+      "total_ms": 215000,
+      "logic_crashed": true,
+      "recovered": true,
+      "skip_reason": "cold_insert_harness_failure",
+      "failure_lesson_id": null
+    },
+    {
+      "plugin_name": "Abbey Road Saturator",
+      "priority_tier": "tier_1_critical",
+      "host_kind": "standard_fx",
+      "theory_context": {
+        "plugin": "Abbey Road Saturator",
+        "mixing_role": "Foundation",
+        "gibson_coordinates": {
+          "x": 4,
+          "y": 6,
+          "z": 8
+        },
+        "owsinski_use_case": "harmonic weight, midrange attitude, parallel energy",
+        "sonic_signature": "Harmonic and characterful",
+        "manual_trusted": true
+      },
+      "started": "2026-03-16T08:21:34+00:00",
+      "steps": [
+        {
+          "step": "cold_insert",
+          "status": "failed",
+          "duration_ms": 60865,
+          "detail": "",
+          "error": "no_mixer",
+          "failure_kind": "harness",
+          "metadata": {
+            "success": false,
+            "plugin": "Abbey Road Saturator",
+            "slot": 0,
+            "track_index": 0,
+            "slot_kind": "audio_fx",
+            "error": "no_mixer",
+            "retry_attempts": 2
+          }
+        },
+        {
+          "step": "window_open",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "parameter_sweep",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "rapid_fire",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "boundary_probe",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "reopen_stress",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "bypass_toggle",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "slot_change",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "multi_instance",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "remove_reinsert",
+          "status": "skipped",
+          "duration_ms": 0,
+          "detail": "skipped: cold_insert_harness_failure",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        },
+        {
+          "step": "logic_health",
+          "status": "passed",
+          "duration_ms": 615,
+          "detail": "alive=True windows=2 tracks=ok",
+          "error": "",
+          "failure_kind": "",
+          "metadata": {}
+        }
+      ],
+      "finished": "2026-03-16T08:26:03+00:00",
+      "total_ms": 269000,
+      "logic_crashed": true,
+      "recovered": true,
+      "skip_reason": "cold_insert_harness_failure",
+      "failure_lesson_id": null
+    }
+  ],
+  "boundary_events": [],
+  "recovery_events": [
+    {
+      "crash_number": 1,
+      "timestamp": "2026-03-16T08:17:15+00:00",
+      "outcome": "recovered"
+    },
+    {
+      "crash_number": 2,
+      "timestamp": "2026-03-16T08:20:51+00:00",
+      "outcome": "recovered"
+    },
+    {
+      "crash_number": 3,
+      "timestamp": "2026-03-16T08:23:37+00:00",
+      "outcome": "recovered"
+    },
+    {
+      "crash_number": 4,
+      "timestamp": "2026-03-16T08:25:21+00:00",
+      "outcome": "recovered"
+    }
+  ],
+  "circuit_breaks": [],
+  "step_failure_map": {
+    "cold_insert": 3
+  },
+  "step_harness_failure_map": {
+    "cold_insert": 3
+  },
+  "step_plugin_failure_map": {},
+  "step_unsupported_map": {
+    "window_open": 3,
+    "parameter_sweep": 3,
+    "rapid_fire": 3,
+    "boundary_probe": 3,
+    "reopen_stress": 3,
+    "bypass_toggle": 3,
+    "slot_change": 3,
+    "multi_instance": 3,
+    "remove_reinsert": 3
+  },
+  "non_automatable_gaps": [
+    "Abbey Road Chambers: boundary_probe -> skipped: cold_insert_harness_failure",
+    "Abbey Road Chambers: bypass_toggle -> skipped: cold_insert_harness_failure",
+    "Abbey Road Chambers: multi_instance -> skipped: cold_insert_harness_failure",
+    "Abbey Road Chambers: parameter_sweep -> skipped: cold_insert_harness_failure",
+    "Abbey Road Chambers: rapid_fire -> skipped: cold_insert_harness_failure",
+    "Abbey Road Chambers: remove_reinsert -> skipped: cold_insert_harness_failure",
+    "Abbey Road Chambers: reopen_stress -> skipped: cold_insert_harness_failure",
+    "Abbey Road Chambers: slot_change -> skipped: cold_insert_harness_failure",
+    "Abbey Road Chambers: window_open -> skipped: cold_insert_harness_failure",
+    "Abbey Road RS124: boundary_probe -> skipped: cold_insert_harness_failure",
+    "Abbey Road RS124: bypass_toggle -> skipped: cold_insert_harness_failure",
+    "Abbey Road RS124: multi_instance -> skipped: cold_insert_harness_failure",
+    "Abbey Road RS124: parameter_sweep -> skipped: cold_insert_harness_failure",
+    "Abbey Road RS124: rapid_fire -> skipped: cold_insert_harness_failure",
+    "Abbey Road RS124: remove_reinsert -> skipped: cold_insert_harness_failure",
+    "Abbey Road RS124: reopen_stress -> skipped: cold_insert_harness_failure",
+    "Abbey Road RS124: slot_change -> skipped: cold_insert_harness_failure",
+    "Abbey Road RS124: window_open -> skipped: cold_insert_harness_failure",
+    "Abbey Road Saturator: boundary_probe -> skipped: cold_insert_harness_failure",
+    "Abbey Road Saturator: bypass_toggle -> skipped: cold_insert_harness_failure",
+    "Abbey Road Saturator: multi_instance -> skipped: cold_insert_harness_failure",
+    "Abbey Road Saturator: parameter_sweep -> skipped: cold_insert_harness_failure",
+    "Abbey Road Saturator: rapid_fire -> skipped: cold_insert_harness_failure",
+    "Abbey Road Saturator: remove_reinsert -> skipped: cold_insert_harness_failure",
+    "Abbey Road Saturator: reopen_stress -> skipped: cold_insert_harness_failure",
+    "Abbey Road Saturator: slot_change -> skipped: cold_insert_harness_failure",
+    "Abbey Road Saturator: window_open -> skipped: cold_insert_harness_failure"
+  ]
+}

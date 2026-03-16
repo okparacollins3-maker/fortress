@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "description": "Strict supervision policies for the FORTRESS mix brain. These policies sit above plugin selection and enforce engineering guardrails before any processor is chosen.",
+  "mix_zones": {
+    "anchor_roles": [
+      "lead_vocal",
+      "kick",
+      "bass",
+      "808",
+      "snare"
+    ],
+    "support_roles": [
+      "backing_vocal",
+      "adlib",
+      "pads",
+      "keys",
+      "guitar",
+      "fx_long",
+      "fx_short"
+    ],
+    "low_end_roles": [
+      "kick",
+      "bass",
+      "808"
+    ],
+    "bus_roles": [
+      "drum_bus",
+      "vocal_bus",
+      "mix_bus",
+      "print_bus"
+    ]
+  },
+  "thresholds": {
+    "masking_overlap_moderate": 0.25,
+    "masking_overlap_severe": 0.35,
+    "low_end_conflict_hz_min": 35.0,
+    "low_end_conflict_hz_max": 120.0,
+    "mono_correlation_warning": 0.15,
+    "mono_correlation_danger": 0.0,
+    "anchor_width_max": 0.18,
+    "support_forward_margin_db": 4.0,
+    "mix_bus_crest_min_db": 7.5,
+    "mix_bus_peak_guardrail_db": -1.0
+  },
+  "guardrails": [
+    {
+      "id": "phase_before_width",
+      "authority": "must",
+      "summary": "Do not widen a source that already has weak mono correlation or unstable center energy."
+    },
+    {
+      "id": "surgery_before_character",
+      "authority": "must",
+      "summary": "If a source is masking, harsh, or phase-compromised, solve that before adding color."
+    },
+    {
+      "id": "anchor_center_protection",
+      "authority": "must",
+      "summary": "Lead vocal, kick, bass, 808, and snare must retain a protected center lane unless a deliberate exception is declared."
+    },
+    {
+      "id": "manual_backing_for_autonomy",
+      "authority": "must",
+      "summary": "Autonomous plugin choice should prefer entries with local manual text and curated validation whenever possible."
+    },
+    {
+      "id": "limiter_last",
+      "authority": "should",
+      "summary": "Loudness maximization belongs after balance, cleanup, and dynamics decisions."
+    }
+  ],
+  "issue_policies": [
+    {
+      "id": "phase_risk",
+      "priority": 100,
+      "strategy_role": "surgeon",
+      "desired_tags": [
+        "phase_alignment",
+        "mono_translation",
+        "low_end_recovery"
+      ],
+      "blocked_roles": [
+        "space"
+      ]
+    },
+    {
+      "id": "low_end_masking",
+      "priority": 98,
+      "strategy_role": "surgeon",
+      "desired_tags": [
+        "masking_control",
+        "sidechain_pocketing",
+        "dynamic_eq"
+      ],
+      "blocked_roles": [
+        "character"
+      ]
+    },
+    {
+      "id": "anchor_instability",
+      "priority": 92,
+      "strategy_role": "anchor",
+      "desired_tags": [
+        "smooth_leveling",
+        "intelligibility",
+        "forwardness",
+        "stable_dynamics"
+      ],
+      "blocked_roles": []
+    },
+    {
+      "id": "support_crowding",
+      "priority": 84,
+      "strategy_role": "space",
+      "desired_tags": [
+        "depth",
+        "front_to_back_contrast",
+        "width",
+        "space_without_wash"
+      ],
+      "blocked_roles": []
+    },
+    {
+      "id": "mix_bus_guardrail",
+      "priority": 96,
+      "strategy_role": "scope",
+      "desired_tags": [
+        "loudness_validation",
+        "crest_monitoring",
+        "delivery_compliance"
+      ],
+      "blocked_roles": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "FORTRESS PLUGIN VALIDATION PROGRESS",
+  "completed_plugins": 1,
+  "total_plugins": 252,
+  "remaining_plugins": 251,
+  "progress_percent": 0.4,
+  "percentage_bar": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0.4%",
+  "block_bar": "\u2588\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591",
+  "count_line": "1/252",
+  "today_label": "CLA-76 DOSSIER VALIDATED",
+  "streak_days": 0,
+  "estimated_completion_date": "2026-11-21",
+  "estimated_completion_display": "November 21, 2026",
+  "next_plugin": "Abbey Road Chambers",
+  "next_session_label": "Abbey Road Chambers (scheduled target for tomorrow at 7:00 PM)"
+}

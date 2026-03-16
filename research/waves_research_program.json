@@ -1,0 +1,4412 @@
+{
+  "version": 1,
+  "description": "Deep research execution program for explicit Waves theory entries.",
+  "summary": {
+    "total_plugins": 252,
+    "tier_1_critical": 50,
+    "tier_2_important": 100,
+    "tier_3_complete": 102,
+    "scheduled_blocks": 14,
+    "template_fields": [
+      "aliases",
+      "authoritative_sources",
+      "category",
+      "character",
+      "compare_to",
+      "decision_logic",
+      "frequency_response",
+      "generation_method",
+      "gibson_3d",
+      "last_updated",
+      "manufacturer_family",
+      "needs_manual_validation",
+      "notes",
+      "owsinski_applications",
+      "plugin",
+      "priority_tier",
+      "quality_gates",
+      "recommended_research_sources",
+      "research_completion",
+      "research_confidence",
+      "research_sources",
+      "safe_starting_moves",
+      "subcategory",
+      "technical",
+      "track_roles",
+      "validation_status",
+      "verified_by_ear"
+    ]
+  },
+  "schedule": [
+    {
+      "block": "weekend_1_saturday_block_1",
+      "plugin_count": 20,
+      "plugins": [
+        "Abbey Road Chambers",
+        "Abbey Road RS124",
+        "Abbey Road Saturator",
+        "API-2500",
+        "API-550",
+        "API-560",
+        "AudioTrack",
+        "C1",
+        "C4",
+        "C6",
+        "CLA MixHub",
+        "CLA Vocals",
+        "CLA-2A",
+        "CLA-76",
+        "Clarity Vx",
+        "dbx-160",
+        "DeEsser",
+        "F6",
+        "H-Comp",
+        "H-Delay"
+      ]
+    },
+    {
+      "block": "weekend_1_saturday_block_2",
+      "plugin_count": 20,
+      "plugins": [
+        "H-EQ",
+        "H-Reverb",
+        "InPhase",
+        "IR-L",
+        "J37",
+        "KramerTape",
+        "L1",
+        "L2",
+        "L3-16",
+        "LinEQ",
+        "LinMB",
+        "MaxxBass",
+        "MV2",
+        "RBass",
+        "RChannel",
+        "RComp",
+        "RDeEsser",
+        "REQ",
+        "RVerb",
+        "RVox"
+      ]
+    },
+    {
+      "block": "weekend_1_saturday_block_3",
+      "plugin_count": 20,
+      "plugins": [
+        "S1",
+        "Scheps Omni Channel",
+        "Sibilance",
+        "Smack Attack",
+        "SSL E-Channel",
+        "SSL EV2 Channel",
+        "SSLComp",
+        "Vitamin",
+        "Vocal Rider",
+        "WLM",
+        "Abbey Road Studio 3",
+        "Abbey Road TG Mastering Chain",
+        "Abbey Road Vinyl",
+        "Bass Rider",
+        "BB Tubes",
+        "Brauer Motion",
+        "Center",
+        "CLA Bass",
+        "CLA Drums",
+        "CLA EchoSphere"
+      ]
+    },
+    {
+      "block": "weekend_1_saturday_block_4",
+      "plugin_count": 10,
+      "plugins": [
+        "CLA Effects",
+        "CLA Epic",
+        "CLA Guitars",
+        "CLA MixDown",
+        "CLA Nx",
+        "CLA-3A",
+        "Clarity Vx DeReverb",
+        "Clarity Vx DeReverb Pro",
+        "Clarity Vx Pro",
+        "Curves AQ"
+      ]
+    },
+    {
+      "block": "weekend_1_sunday_block_1",
+      "plugin_count": 20,
+      "plugins": [
+        "Curves Equator",
+        "Curves Resolve",
+        "Doppler",
+        "Dorrough",
+        "Doubler",
+        "DPR-402",
+        "DTS Neural Mono2Stereo",
+        "EMO-D5",
+        "EMO-F2",
+        "EMO-IEM",
+        "EMO-Q4",
+        "Enigma",
+        "GEQ",
+        "Greg Wells MixCentric",
+        "Greg Wells ToneCentric",
+        "GTRAmp",
+        "GTRSoloToolRack",
+        "GTRStomp",
+        "GTRToolRack",
+        "IDX Intelligent Dynamics"
+      ]
+    },
+    {
+      "block": "weekend_1_sunday_block_2",
+      "plugin_count": 20,
+      "plugins": [
+        "IMPusher",
+        "IR-360",
+        "JJP-Drums",
+        "JJP-Vocals",
+        "Kaleidoscopes",
+        "KramerHLS",
+        "KramerPIE",
+        "L3 Multi",
+        "L3 Ultra",
+        "L3-LL Multi",
+        "L3-LL Ultra",
+        "L4 Ultramaximizer",
+        "LoAir",
+        "MagmaChannelStrip",
+        "MannyM-Delay",
+        "MannyM-EQ",
+        "MaxxVolume",
+        "MetaFilter",
+        "MetaFlanger",
+        "MondoMod"
+      ]
+    },
+    {
+      "block": "weekend_1_sunday_block_3",
+      "plugin_count": 20,
+      "plugins": [
+        "Morphoder",
+        "MultiMod Rack",
+        "NS1",
+        "NX",
+        "Nx Germano Studios",
+        "Nx Ocean Way Nashville",
+        "PAZ",
+        "PRS Supermodels",
+        "PS22",
+        "PuigChild",
+        "PuigTec",
+        "Q-Clone",
+        "Q10",
+        "Reel ADT",
+        "RS56",
+        "SoundShifter",
+        "Space Rider",
+        "SSL G-Channel",
+        "SSLEQ",
+        "Sub Align"
+      ]
+    },
+    {
+      "block": "weekend_1_sunday_block_4",
+      "plugin_count": 10,
+      "plugins": [
+        "Submarine",
+        "SuperTap",
+        "TRACT",
+        "TransX",
+        "UltraPitch",
+        "VComp",
+        "VEQ3",
+        "VEQ4",
+        "Voltage Amps Bass",
+        "Voltage Amps Guitar"
+      ]
+    },
+    {
+      "block": "weeknight_monday",
+      "plugin_count": 20,
+      "plugins": [
+        "VU Meter",
+        "Waves Gemstones",
+        "WLM Plus",
+        "WNS",
+        "X-Click",
+        "X-Crackle",
+        "X-FDBK",
+        "X-Hum",
+        "X-Noise",
+        "Z-Noise",
+        "Aphex AX",
+        "AR TG Meter Bridge",
+        "ARPlates",
+        "B360",
+        "Bass Fingers",
+        "Bass Slapper",
+        "Berzerk Distortion",
+        "Butch Vig Vocals",
+        "C360",
+        "CLA Unplugged"
+      ]
+    },
+    {
+      "block": "weeknight_tuesday",
+      "plugin_count": 20,
+      "plugins": [
+        "Clavinet",
+        "CODEX",
+        "COSMOS",
+        "CR8 Sampler",
+        "DeBreath",
+        "Dorrough Surround 5.0",
+        "Dorrough Surround 5.1",
+        "DTS Neural DownMix",
+        "DTS Neural UpMix",
+        "EddieKramer BA",
+        "EddieKramer DR",
+        "EddieKramer FX",
+        "EddieKramer GT",
+        "EddieKramer VC",
+        "Electric Grand 80",
+        "Electric200",
+        "Electric88",
+        "Element2",
+        "Flow Motion",
+        "GrandRhapsody"
+      ]
+    },
+    {
+      "block": "weeknight_wednesday",
+      "plugin_count": 20,
+      "plugins": [
+        "Greg Wells PianoCentric",
+        "Greg Wells VoiceCentric",
+        "GTRTuner",
+        "Immersive Wrapper",
+        "InPhase LT",
+        "InTrigger",
+        "InTrigger Live",
+        "IR-1",
+        "IRLive",
+        "JJP-Bass",
+        "JJP-Cymb-Perc",
+        "JJP-Guitars",
+        "JJP-Strings-Keys",
+        "Key Detector",
+        "KingsMic",
+        "L360",
+        "LFE360",
+        "Lil Tube",
+        "Lofi Space",
+        "Magma StressBox"
+      ]
+    },
+    {
+      "block": "weeknight_thursday",
+      "plugin_count": 20,
+      "plugins": [
+        "MagmaSprings",
+        "MannyM-Distortion",
+        "MannyM-Reverb",
+        "MannyM-ToneShaper",
+        "MannyM-TripleD",
+        "Maserati ACG",
+        "Maserati B72",
+        "Maserati DRM",
+        "Maserati GRP",
+        "Maserati GTi",
+        "Maserati HMX",
+        "Maserati VX1",
+        "MDMX Distortion",
+        "MV360",
+        "NLS",
+        "OKBrighter",
+        "OKDriver",
+        "OKFilter",
+        "OKLouder",
+        "OKPhatter"
+      ]
+    },
+    {
+      "block": "weekend_2_friday",
+      "plugin_count": 20,
+      "plugins": [
+        "OKPressure",
+        "OKPumper",
+        "OKWetter",
+        "OVox",
+        "PlaylistRider",
+        "R360",
+        "REDD17",
+        "REDD37-51",
+        "RenAxx",
+        "Retro Fi",
+        "S360",
+        "Saphira",
+        "Scheps 73",
+        "Scheps Parallel Particles",
+        "SignalGenerator",
+        "Silk Vocal",
+        "Spherix Immersive Compressor",
+        "Spherix Immersive Limiter",
+        "StudioVerse Audio Effects",
+        "StudioVerse Instruments"
+      ]
+    },
+    {
+      "block": "weekend_2_saturday_finish",
+      "plugin_count": 12,
+      "plugins": [
+        "Sync Vx",
+        "TG12345",
+        "Torque",
+        "TrueVerb",
+        "UM",
+        "Vocal Bender",
+        "W43",
+        "Waves Harmony",
+        "Waves Stream",
+        "Waves Tune Real-Time",
+        "WavesTune",
+        "WavesTune LT"
+      ]
+    }
+  ],
+  "plugins": [
+    {
+      "plugin": "Abbey Road Chambers",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Abbey Road RS124",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Abbey Road Saturator",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "API-2500",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "API-550",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "API-560",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "AudioTrack",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "C1",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "C4",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "C6",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA MixHub",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA Vocals",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA-2A",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA-76",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Clarity Vx",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "dbx-160",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "DeEsser",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "F6",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "H-Comp",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "H-Delay",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "H-EQ",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "H-Reverb",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "InPhase",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "IR-L",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "J37",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "KramerTape",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "L1",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "L2",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "L3-16",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "LinEQ",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "LinMB",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MaxxBass",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MV2",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "RBass",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "RChannel",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "RComp",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "RDeEsser",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "REQ",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "RVerb",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "RVox",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "S1",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Scheps Omni Channel",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Sibilance",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Smack Attack",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "SSL E-Channel",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "SSL EV2 Channel",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "SSLComp",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Vitamin",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Vocal Rider",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "WLM",
+      "priority_tier": "tier_1_critical",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 7,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Abbey Road Studio 3",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Abbey Road TG Mastering Chain",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Abbey Road Vinyl",
+      "priority_tier": "tier_2_important",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Bass Rider",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "BB Tubes",
+      "priority_tier": "tier_2_important",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Brauer Motion",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Center",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA Bass",
+      "priority_tier": "tier_2_important",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA Drums",
+      "priority_tier": "tier_2_important",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA EchoSphere",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA Effects",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA Epic",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA Guitars",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA MixDown",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA Nx",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA-3A",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Clarity Vx DeReverb",
+      "priority_tier": "tier_2_important",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Clarity Vx DeReverb Pro",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Clarity Vx Pro",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Curves AQ",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Curves Equator",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Curves Resolve",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Doppler",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Dorrough",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Doubler",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "DPR-402",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "DTS Neural Mono2Stereo",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "EMO-D5",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "EMO-F2",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "EMO-IEM",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "EMO-Q4",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Enigma",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "GEQ",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Greg Wells MixCentric",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Greg Wells ToneCentric",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "GTRAmp",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "GTRSoloToolRack",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "GTRStomp",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "GTRToolRack",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "IDX Intelligent Dynamics",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "IMPusher",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "IR-360",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "JJP-Drums",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "JJP-Vocals",
+      "priority_tier": "tier_2_important",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Kaleidoscopes",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "KramerHLS",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "KramerPIE",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "L3 Multi",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "L3 Ultra",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "L3-LL Multi",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "L3-LL Ultra",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "L4 Ultramaximizer",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "LoAir",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MagmaChannelStrip",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MannyM-Delay",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MannyM-EQ",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MaxxVolume",
+      "priority_tier": "tier_2_important",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MetaFilter",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MetaFlanger",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MondoMod",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Morphoder",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MultiMod Rack",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "NS1",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "NX",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Nx Germano Studios",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Nx Ocean Way Nashville",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "PAZ",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "PRS Supermodels",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "PS22",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "PuigChild",
+      "priority_tier": "tier_2_important",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "PuigTec",
+      "priority_tier": "tier_2_important",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Q-Clone",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Q10",
+      "priority_tier": "tier_2_important",
+      "validation_status": "curated_seed",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Reel ADT",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "RS56",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "SoundShifter",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Space Rider",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "SSL G-Channel",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "SSLEQ",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Sub Align",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Submarine",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "SuperTap",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "TRACT",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "TransX",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "UltraPitch",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "VComp",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "VEQ3",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "VEQ4",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Voltage Amps Bass",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Voltage Amps Guitar",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "VU Meter",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Waves Gemstones",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "WLM Plus",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "WNS",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "X-Click",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "X-Crackle",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "X-FDBK",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "X-Hum",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "X-Noise",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Z-Noise",
+      "priority_tier": "tier_2_important",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Aphex AX",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "AR TG Meter Bridge",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "ARPlates",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "B360",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Bass Fingers",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Bass Slapper",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Berzerk Distortion",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Butch Vig Vocals",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "C360",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CLA Unplugged",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Clavinet",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CODEX",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "COSMOS",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "CR8 Sampler",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "DeBreath",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Dorrough Surround 5.0",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Dorrough Surround 5.1",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "DTS Neural DownMix",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "DTS Neural UpMix",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "EddieKramer BA",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "EddieKramer DR",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "EddieKramer FX",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "EddieKramer GT",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "EddieKramer VC",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Electric Grand 80",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Electric200",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Electric88",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Element2",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Flow Motion",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "GrandRhapsody",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Greg Wells PianoCentric",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Greg Wells VoiceCentric",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "GTRTuner",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Immersive Wrapper",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "InPhase LT",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "InTrigger",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "InTrigger Live",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "IR-1",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "IRLive",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "JJP-Bass",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "JJP-Cymb-Perc",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "JJP-Guitars",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "JJP-Strings-Keys",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Key Detector",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "KingsMic",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "L360",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "LFE360",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Lil Tube",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Lofi Space",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Magma StressBox",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MagmaSprings",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MannyM-Distortion",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MannyM-Reverb",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MannyM-ToneShaper",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MannyM-TripleD",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Maserati ACG",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Maserati B72",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Maserati DRM",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Maserati GRP",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Maserati GTi",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Maserati HMX",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Maserati VX1",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MDMX Distortion",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "MV360",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "NLS",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "OKBrighter",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "OKDriver",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "OKFilter",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "OKLouder",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "OKPhatter",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "OKPressure",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "OKPumper",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "OKWetter",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "OVox",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "PlaylistRider",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "R360",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "REDD17",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "REDD37-51",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "RenAxx",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Retro Fi",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "S360",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Saphira",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Scheps 73",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Scheps Parallel Particles",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "SignalGenerator",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Silk Vocal",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Spherix Immersive Compressor",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Spherix Immersive Limiter",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "StudioVerse Audio Effects",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "StudioVerse Instruments",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Sync Vx",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "TG12345",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Torque",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "TrueVerb",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "UM",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Vocal Bender",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "W43",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Waves Harmony",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Waves Stream",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "Waves Tune Real-Time",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "WavesTune",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    },
+    {
+      "plugin": "WavesTune LT",
+      "priority_tier": "tier_3_complete",
+      "validation_status": "generated_candidate",
+      "estimated_minutes": 5,
+      "research_completion": {
+        "profile_written": true,
+        "manual_reviewed": false,
+        "gibson_3d_reviewed": false,
+        "owsinski_cross_checked": false,
+        "authoritative_source_count": 0,
+        "minimum_sources_met": false,
+        "ear_verified": false,
+        "complete": false
+      }
+    }
+  ]
+}

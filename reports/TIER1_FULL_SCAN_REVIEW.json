@@ -1,0 +1,2044 @@
+{
+  "scope": "tier_1_critical",
+  "generated_on": "2026-03-15",
+  "summary": {
+    "total_tier1_plugins": 50,
+    "research_gate_ready": 50,
+    "manual_trusted": 44,
+    "ear_verified": 1,
+    "complete": 1,
+    "installed": 50,
+    "inventory_controllable": 50,
+    "parameter_scan_success": 50,
+    "control_map_match": 50,
+    "manual_trust_gap_plugins": [
+      "API-550",
+      "API-560",
+      "Clarity Vx",
+      "MV2",
+      "REQ",
+      "Sibilance"
+    ]
+  },
+  "meanings": {
+    "profile_written": "A plugin entry exists with an explicit theory profile.",
+    "manual_reviewed": "Manual language has been reviewed and attached to the plugin entry.",
+    "gibson_3d_reviewed": "The plugin has a reviewed spatial interpretation rather than a raw template guess.",
+    "owsinski_cross_checked": "A mixing-role/use-case cross-check has been attached. This is contextual support, not plugin-specific book proof.",
+    "minimum_sources_met": "At least two authoritative sources are attached to the entry.",
+    "manual_trusted": "The plugin is present in the trusted-manual brain dataset and is allowed for manual-backed autonomous reasoning.",
+    "ear_verified": "The plugin behavior has been heard in Logic against a real signal and confirmed against the written theory.",
+    "complete": "All required gates are satisfied, including ear verification.",
+    "inventory_controllable": "The runtime inventory says the plugin is installed and has a controllable component/parameter path.",
+    "parameter_scan_success": "The plugin's parameter scan succeeded.",
+    "control_map_match": "The control map parameter count matches the parameter-scan count, which means the registry and scan agree structurally."
+  },
+  "possible_now": [
+    "Research-backed strategy and plugin selection across all 50 Tier-1 plugins.",
+    "Manual/Gibson/Owsinski/source-gate reasoning across all 50 Tier-1 plugins.",
+    "Installed + inventory-controllable Tier-1 coverage across all 50 plugins.",
+    "Successful parameter scans and control-map matches across all 50 Tier-1 plugins.",
+    "Trusted-manual autonomous reasoning for 44 of the 50 Tier-1 plugins.",
+    "Full completion status for CLA-76 only."
+  ],
+  "not_honest_to_claim_yet": [
+    "Human-grade complete validation for all 50 Tier-1 plugins.",
+    "Ear-verified sonic truth for 49 of the 50 Tier-1 plugins.",
+    "That every Tier-1 plugin has been live-opened, parameter-moved, and re-verified in the current Logic session.",
+    "That every Tier-1 plugin is safe for blind autonomous execution without review.",
+    "That the Tier-1 set is finished end to end; it is only research-gate complete, not truth-loop complete."
+  ],
+  "interpretation": {
+    "possible_now_meaning": "The brain can reason about all Tier-1 plugins with much higher discipline than before, and the control layer has parameter/control metadata for all of them. This is enough for selection, planning, and structured supervised execution.",
+    "not_possible_yet_meaning": "The truth loop is still thin. Until ear verification and live control certification are done, most Tier-1 plugins are still review-first in practice even if their written research is strong."
+  },
+  "plugins": [
+    {
+      "plugin": "Abbey Road Chambers",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Abbey Road Chambers (m)",
+        "sample_parameter": "Reverb Type",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 126,
+        "control_map_params": 126,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "Abbey Road RS124",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Abbey Road RS124 (m)",
+        "sample_parameter": "Input Control",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 141,
+        "control_map_params": 141,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "Abbey Road Saturator",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Abbey Road Saturator (m)",
+        "sample_parameter": "Saturator Type",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 49,
+        "control_map_params": 49,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "API-2500",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "API-2500 (m)",
+        "sample_parameter": "Thresh",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 62,
+        "control_map_params": 62,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "API-550",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": false,
+        "source_status": null,
+        "review_status": null
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "API-550A (m)",
+        "sample_parameter": "High Gain",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 152,
+        "control_map_params": 152,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "API-560",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": false,
+        "source_status": null,
+        "review_status": null
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "API-560 (m)",
+        "sample_parameter": "Output",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 16,
+        "control_map_params": 16,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "AudioTrack",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "AudioTrack (m)",
+        "sample_parameter": "Band 1 - On/Off",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 46,
+        "control_map_params": 46,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "C1",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "C1 comp (m)",
+        "sample_parameter": "Low/Peak Ref",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 106,
+        "control_map_params": 106,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "C4",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "C4 (m)",
+        "sample_parameter": "Release",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 49,
+        "control_map_params": 49,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "C6",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "C6 (m)",
+        "sample_parameter": "Output Gain",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 87,
+        "control_map_params": 87,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "CLA MixHub",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "CLA MixHub (m)",
+        "sample_parameter": "Change Notify",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 33,
+        "control_map_params": 33,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "CLA Vocals",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "CLA Vocals (s)",
+        "sample_parameter": "Sensitivity",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 38,
+        "control_map_params": 38,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "CLA-2A",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "CLA-2A (m)",
+        "sample_parameter": "Gain",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 109,
+        "control_map_params": 109,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "CLA-76",
+      "host_kind": "standard_fx",
+      "source": "manual_dossier",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": true,
+        "complete": true
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_validated_dossier",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": true,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Curated manual validation dossier overrides generic semantic-review trust.",
+            "Validated by: Manual deep research + ear verification",
+            "Confidence score: 0.95"
+          ],
+          "trust_level": "HIGH",
+          "confidence_score": 0.95,
+          "validation_date": "2026-03-15",
+          "validated_by": "Manual deep research + ear verification"
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "CLA-76 (m)",
+        "sample_parameter": "Input",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 141,
+        "control_map_params": 141,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "Clarity Vx",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": false,
+        "source_status": null,
+        "review_status": null
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Clarity Vx (m)",
+        "sample_parameter": "Ambience / Voice",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 12,
+        "control_map_params": 12,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "dbx-160",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "dbx-160 (m)",
+        "sample_parameter": "Input",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 136,
+        "control_map_params": 136,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "DeEsser",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "DeEsser (m)",
+        "sample_parameter": "Threshold",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 6,
+        "control_map_params": 6,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "F6",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "F6 (m)",
+        "sample_parameter": "HPF On/Off",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 136,
+        "control_map_params": 136,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "H-Comp",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "H-Comp (m)",
+        "sample_parameter": "Threshold",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 15,
+        "control_map_params": 15,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "H-Delay",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "H-Delay (m)",
+        "sample_parameter": "Delay Sec",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 26,
+        "control_map_params": 26,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "H-EQ",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "H-EQ (m)",
+        "sample_parameter": "Input",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 89,
+        "control_map_params": 89,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "H-Reverb",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "H-Reverb (m)",
+        "sample_parameter": "Predelay Free",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 193,
+        "control_map_params": 193,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "InPhase",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "InPhase (m)",
+        "sample_parameter": "Alpha Phase Flip",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 40,
+        "control_map_params": 40,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "IR-L",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "IR-L (m)",
+        "sample_parameter": "Wet-Dry",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 36,
+        "control_map_params": 36,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "J37",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Abbey Road J37 Tape (m)",
+        "sample_parameter": "Delay Mode",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 64,
+        "control_map_params": 64,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "KramerTape",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Kramer Tape (m)",
+        "sample_parameter": "Record Level",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 96,
+        "control_map_params": 96,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "L1",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "L1 limiter (m)",
+        "sample_parameter": "Release",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 25,
+        "control_map_params": 25,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "L2",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control extraction is weak or absent."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "L2 (m)",
+        "sample_parameter": "Thresh Slider",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 11,
+        "control_map_params": 11,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "L3-16",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "L3 MultiMaximizer (m)",
+        "sample_parameter": "Band 1 Gain",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 93,
+        "control_map_params": 93,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "LinEQ",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control extraction is weak or absent."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "LinEQ Broadband (m)",
+        "sample_parameter": "Input Gain",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 74,
+        "control_map_params": 74,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "LinMB",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "LinMB (m)",
+        "sample_parameter": "Makeup Mode",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 71,
+        "control_map_params": 71,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "MaxxBass",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "MaxxBass (m)",
+        "sample_parameter": "Input gain",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 12,
+        "control_map_params": 12,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "MV2",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": false,
+        "source_status": null,
+        "review_status": null
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "MV2 (m)",
+        "sample_parameter": "Low Level",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 6,
+        "control_map_params": 6,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "RBass",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "RBass (m)",
+        "sample_parameter": "Frequency",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 6,
+        "control_map_params": 6,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "RChannel",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "RChannel (m)",
+        "sample_parameter": "EQ On/Off",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 100,
+        "control_map_params": 100,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "RComp",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "RCompressor (m)",
+        "sample_parameter": "Gain",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 14,
+        "control_map_params": 14,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "RDeEsser",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "RDeEsser (m)",
+        "sample_parameter": "Freq",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 9,
+        "control_map_params": 9,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "REQ",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": false,
+        "source_status": null,
+        "review_status": null
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "REQ 2 (m)",
+        "sample_parameter": "Band1 On/Off",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 95,
+        "control_map_params": 95,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "RVerb",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "RVerb (s)",
+        "sample_parameter": "Predelay",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 37,
+        "control_map_params": 37,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "RVox",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control extraction is weak or absent."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "RVox (m)",
+        "sample_parameter": "Compression",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 4,
+        "control_map_params": 4,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "S1",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "S1 Imager (s)",
+        "sample_parameter": "Gain",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 23,
+        "control_map_params": 23,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "Scheps Omni Channel",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Scheps Omni Channel 2 (m)",
+        "sample_parameter": "Invert L",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 29,
+        "control_map_params": 29,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "Sibilance",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": false,
+        "source_status": null,
+        "review_status": null
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Sibilance (m)",
+        "sample_parameter": "Lookahead",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 6,
+        "control_map_params": 6,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "Smack Attack",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Smack Attack (m)",
+        "sample_parameter": "Attack",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 15,
+        "control_map_params": 15,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "SSL E-Channel",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "SSLChannel (s)",
+        "sample_parameter": "Analog",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 33,
+        "control_map_params": 33,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "SSL EV2 Channel",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "SSL EV2 Channel (m)",
+        "sample_parameter": "Line",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 199,
+        "control_map_params": 199,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "SSLComp",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "SSLComp (s)",
+        "sample_parameter": "Thresh",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 16,
+        "control_map_params": 16,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "Vitamin",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Vitamin (m)",
+        "sample_parameter": "Band A Solo",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 34,
+        "control_map_params": 34,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "Vocal Rider",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "Vocal Rider (m)",
+        "sample_parameter": "Target",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 38,
+        "control_map_params": 38,
+        "parameter_count_matches_control_map": true
+      }
+    },
+    {
+      "plugin": "WLM",
+      "host_kind": "standard_fx",
+      "source": "explicit_map",
+      "research": {
+        "profile_written": true,
+        "manual_reviewed": true,
+        "gibson_3d_reviewed": true,
+        "owsinski_cross_checked": true,
+        "minimum_sources_met": true,
+        "ear_verified": false,
+        "complete": false
+      },
+      "trust": {
+        "manual_trusted": true,
+        "source_status": "manual_text",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is broad enough for autonomous reasoning.",
+            "Control domains extracted from source text."
+          ]
+        }
+      },
+      "control": {
+        "installed": true,
+        "inventory_controllable": true,
+        "runtime_component": "WLM Meter (m)",
+        "sample_parameter": "Method",
+        "status_error": null,
+        "parameter_scan_status": "success",
+        "parameter_count": 38,
+        "control_map_params": 38,
+        "parameter_count_matches_control_map": true
+      }
+    }
+  ]
+}

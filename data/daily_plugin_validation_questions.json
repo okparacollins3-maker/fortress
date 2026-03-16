@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "description": "Fixed 8-question daily validation routine for all Waves plugins.",
+  "role_choices": [
+    "surgeon",
+    "character",
+    "anchor",
+    "space",
+    "scope",
+    "source",
+    "other"
+  ],
+  "depth_choices": [
+    "front",
+    "mid",
+    "back",
+    "depends"
+  ],
+  "trust_choices": [
+    "HIGH",
+    "REVIEW",
+    "BLOCK"
+  ],
+  "questions": [
+    {
+      "id": "load_open_status",
+      "kind": "choice",
+      "prompt": "Did the plugin load and open correctly in Logic?",
+      "options": [
+        "ok",
+        "partial",
+        "fail"
+      ],
+      "default": "ok"
+    },
+    {
+      "id": "vocal_fit",
+      "kind": "scale",
+      "prompt": "After listening on the vocal test, rate fit from 1-5.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "default": "3"
+    },
+    {
+      "id": "drum_fit",
+      "kind": "scale",
+      "prompt": "After listening on the drum test, rate fit from 1-5.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "default": "3"
+    },
+    {
+      "id": "bass_fit",
+      "kind": "scale",
+      "prompt": "After listening on the bass test, rate fit from 1-5.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "default": "3"
+    },
+    {
+      "id": "primary_role",
+      "kind": "choice",
+      "prompt": "Which primary mixing role fits best by ear?",
+      "default": "character"
+    },
+    {
+      "id": "z_axis_effect",
+      "kind": "choice",
+      "prompt": "Front-to-back placement effect by ear?",
+      "default": "depends"
+    },
+    {
+      "id": "trust_recommendation",
+      "kind": "choice",
+      "prompt": "What trust outcome should the brain use for this plugin after this session?",
+      "default": "REVIEW"
+    },
+    {
+      "id": "notes",
+      "kind": "text",
+      "prompt": "Short notes for what stood out on vocal, drum, or bass."
+    }
+  ]
+}

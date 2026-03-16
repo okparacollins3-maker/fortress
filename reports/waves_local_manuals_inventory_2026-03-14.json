@@ -1,0 +1,1787 @@
+{
+  "summary": {
+    "real_runtime_plugins": 252,
+    "plugins_with_local_pdf": 251,
+    "plugins_without_local_pdf": 1
+  },
+  "missing_plugins": [
+    "EMO-IEM"
+  ],
+  "plugins": [
+    {
+      "plugin": "API-2500",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/API-2500.bundle/Contents/Resources/API-2500.pdf"
+      ]
+    },
+    {
+      "plugin": "API-550",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/API-550.bundle/Contents/Resources/API-550.pdf"
+      ]
+    },
+    {
+      "plugin": "API-560",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/API-560.bundle/Contents/Resources/API-560.pdf"
+      ]
+    },
+    {
+      "plugin": "AR TG Meter Bridge",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/AR TG Meter Bridge.bundle/Contents/Resources/AR TG Meter Bridge.pdf"
+      ]
+    },
+    {
+      "plugin": "ARPlates",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/ARPlates.bundle/Contents/Resources/Abbey Road Reverb Plates.pdf"
+      ]
+    },
+    {
+      "plugin": "Abbey Road Chambers",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Abbey Road Chambers.bundle/Contents/Resources/Abbey Road Chambers.pdf"
+      ]
+    },
+    {
+      "plugin": "Abbey Road RS124",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Abbey Road RS124.bundle/Contents/Resources/Abbey Road RS124.pdf"
+      ]
+    },
+    {
+      "plugin": "Abbey Road Saturator",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Abbey Road Saturator.bundle/Contents/Resources/Abbey Road Saturator.pdf"
+      ]
+    },
+    {
+      "plugin": "Abbey Road Studio 3",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Abbey Road Studio 3.bundle/Contents/Resources/Abbey Road Studio 3.pdf"
+      ]
+    },
+    {
+      "plugin": "Abbey Road TG Mastering Chain",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Abbey Road TG Mastering Chain.bundle/Contents/Resources/Abbey Road TG Mastering Chain.pdf"
+      ]
+    },
+    {
+      "plugin": "Abbey Road Vinyl",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Abbey Road Vinyl.bundle/Contents/Resources/Abbey Road Vinyl.pdf"
+      ]
+    },
+    {
+      "plugin": "Aphex AX",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Aphex AX.bundle/Contents/Resources/Aphex AX.pdf"
+      ]
+    },
+    {
+      "plugin": "AudioTrack",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/AudioTrack.bundle/Contents/Resources/AudioTrack.pdf"
+      ]
+    },
+    {
+      "plugin": "B360",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/B360.bundle/Contents/Resources/B360.pdf"
+      ]
+    },
+    {
+      "plugin": "BB Tubes",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/BB Tubes.bundle/Contents/Resources/BB Tubes.pdf"
+      ]
+    },
+    {
+      "plugin": "Bass Fingers",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Bass Fingers.bundle/Contents/Resources/Bass Fingers.pdf"
+      ]
+    },
+    {
+      "plugin": "Bass Rider",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Bass Rider.bundle/Contents/Resources/Bass Rider.pdf"
+      ]
+    },
+    {
+      "plugin": "Bass Slapper",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Bass Slapper.bundle/Contents/Resources/Bass Slapper.pdf"
+      ]
+    },
+    {
+      "plugin": "Berzerk Distortion",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Berzerk Distortion.bundle/Contents/Resources/Berzerk Distortion.pdf"
+      ]
+    },
+    {
+      "plugin": "Brauer Motion",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Brauer Motion.bundle/Contents/Resources/Brauer Motion.pdf"
+      ]
+    },
+    {
+      "plugin": "Butch Vig Vocals",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Butch Vig Vocals.bundle/Contents/Resources/Butch Vig Vocals.pdf"
+      ]
+    },
+    {
+      "plugin": "C1",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/C1.bundle/Contents/Resources/C1.pdf",
+        "/Applications/Waves/Plug-Ins V16/C1.bundle/Contents/Resources/C1SetupGuide.pdf"
+      ]
+    },
+    {
+      "plugin": "C360",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/C360.bundle/Contents/Resources/C360.pdf",
+        "/Applications/Waves/Plug-Ins V16/C360.bundle/Contents/Resources/Waves360.pdf"
+      ]
+    },
+    {
+      "plugin": "C4",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/C4.bundle/Contents/Resources/C4.pdf"
+      ]
+    },
+    {
+      "plugin": "C6",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/C6.bundle/Contents/Resources/C6.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA Bass",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA Bass.bundle/Contents/Resources/CLA Bass.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA Drums",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA Drums.bundle/Contents/Resources/CLA Drums.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA EchoSphere",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA EchoSphere.bundle/Contents/Resources/CLA EchoSphere.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA Effects",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA Effects.bundle/Contents/Resources/CLA Effects.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA Epic",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA Epic.bundle/Contents/Resources/CLA Epic.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA Guitars",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA Guitars.bundle/Contents/Resources/CLA Guitars.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA MixDown",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA MixDown.bundle/Contents/Resources/CLA MixDown.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA MixHub",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA MixHub.bundle/Contents/Resources/CLA MixHub.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA Nx",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA Nx.bundle/Contents/Resources/CLA Nx.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA Unplugged",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA Unplugged.bundle/Contents/Resources/CLA Unplugged.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA Vocals",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA Vocals.bundle/Contents/Resources/CLA Vocals.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA-2A",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA-2A.bundle/Contents/Resources/CLA-2A.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA-3A",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA-3A.bundle/Contents/Resources/CLA-3A.pdf"
+      ]
+    },
+    {
+      "plugin": "CLA-76",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CLA-76.bundle/Contents/Resources/CLA-76.pdf"
+      ]
+    },
+    {
+      "plugin": "CODEX",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CODEX.bundle/Contents/Resources/CODEX.pdf"
+      ]
+    },
+    {
+      "plugin": "COSMOS",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/COSMOS.bundle/Contents/Resources/COSMOS.pdf"
+      ]
+    },
+    {
+      "plugin": "CR8 Sampler",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/CR8 Sampler.bundle/Contents/Resources/COSMOS.pdf",
+        "/Applications/Waves/Plug-Ins V16/CR8 Sampler.bundle/Contents/Resources/CR8 Sampler.pdf"
+      ]
+    },
+    {
+      "plugin": "Center",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Center.bundle/Contents/Resources/Center.pdf"
+      ]
+    },
+    {
+      "plugin": "Clarity Vx",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Clarity Vx.bundle/Contents/Resources/Clarity Vx.pdf"
+      ]
+    },
+    {
+      "plugin": "Clarity Vx DeReverb",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Clarity Vx DeReverb.bundle/Contents/Resources/Clarity Vx DeReverb.pdf"
+      ]
+    },
+    {
+      "plugin": "Clarity Vx DeReverb Pro",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Clarity Vx DeReverb Pro.bundle/Contents/Resources/Clarity Vx DeReverb Pro.pdf"
+      ]
+    },
+    {
+      "plugin": "Clarity Vx Pro",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Clarity Vx Pro.bundle/Contents/Resources/Clarity Vx Pro.pdf"
+      ]
+    },
+    {
+      "plugin": "Clavinet",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Clavinet.bundle/Contents/Resources/Clavinet.pdf"
+      ]
+    },
+    {
+      "plugin": "Curves AQ",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Curves AQ.bundle/Contents/Resources/Curves AQ.pdf"
+      ]
+    },
+    {
+      "plugin": "Curves Equator",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Curves Equator.bundle/Contents/Resources/Curves Equator.pdf"
+      ]
+    },
+    {
+      "plugin": "Curves Resolve",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Curves Resolve.bundle/Contents/Resources/Curves Resolve.pdf"
+      ]
+    },
+    {
+      "plugin": "DPR-402",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/DPR-402.bundle/Contents/Resources/DPR-402.pdf"
+      ]
+    },
+    {
+      "plugin": "DTS Neural DownMix",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/DTS Neural DownMix.bundle/Contents/Resources/DTS Neural DownMix.pdf"
+      ]
+    },
+    {
+      "plugin": "DTS Neural Mono2Stereo",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/DTS Neural Mono2Stereo.bundle/Contents/Resources/DTS Neural Mono2Stereo.pdf"
+      ]
+    },
+    {
+      "plugin": "DTS Neural UpMix",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/DTS Neural UpMix.bundle/Contents/Resources/DTS Neural UpMix.pdf"
+      ]
+    },
+    {
+      "plugin": "DeBreath",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/DeBreath.bundle/Contents/Resources/DeBreath.pdf"
+      ]
+    },
+    {
+      "plugin": "DeEsser",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/DeEsser.bundle/Contents/Resources/DeEsser.pdf"
+      ]
+    },
+    {
+      "plugin": "Doppler",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Doppler.bundle/Contents/Resources/Doppler.pdf"
+      ]
+    },
+    {
+      "plugin": "Dorrough",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Dorrough.bundle/Contents/Resources/Dorrough.pdf"
+      ]
+    },
+    {
+      "plugin": "Dorrough Surround 5.0",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Dorrough Surround 5.0.bundle/Contents/Resources/Dorrough.pdf"
+      ]
+    },
+    {
+      "plugin": "Dorrough Surround 5.1",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Dorrough Surround 5.1.bundle/Contents/Resources/Dorrough.pdf"
+      ]
+    },
+    {
+      "plugin": "Doubler",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Doubler.bundle/Contents/Resources/Doubler.pdf"
+      ]
+    },
+    {
+      "plugin": "EMO-D5",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/EMO-D5.bundle/Contents/Resources/EMO D-5.pdf"
+      ]
+    },
+    {
+      "plugin": "EMO-F2",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/EMO-F2.bundle/Contents/Resources/EMO-F2.pdf"
+      ]
+    },
+    {
+      "plugin": "EMO-IEM",
+      "has_local_pdf": false,
+      "pdfs": []
+    },
+    {
+      "plugin": "EMO-Q4",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/EMO-Q4.bundle/Contents/Resources/EMO-Q4.pdf"
+      ]
+    },
+    {
+      "plugin": "EddieKramer BA",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/EddieKramer BA.bundle/Contents/Resources/EKramer BA.pdf"
+      ]
+    },
+    {
+      "plugin": "EddieKramer DR",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/EddieKramer DR.bundle/Contents/Resources/EKramer DR.pdf"
+      ]
+    },
+    {
+      "plugin": "EddieKramer FX",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/EddieKramer FX.bundle/Contents/Resources/EKramer FX.pdf"
+      ]
+    },
+    {
+      "plugin": "EddieKramer GT",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/EddieKramer GT.bundle/Contents/Resources/EKramer GT.pdf"
+      ]
+    },
+    {
+      "plugin": "EddieKramer VC",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/EddieKramer VC.bundle/Contents/Resources/EKramer VC.pdf"
+      ]
+    },
+    {
+      "plugin": "Electric Grand 80",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Electric Grand 80.bundle/Contents/Resources/Electric Grand 80.pdf"
+      ]
+    },
+    {
+      "plugin": "Electric200",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Electric200.bundle/Contents/Resources/Electric200.pdf"
+      ]
+    },
+    {
+      "plugin": "Electric88",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Electric88.bundle/Contents/Resources/Electric88.pdf"
+      ]
+    },
+    {
+      "plugin": "Element2",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Element2.bundle/Contents/Resources/Element.pdf"
+      ]
+    },
+    {
+      "plugin": "Enigma",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Enigma.bundle/Contents/Resources/Enigma.pdf"
+      ]
+    },
+    {
+      "plugin": "F6",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/F6.bundle/Contents/Resources/F6.pdf"
+      ]
+    },
+    {
+      "plugin": "Flow Motion",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Flow Motion.bundle/Contents/Resources/Flow Motion.pdf"
+      ]
+    },
+    {
+      "plugin": "GEQ",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/GEQ.bundle/Contents/Resources/GEQ.pdf"
+      ]
+    },
+    {
+      "plugin": "GTRAmp",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/GTRAmp.bundle/Contents/Resources/GTR Amp.pdf"
+      ]
+    },
+    {
+      "plugin": "GTRSoloToolRack",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/GTRSoloToolRack.bundle/Contents/Resources/GTRSoloToolRack.pdf"
+      ]
+    },
+    {
+      "plugin": "GTRStomp",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/GTRStomp.bundle/Contents/Resources/GTR Stomp.pdf",
+        "/Applications/Waves/Plug-Ins V16/GTRStomp.bundle/Contents/Resources/GTRInterfaceManual.pdf"
+      ]
+    },
+    {
+      "plugin": "GTRToolRack",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/GTRToolRack.bundle/Contents/Resources/GTR ToolRack.pdf"
+      ]
+    },
+    {
+      "plugin": "GTRTuner",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/GTRTuner.bundle/Contents/Resources/GTR Tuner.pdf"
+      ]
+    },
+    {
+      "plugin": "GrandRhapsody",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/GrandRhapsody.bundle/Contents/Resources/Grand Rhapsody.pdf"
+      ]
+    },
+    {
+      "plugin": "Greg Wells MixCentric",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Greg Wells MixCentric.bundle/Contents/Resources/Greg Wells MixCentric.pdf"
+      ]
+    },
+    {
+      "plugin": "Greg Wells PianoCentric",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Greg Wells PianoCentric.bundle/Contents/Resources/Greg Wells PianoCentric.pdf"
+      ]
+    },
+    {
+      "plugin": "Greg Wells ToneCentric",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Greg Wells ToneCentric.bundle/Contents/Resources/Greg Wells ToneCentric.pdf"
+      ]
+    },
+    {
+      "plugin": "Greg Wells VoiceCentric",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Greg Wells VoiceCentric.bundle/Contents/Resources/Greg Wells VoiceCentric.pdf"
+      ]
+    },
+    {
+      "plugin": "H-Comp",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/H-Comp.bundle/Contents/Resources/H-Comp.pdf"
+      ]
+    },
+    {
+      "plugin": "H-Delay",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/H-Delay.bundle/Contents/Resources/H-Delay.pdf"
+      ]
+    },
+    {
+      "plugin": "H-EQ",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/H-EQ.bundle/Contents/Resources/H-EQ.pdf"
+      ]
+    },
+    {
+      "plugin": "H-Reverb",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/H-Reverb.bundle/Contents/Resources/H-Reverb.pdf"
+      ]
+    },
+    {
+      "plugin": "IDX Intelligent Dynamics",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/IDX Intelligent Dynamics.bundle/Contents/Resources/IDX Intelligent Dynamics.pdf"
+      ]
+    },
+    {
+      "plugin": "IMPusher",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/IMPusher.bundle/Contents/Resources/IMPusher.pdf"
+      ]
+    },
+    {
+      "plugin": "IR-1",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/IR-1.bundle/Contents/Resources/IR-1.pdf"
+      ]
+    },
+    {
+      "plugin": "IR-360",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/IR-360.bundle/Contents/Resources/IR-1.pdf"
+      ]
+    },
+    {
+      "plugin": "IR-L",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/IR-L.bundle/Contents/Resources/IR-1.pdf"
+      ]
+    },
+    {
+      "plugin": "IRLive",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/IRLive.bundle/Contents/Resources/IRLive.pdf"
+      ]
+    },
+    {
+      "plugin": "Immersive Wrapper",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Immersive Wrapper.bundle/Contents/Resources/Immersive Wrapper.pdf"
+      ]
+    },
+    {
+      "plugin": "InPhase",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/InPhase.bundle/Contents/Resources/InPhase.pdf"
+      ]
+    },
+    {
+      "plugin": "InPhase LT",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/InPhase LT.bundle/Contents/Resources/InPhase.pdf"
+      ]
+    },
+    {
+      "plugin": "InTrigger",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/InTrigger.bundle/Contents/Resources/InTrigger.pdf"
+      ]
+    },
+    {
+      "plugin": "InTrigger Live",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/InTrigger Live.bundle/Contents/Resources/InTrigger.pdf"
+      ]
+    },
+    {
+      "plugin": "J37",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/J37.bundle/Contents/Resources/J37.pdf"
+      ]
+    },
+    {
+      "plugin": "JJP-Bass",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/JJP-Bass.bundle/Contents/Resources/JJP-Bass.pdf"
+      ]
+    },
+    {
+      "plugin": "JJP-Cymb-Perc",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/JJP-Cymb-Perc.bundle/Contents/Resources/JJP-Cymb-Perc.pdf"
+      ]
+    },
+    {
+      "plugin": "JJP-Drums",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/JJP-Drums.bundle/Contents/Resources/JJP-Drums.pdf"
+      ]
+    },
+    {
+      "plugin": "JJP-Guitars",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/JJP-Guitars.bundle/Contents/Resources/JJP-Guitars.pdf"
+      ]
+    },
+    {
+      "plugin": "JJP-Strings-Keys",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/JJP-Strings-Keys.bundle/Contents/Resources/JJP-Strings-Keys.pdf"
+      ]
+    },
+    {
+      "plugin": "JJP-Vocals",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/JJP-Vocals.bundle/Contents/Resources/JJP-Vocals.pdf"
+      ]
+    },
+    {
+      "plugin": "Kaleidoscopes",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Kaleidoscopes.bundle/Contents/Resources/Kaleidoscopes.pdf"
+      ]
+    },
+    {
+      "plugin": "Key Detector",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Key Detector.bundle/Contents/Resources/Key Detector.pdf"
+      ]
+    },
+    {
+      "plugin": "KingsMic",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/KingsMic.bundle/Contents/Resources/KingsMic.pdf"
+      ]
+    },
+    {
+      "plugin": "KramerHLS",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/KramerHLS.bundle/Contents/Resources/Kramer HLS.pdf"
+      ]
+    },
+    {
+      "plugin": "KramerPIE",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/KramerPIE.bundle/Contents/Resources/Kramer PIE.pdf"
+      ]
+    },
+    {
+      "plugin": "KramerTape",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/KramerTape.bundle/Contents/Resources/Kramer Tape.pdf"
+      ]
+    },
+    {
+      "plugin": "L1",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/L1.bundle/Contents/Resources/L1.pdf"
+      ]
+    },
+    {
+      "plugin": "L2",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/L2.bundle/Contents/Resources/L2.pdf"
+      ]
+    },
+    {
+      "plugin": "L3 Multi",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/L3 Multi.bundle/Contents/Resources/L3.pdf"
+      ]
+    },
+    {
+      "plugin": "L3 Ultra",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/L3 Ultra.bundle/Contents/Resources/L3.pdf"
+      ]
+    },
+    {
+      "plugin": "L3-16",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/L3-16.bundle/Contents/Resources/L3-16.pdf"
+      ]
+    },
+    {
+      "plugin": "L3-LL Multi",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/L3-LL Multi.bundle/Contents/Resources/L3-LL.pdf"
+      ]
+    },
+    {
+      "plugin": "L3-LL Ultra",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/L3-LL Ultra.bundle/Contents/Resources/L3-LL.pdf"
+      ]
+    },
+    {
+      "plugin": "L360",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/L360.bundle/Contents/Resources/IDR360.pdf",
+        "/Applications/Waves/Plug-Ins V16/L360.bundle/Contents/Resources/L360.pdf",
+        "/Applications/Waves/Plug-Ins V16/L360.bundle/Contents/Resources/Waves360.pdf"
+      ]
+    },
+    {
+      "plugin": "L4 Ultramaximizer",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/L4 Ultramaximizer.bundle/Contents/Resources/L4 Ultramaximizer.pdf"
+      ]
+    },
+    {
+      "plugin": "LFE360",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/LFE360.bundle/Contents/Resources/LFE360.pdf",
+        "/Applications/Waves/Plug-Ins V16/LFE360.bundle/Contents/Resources/Waves360.pdf"
+      ]
+    },
+    {
+      "plugin": "Lil Tube",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Lil Tube.bundle/Contents/Resources/Lil Tube.pdf"
+      ]
+    },
+    {
+      "plugin": "LinEQ",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/LinEQ.bundle/Contents/Resources/LinEQ.pdf"
+      ]
+    },
+    {
+      "plugin": "LinMB",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/LinMB.bundle/Contents/Resources/LinMB.pdf"
+      ]
+    },
+    {
+      "plugin": "LoAir",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/LoAir.bundle/Contents/Resources/LoAir.pdf"
+      ]
+    },
+    {
+      "plugin": "Lofi Space",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Lofi Space.bundle/Contents/Resources/Lofi Space.pdf"
+      ]
+    },
+    {
+      "plugin": "MDMX Distortion",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MDMX Distortion.bundle/Contents/Resources/MDMX Trio.pdf"
+      ]
+    },
+    {
+      "plugin": "MV2",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MV2.bundle/Contents/Resources/MV2.pdf"
+      ]
+    },
+    {
+      "plugin": "MV360",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MV360.bundle/Contents/Resources/MV360.pdf"
+      ]
+    },
+    {
+      "plugin": "Magma StressBox",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Magma StressBox.bundle/Contents/Resources/Magma StressBox.pdf"
+      ]
+    },
+    {
+      "plugin": "MagmaChannelStrip",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MagmaChannelStrip.bundle/Contents/Resources/MagmaChannelStrip.pdf"
+      ]
+    },
+    {
+      "plugin": "MagmaSprings",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MagmaSprings.bundle/Contents/Resources/MagmaSprings.pdf"
+      ]
+    },
+    {
+      "plugin": "MannyM-Delay",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MannyM-Delay.bundle/Contents/Resources/MannyM-Delay.pdf"
+      ]
+    },
+    {
+      "plugin": "MannyM-Distortion",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MannyM-Distortion.bundle/Contents/Resources/MannyM-Distortion.pdf"
+      ]
+    },
+    {
+      "plugin": "MannyM-EQ",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MannyM-EQ.bundle/Contents/Resources/MannyM-EQ.pdf"
+      ]
+    },
+    {
+      "plugin": "MannyM-Reverb",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MannyM-Reverb.bundle/Contents/Resources/MannyM-Reverb.pdf"
+      ]
+    },
+    {
+      "plugin": "MannyM-ToneShaper",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MannyM-ToneShaper.bundle/Contents/Resources/MannyM-ToneShaper.pdf"
+      ]
+    },
+    {
+      "plugin": "MannyM-TripleD",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MannyM-TripleD.bundle/Contents/Resources/MannyM-TripleD.pdf"
+      ]
+    },
+    {
+      "plugin": "Maserati ACG",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Maserati ACG.bundle/Contents/Resources/Maserati ACG.pdf"
+      ]
+    },
+    {
+      "plugin": "Maserati B72",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Maserati B72.bundle/Contents/Resources/Maserati B72.pdf"
+      ]
+    },
+    {
+      "plugin": "Maserati DRM",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Maserati DRM.bundle/Contents/Resources/Maserati DRM.pdf"
+      ]
+    },
+    {
+      "plugin": "Maserati GRP",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Maserati GRP.bundle/Contents/Resources/Maserati GRP.pdf"
+      ]
+    },
+    {
+      "plugin": "Maserati GTi",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Maserati GTi.bundle/Contents/Resources/Maserati GTi.pdf"
+      ]
+    },
+    {
+      "plugin": "Maserati HMX",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Maserati HMX.bundle/Contents/Resources/Maserati HMX.pdf"
+      ]
+    },
+    {
+      "plugin": "Maserati VX1",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Maserati VX1.bundle/Contents/Resources/Maserati VX1.pdf"
+      ]
+    },
+    {
+      "plugin": "MaxxBass",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MaxxBass.bundle/Contents/Resources/MaxxBass.pdf"
+      ]
+    },
+    {
+      "plugin": "MaxxVolume",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MaxxVolume.bundle/Contents/Resources/MaxxVolume.pdf"
+      ]
+    },
+    {
+      "plugin": "MetaFilter",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MetaFilter.bundle/Contents/Resources/MetaFilter.pdf"
+      ]
+    },
+    {
+      "plugin": "MetaFlanger",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MetaFlanger.bundle/Contents/Resources/MetaFlanger.pdf"
+      ]
+    },
+    {
+      "plugin": "MondoMod",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MondoMod.bundle/Contents/Resources/MondoMod.pdf"
+      ]
+    },
+    {
+      "plugin": "Morphoder",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Morphoder.bundle/Contents/Resources/Morphoder.pdf"
+      ]
+    },
+    {
+      "plugin": "MultiMod Rack",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/MultiMod Rack.bundle/Contents/Resources/MultiMod.pdf"
+      ]
+    },
+    {
+      "plugin": "NLS",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/NLS.bundle/Contents/Resources/NLS.pdf"
+      ]
+    },
+    {
+      "plugin": "NS1",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/NS1.bundle/Contents/Resources/NS1.pdf"
+      ]
+    },
+    {
+      "plugin": "NX",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/NX.bundle/Contents/Resources/HeadModelingHelp.pdf",
+        "/Applications/Waves/Plug-Ins V16/NX.bundle/Contents/Resources/NX.pdf"
+      ]
+    },
+    {
+      "plugin": "Nx Germano Studios",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Nx Germano Studios.bundle/Contents/Resources/Nx Germano Studios.pdf"
+      ]
+    },
+    {
+      "plugin": "Nx Ocean Way Nashville",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Nx Ocean Way Nashville.bundle/Contents/Resources/Nx Ocean Way Nashville.pdf"
+      ]
+    },
+    {
+      "plugin": "OKBrighter",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/OKBrighter.bundle/Contents/Resources/OneKnob Series.pdf"
+      ]
+    },
+    {
+      "plugin": "OKDriver",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/OKDriver.bundle/Contents/Resources/OneKnob Series.pdf"
+      ]
+    },
+    {
+      "plugin": "OKFilter",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/OKFilter.bundle/Contents/Resources/OneKnob Series.pdf"
+      ]
+    },
+    {
+      "plugin": "OKLouder",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/OKLouder.bundle/Contents/Resources/OneKnob Series.pdf"
+      ]
+    },
+    {
+      "plugin": "OKPhatter",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/OKPhatter.bundle/Contents/Resources/OneKnob Series.pdf"
+      ]
+    },
+    {
+      "plugin": "OKPressure",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/OKPressure.bundle/Contents/Resources/OneKnob Series.pdf"
+      ]
+    },
+    {
+      "plugin": "OKPumper",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/OKPumper.bundle/Contents/Resources/OneKnob Pumper.pdf"
+      ]
+    },
+    {
+      "plugin": "OKWetter",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/OKWetter.bundle/Contents/Resources/OneKnob Series.pdf"
+      ]
+    },
+    {
+      "plugin": "OVox",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/OVox.bundle/Contents/Resources/OVox Vocal ReSynthesis.pdf"
+      ]
+    },
+    {
+      "plugin": "PAZ",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/PAZ.bundle/Contents/Resources/PAZ.pdf"
+      ]
+    },
+    {
+      "plugin": "PRS Supermodels",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/PRS Supermodels.bundle/Contents/Resources/PRSSupermodels.pdf"
+      ]
+    },
+    {
+      "plugin": "PS22",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/PS22.bundle/Contents/Resources/PS22.pdf"
+      ]
+    },
+    {
+      "plugin": "PlaylistRider",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/PlaylistRider.bundle/Contents/Resources/Playlist Rider.pdf"
+      ]
+    },
+    {
+      "plugin": "PuigChild",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/PuigChild.bundle/Contents/Resources/PuigChild.pdf"
+      ]
+    },
+    {
+      "plugin": "PuigTec",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/PuigTec.bundle/Contents/Resources/PuigTec EQP1A.pdf",
+        "/Applications/Waves/Plug-Ins V16/PuigTec.bundle/Contents/Resources/PuigTec MEQ5.pdf"
+      ]
+    },
+    {
+      "plugin": "Q-Clone",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Q-Clone.bundle/Contents/Resources/Q-Clone.pdf"
+      ]
+    },
+    {
+      "plugin": "Q10",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Q10.bundle/Contents/Resources/Q10.pdf",
+        "/Applications/Waves/Plug-Ins V16/Q10.bundle/Contents/Resources/Q10SetupGuide.pdf"
+      ]
+    },
+    {
+      "plugin": "R360",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/R360.bundle/Contents/Resources/R360.pdf",
+        "/Applications/Waves/Plug-Ins V16/R360.bundle/Contents/Resources/Waves360.pdf"
+      ]
+    },
+    {
+      "plugin": "RBass",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/RBass.bundle/Contents/Resources/RBass.pdf"
+      ]
+    },
+    {
+      "plugin": "RChannel",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/RChannel.bundle/Contents/Resources/RChannel.pdf"
+      ]
+    },
+    {
+      "plugin": "RComp",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/RComp.bundle/Contents/Resources/RComp.pdf"
+      ]
+    },
+    {
+      "plugin": "RDeEsser",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/RDeEsser.bundle/Contents/Resources/RDeEsser.pdf"
+      ]
+    },
+    {
+      "plugin": "REDD17",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/REDD17.bundle/Contents/Resources/REDD 17.pdf"
+      ]
+    },
+    {
+      "plugin": "REDD37-51",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/REDD37-51.bundle/Contents/Resources/REDD37-51.pdf"
+      ]
+    },
+    {
+      "plugin": "REQ",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/REQ.bundle/Contents/Resources/REQ.pdf"
+      ]
+    },
+    {
+      "plugin": "RS56",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/RS56.bundle/Contents/Resources/RS56.pdf"
+      ]
+    },
+    {
+      "plugin": "RVerb",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/RVerb.bundle/Contents/Resources/RVerb.pdf"
+      ]
+    },
+    {
+      "plugin": "RVox",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/RVox.bundle/Contents/Resources/RVox.pdf"
+      ]
+    },
+    {
+      "plugin": "Reel ADT",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Reel ADT.bundle/Contents/Resources/Reel ADT.pdf"
+      ]
+    },
+    {
+      "plugin": "RenAxx",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/RenAxx.bundle/Contents/Resources/RenAxx.pdf"
+      ]
+    },
+    {
+      "plugin": "Retro Fi",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Retro Fi.bundle/Contents/Resources/Retro Fi.pdf"
+      ]
+    },
+    {
+      "plugin": "S1",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/S1.bundle/Contents/Resources/S1.pdf"
+      ]
+    },
+    {
+      "plugin": "S360",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/S360.bundle/Contents/Resources/M360.pdf",
+        "/Applications/Waves/Plug-Ins V16/S360.bundle/Contents/Resources/S360.pdf",
+        "/Applications/Waves/Plug-Ins V16/S360.bundle/Contents/Resources/Waves360.pdf"
+      ]
+    },
+    {
+      "plugin": "SSL E-Channel",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/SSL E-Channel.bundle/Contents/Resources/SSLChannel.pdf"
+      ]
+    },
+    {
+      "plugin": "SSL EV2 Channel",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/SSL EV2 Channel.bundle/Contents/Resources/SSL EV2 Channel.pdf"
+      ]
+    },
+    {
+      "plugin": "SSL G-Channel",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/SSL G-Channel.bundle/Contents/Resources/SSLChannel.pdf"
+      ]
+    },
+    {
+      "plugin": "SSLComp",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/SSLComp.bundle/Contents/Resources/SSLComp.pdf"
+      ]
+    },
+    {
+      "plugin": "SSLEQ",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/SSLEQ.bundle/Contents/Resources/SSLEQ.pdf"
+      ]
+    },
+    {
+      "plugin": "Saphira",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Saphira.bundle/Contents/Resources/Saphira.pdf"
+      ]
+    },
+    {
+      "plugin": "Scheps 73",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Scheps 73.bundle/Contents/Resources/Scheps 73.pdf"
+      ]
+    },
+    {
+      "plugin": "Scheps Omni Channel",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Scheps Omni Channel.bundle/Contents/Resources/Scheps Omni Channel.pdf"
+      ]
+    },
+    {
+      "plugin": "Scheps Parallel Particles",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Scheps Parallel Particles.bundle/Contents/Resources/Scheps Parallel Particles.pdf"
+      ]
+    },
+    {
+      "plugin": "Sibilance",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Sibilance.bundle/Contents/Resources/Sibilance.pdf"
+      ]
+    },
+    {
+      "plugin": "SignalGenerator",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/SignalGenerator.bundle/Contents/Resources/SignalGenerator.pdf"
+      ]
+    },
+    {
+      "plugin": "Silk Vocal",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Silk Vocal.bundle/Contents/Resources/Silk Vocal.pdf"
+      ]
+    },
+    {
+      "plugin": "Smack Attack",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Smack Attack.bundle/Contents/Resources/Smack Attack.pdf"
+      ]
+    },
+    {
+      "plugin": "SoundShifter",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/SoundShifter.bundle/Contents/Resources/SoundShifter.pdf"
+      ]
+    },
+    {
+      "plugin": "Space Rider",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Space Rider.bundle/Contents/Resources/Space Rider.pdf"
+      ]
+    },
+    {
+      "plugin": "Spherix Immersive Compressor",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Spherix Immersive Compressor.bundle/Contents/Resources/Spherix Immersive Compressor.pdf"
+      ]
+    },
+    {
+      "plugin": "Spherix Immersive Limiter",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Spherix Immersive Limiter.bundle/Contents/Resources/Spherix Immersive Limiter.pdf"
+      ]
+    },
+    {
+      "plugin": "StudioVerse Audio Effects",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/StudioVerse Audio Effects.bundle/Contents/Resources/StudioVerse Audio Effects.pdf"
+      ]
+    },
+    {
+      "plugin": "StudioVerse Instruments",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/StudioVerse Instruments.bundle/Contents/Resources/StudioVerse Instruments.pdf"
+      ]
+    },
+    {
+      "plugin": "Sub Align",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Sub Align.bundle/Contents/Resources/Sub Align.pdf"
+      ]
+    },
+    {
+      "plugin": "Submarine",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Submarine.bundle/Contents/Resources/Submarine.pdf"
+      ]
+    },
+    {
+      "plugin": "SuperTap",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/SuperTap.bundle/Contents/Resources/SuperTap.pdf"
+      ]
+    },
+    {
+      "plugin": "Sync Vx",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Sync Vx.bundle/Contents/Resources/Sync Vx.pdf"
+      ]
+    },
+    {
+      "plugin": "TG12345",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/TG12345.bundle/Contents/Resources/TG12345.pdf"
+      ]
+    },
+    {
+      "plugin": "TRACT",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/TRACT.bundle/Contents/Resources/TRACT System Calibration.pdf"
+      ]
+    },
+    {
+      "plugin": "Torque",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Torque.bundle/Contents/Resources/Torque.pdf"
+      ]
+    },
+    {
+      "plugin": "TransX",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/TransX.bundle/Contents/Resources/TransX.pdf"
+      ]
+    },
+    {
+      "plugin": "TrueVerb",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/TrueVerb.bundle/Contents/Resources/TrueVerb.pdf"
+      ]
+    },
+    {
+      "plugin": "UM",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/UM.bundle/Contents/Resources/UM.pdf"
+      ]
+    },
+    {
+      "plugin": "UltraPitch",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/UltraPitch.bundle/Contents/Resources/UltraPitch.pdf"
+      ]
+    },
+    {
+      "plugin": "VComp",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/VComp.bundle/Contents/Resources/VComp.pdf"
+      ]
+    },
+    {
+      "plugin": "VEQ3",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/VEQ3.bundle/Contents/Resources/VEQ3.pdf"
+      ]
+    },
+    {
+      "plugin": "VEQ4",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/VEQ4.bundle/Contents/Resources/VEQ4.pdf"
+      ]
+    },
+    {
+      "plugin": "VU Meter",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/VU Meter.bundle/Contents/Resources/VU Meter.pdf"
+      ]
+    },
+    {
+      "plugin": "Vitamin",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Vitamin.bundle/Contents/Resources/Vitamin.pdf"
+      ]
+    },
+    {
+      "plugin": "Vocal Bender",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Vocal Bender.bundle/Contents/Resources/Vocal Bender.pdf"
+      ]
+    },
+    {
+      "plugin": "Vocal Rider",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Vocal Rider.bundle/Contents/Resources/Vocal Rider.pdf"
+      ]
+    },
+    {
+      "plugin": "Voltage Amps Bass",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Voltage Amps Bass.bundle/Contents/Resources/Voltage Amps Bass.pdf"
+      ]
+    },
+    {
+      "plugin": "Voltage Amps Guitar",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Voltage Amps Guitar.bundle/Contents/Resources/Voltage Amps Guitar.pdf"
+      ]
+    },
+    {
+      "plugin": "W43",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/W43.bundle/Contents/Resources/W43.pdf"
+      ]
+    },
+    {
+      "plugin": "WLM",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/WLM.bundle/Contents/Resources/WLM.pdf"
+      ]
+    },
+    {
+      "plugin": "WLM Plus",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/WLM Plus.bundle/Contents/Resources/WLM.pdf"
+      ]
+    },
+    {
+      "plugin": "WNS",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/WNS.bundle/Contents/Resources/WNS.pdf"
+      ]
+    },
+    {
+      "plugin": "Waves Gemstones",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Waves Gemstones.bundle/Contents/Resources/Waves Gemstones.pdf"
+      ]
+    },
+    {
+      "plugin": "Waves Harmony",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Waves Harmony.bundle/Contents/Resources/Waves Harmony.pdf"
+      ]
+    },
+    {
+      "plugin": "Waves Stream",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Waves Stream.bundle/Contents/Resources/Waves Stream.pdf"
+      ]
+    },
+    {
+      "plugin": "Waves Tune Real-Time",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Waves Tune Real-Time.bundle/Contents/Resources/Waves Tune Real-Time.pdf"
+      ]
+    },
+    {
+      "plugin": "WavesTune",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/WavesTune.bundle/Contents/Resources/Waves Tune.pdf"
+      ]
+    },
+    {
+      "plugin": "WavesTune LT",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/WavesTune LT.bundle/Contents/Resources/Waves Tune.pdf"
+      ]
+    },
+    {
+      "plugin": "X-Click",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/X-Click.bundle/Contents/Resources/X-Click.pdf"
+      ]
+    },
+    {
+      "plugin": "X-Crackle",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/X-Crackle.bundle/Contents/Resources/X-Crackle.pdf"
+      ]
+    },
+    {
+      "plugin": "X-FDBK",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/X-FDBK.bundle/Contents/Resources/X-FDBK.pdf"
+      ]
+    },
+    {
+      "plugin": "X-Hum",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/X-Hum.bundle/Contents/Resources/X-Hum.pdf"
+      ]
+    },
+    {
+      "plugin": "X-Noise",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/X-Noise.bundle/Contents/Resources/X-Noise.pdf"
+      ]
+    },
+    {
+      "plugin": "Z-Noise",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/Z-Noise.bundle/Contents/Resources/Z-Noise.pdf"
+      ]
+    },
+    {
+      "plugin": "dbx-160",
+      "has_local_pdf": true,
+      "pdfs": [
+        "/Applications/Waves/Plug-Ins V16/dbx-160.bundle/Contents/Resources/dbx-160.pdf"
+      ]
+    }
+  ]
+}

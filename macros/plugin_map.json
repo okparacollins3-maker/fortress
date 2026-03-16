@@ -1,0 +1,5 @@
+{
+  "channel_eq": {
+    "high_cut_hz": "set_eq_high_cut"
+  }
+}

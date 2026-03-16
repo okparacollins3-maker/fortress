@@ -1,0 +1,984 @@
+{
+  "version": 1,
+  "description": "Plugins requiring manual validation before autonomous use.",
+  "summary": {
+    "queue_count": 53,
+    "tier_1_critical": 6,
+    "tier_2_important": 18,
+    "tier_3_complete": 29
+  },
+  "plugins": [
+    {
+      "plugin": "API-550",
+      "priority_tier": "tier_1_critical",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "saturation"
+      ],
+      "control_count": 7,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "API-560",
+      "priority_tier": "tier_1_critical",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "reverb",
+        "saturation"
+      ],
+      "control_count": 7,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Clarity Vx",
+      "priority_tier": "tier_1_critical",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "imaging",
+        "noise reduction"
+      ],
+      "control_count": 2,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "MV2",
+      "priority_tier": "tier_1_critical",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression"
+      ],
+      "control_count": 3,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "REQ",
+      "priority_tier": "tier_1_critical",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "pitch processing"
+      ],
+      "control_count": 10,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Sibilance",
+      "priority_tier": "tier_1_critical",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression",
+        "de-essing",
+        "pitch processing"
+      ],
+      "control_count": 3,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "EMO-IEM",
+      "priority_tier": "tier_2_important",
+      "confidence": "low",
+      "source_status": "bundle_metadata_fallback",
+      "capabilities": [
+        "spatial monitoring",
+        "imaging",
+        "surround",
+        "gain control"
+      ],
+      "control_count": 24,
+      "gaps": [
+        "No local PDF manual found; review built from bundle metadata only."
+      ],
+      "confidence_reasons": [
+        "No local manual PDF; review is based on bundle metadata only.",
+        "Overview summary extracted from source.",
+        "Capability coverage is broad enough for autonomous reasoning.",
+        "Control domains extracted from source text.",
+        "No local PDF manual found; review built from bundle metadata only."
+      ]
+    },
+    {
+      "plugin": "BB Tubes",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression",
+        "equalization",
+        "saturation"
+      ],
+      "control_count": 7,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Center",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "reverb",
+        "transient shaping"
+      ],
+      "control_count": 8,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "EMO-F2",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization"
+      ],
+      "control_count": 3,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "EMO-Q4",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization"
+      ],
+      "control_count": 4,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "GEQ",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "delay",
+        "sidechain"
+      ],
+      "control_count": 14,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Greg Wells ToneCentric",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression",
+        "saturation",
+        "metering"
+      ],
+      "control_count": 1,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "JJP-Drums",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "reverb",
+        "spatial monitoring"
+      ],
+      "control_count": 5,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "KramerPIE",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression",
+        "saturation"
+      ],
+      "control_count": 11,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "LoAir",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "saturation",
+        "imaging",
+        "pitch processing"
+      ],
+      "control_count": 10,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "NS1",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "noise reduction"
+      ],
+      "control_count": 4,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "PuigTec",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "saturation"
+      ],
+      "control_count": 8,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "RS56",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization"
+      ],
+      "control_count": 10,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Sub Align",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "delay"
+      ],
+      "control_count": 13,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "VU Meter",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "reverb",
+        "delay",
+        "spatial monitoring"
+      ],
+      "control_count": 1,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "WNS",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "noise reduction"
+      ],
+      "control_count": 4,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "X-FDBK",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "delay",
+        "saturation"
+      ],
+      "control_count": 6,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "MaxxVolume",
+      "priority_tier": "tier_2_important",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression",
+        "gating"
+      ],
+      "control_count": 0,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control extraction is weak or absent."
+      ]
+    },
+    {
+      "plugin": "Aphex AX",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "saturation"
+      ],
+      "control_count": 12,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "COSMOS",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "pitch processing",
+        "sampling"
+      ],
+      "control_count": 3,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "DTS Neural DownMix",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "limiting",
+        "imaging",
+        "pitch processing"
+      ],
+      "control_count": 2,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "DTS Neural UpMix",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "limiting",
+        "imaging",
+        "pitch processing"
+      ],
+      "control_count": 3,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "EddieKramer BA",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression",
+        "reverb"
+      ],
+      "control_count": 12,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "EddieKramer DR",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "reverb",
+        "gating"
+      ],
+      "control_count": 9,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "EddieKramer FX",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "reverb",
+        "delay",
+        "saturation"
+      ],
+      "control_count": 12,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "EddieKramer VC",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression",
+        "reverb",
+        "delay"
+      ],
+      "control_count": 17,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "GTRTuner",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "pitch processing",
+        "spatial monitoring"
+      ],
+      "control_count": 8,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Greg Wells PianoCentric",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "delay",
+        "metering"
+      ],
+      "control_count": 2,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "IRLive",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "reverb",
+        "delay",
+        "pitch processing"
+      ],
+      "control_count": 10,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "JJP-Cymb-Perc",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "reverb",
+        "spatial monitoring"
+      ],
+      "control_count": 3,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "JJP-Guitars",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "spatial monitoring"
+      ],
+      "control_count": 3,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Key Detector",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "pitch processing"
+      ],
+      "control_count": 1,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "KingsMic",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "reverb"
+      ],
+      "control_count": 4,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "LFE360",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization"
+      ],
+      "control_count": 1,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "MV360",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression",
+        "sidechain",
+        "imaging"
+      ],
+      "control_count": 2,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Maserati DRM",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "reverb",
+        "saturation",
+        "spatial monitoring"
+      ],
+      "control_count": 6,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "NLS",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "saturation"
+      ],
+      "control_count": 15,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "PlaylistRider",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression",
+        "limiting",
+        "metering"
+      ],
+      "control_count": 5,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "REDD17",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "saturation"
+      ],
+      "control_count": 19,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "REDD37-51",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "saturation"
+      ],
+      "control_count": 17,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "RenAxx",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "compression",
+        "limiting",
+        "transient shaping"
+      ],
+      "control_count": 2,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Scheps 73",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "equalization",
+        "saturation"
+      ],
+      "control_count": 20,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "SignalGenerator",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "pitch processing"
+      ],
+      "control_count": 4,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Torque",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "saturation",
+        "pitch processing"
+      ],
+      "control_count": 5,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "W43",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "noise reduction"
+      ],
+      "control_count": 1,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Waves Stream",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text",
+      "capabilities": [
+        "delay",
+        "sidechain",
+        "spatial monitoring"
+      ],
+      "control_count": 1,
+      "gaps": [],
+      "confidence_reasons": [
+        "Primary source is extracted manual text.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control domains extracted from source text."
+      ]
+    },
+    {
+      "plugin": "Lil Tube",
+      "priority_tier": "tier_3_complete",
+      "confidence": "medium",
+      "source_status": "manual_text_recovered_partial",
+      "capabilities": [
+        "saturation"
+      ],
+      "control_count": 0,
+      "gaps": [
+        "Primary PDF extraction failed; recovered from alternate local parse."
+      ],
+      "confidence_reasons": [
+        "Manual text is partial recovery, not clean primary extraction.",
+        "Overview summary extracted from source.",
+        "Capability coverage is limited; use review-first behavior.",
+        "Control extraction is weak or absent.",
+        "Primary PDF extraction failed; recovered from alternate local parse."
+      ]
+    }
+  ]
+}

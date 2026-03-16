@@ -1,0 +1,137 @@
+{"timestamp": 1773179035.383687, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773179036.92232, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773179103.693843, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773179130.161769, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773179571.341181, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773179660.533849, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773179715.663157, "plugin": "H-Reverb", "parameter": "fm_mix", "value": 50, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179734.3735821, "plugin": "CLA-76", "parameter": "input_gain_control", "value": -10, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179815.307531, "plugin": "Q10", "parameter": "param_band_freq_l_0", "value": 1000, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179818.3043141, "plugin": "L2", "parameter": "thresh_slider", "value": -6, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179821.4051049, "plugin": "Abbey Road Chambers", "parameter": "dry_wet", "value": 40, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179883.5318751, "plugin": "H-Reverb", "parameter": "dry_wet", "value": 50, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179897.2312021, "plugin": "H-Reverb", "parameter": "dry_wet", "value": 50, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179900.331031, "plugin": "CLA-76", "parameter": "input_gain_control", "value": -10, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179903.428858, "plugin": "Q10", "parameter": "param_band_freq_l_0", "value": 1000, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179906.4256089, "plugin": "L2", "parameter": "thresh_slider", "value": -6, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179921.9669278, "plugin": "SSL EV2 Channel", "parameter": "drive", "value": 75, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773179925.052002, "plugin": "Abbey Road Chambers", "parameter": "dry_wet", "value": 40, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179972.174537, "plugin": "SSL EV2 Channel", "parameter": "line", "value": 10.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179975.169952, "plugin": "SSL EV2 Channel", "parameter": "line", "value": 20.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773179978.152166, "plugin": "SSL EV2 Channel", "parameter": "line", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180067.9031749, "plugin": "API-2500", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180070.989957, "plugin": "API-550", "parameter": "high_gain", "value": 5.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180074.06953, "plugin": "API-560", "parameter": "analog", "value": 0.5, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180077.1543932, "plugin": "AR TG Meter Bridge", "parameter": "headroom_l", "value": 15.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180080.244135, "plugin": "ARPlates", "parameter": "dry_wet", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180083.368475, "plugin": "Abbey Road Chambers", "parameter": "dry_wet", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180086.4742348, "plugin": "Abbey Road RS124", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180089.5943758, "plugin": "Abbey Road Saturator", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180092.686647, "plugin": "Abbey Road Studio 3", "parameter": "c_mute", "value": 0.5, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180095.7718122, "plugin": "Abbey Road TG Mastering Chain", "parameter": "output_gain", "value": -6.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180098.8084412, "plugin": "Abbey Road Vinyl", "parameter": "param_input_gain_no_ip", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180101.905975, "plugin": "Aphex AX", "parameter": "ax_mix", "value": 5.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180104.9905229, "plugin": "AudioTrack", "parameter": "band_1_gain", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180108.071878, "plugin": "B360", "parameter": "input_gain", "value": -6.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180111.099218, "plugin": "BB Tubes", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180114.0584261, "plugin": "Bass Fingers", "parameter": "drive_mix", "value": 5.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773180130.879717, "plugin": "Bass Rider", "parameter": "mix", "value": -11.5, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180227.2961972, "plugin": "Bass Slapper", "parameter": "mix", "value": 5.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180243.390361, "plugin": "Berzerk Distortion", "parameter": "mix", "value": 50.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180259.496362, "plugin": "Brauer Motion", "parameter": "mix", "value": 50.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180275.536339, "plugin": "Butch Vig Vocals", "parameter": "mix", "value": 0.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180291.612854, "plugin": "C1", "parameter": "mix", "value": -11.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180307.6657448, "plugin": "C360", "parameter": "mix", "value": -24.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180323.740066, "plugin": "C4", "parameter": "mix", "value": 0.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180339.8088388, "plugin": "C6", "parameter": "mix", "value": 0.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180355.8841972, "plugin": "CLA Bass", "parameter": "mix", "value": 0.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180371.939528, "plugin": "CLA Drums", "parameter": "mix", "value": 0.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180435.587048, "plugin": "CLA EchoSphere", "parameter": "mix", "value": 50.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180450.815205, "plugin": "CLA Effects", "parameter": "mix", "value": 0.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180529.093052, "plugin": "CLA Epic", "parameter": "mix", "value": 50.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180545.125757, "plugin": "CLA Guitars", "parameter": "mix", "value": 0.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180561.1023061, "plugin": "CLA MixDown", "parameter": "mix", "value": 0.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180577.105819, "plugin": "CLA MixHub", "parameter": "mix", "value": 4.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180593.114246, "plugin": "CLA Nx", "parameter": "mix", "value": 110.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180609.119285, "plugin": "CLA Unplugged", "parameter": "mix", "value": 0.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180625.1255739, "plugin": "CLA Vocals", "parameter": "mix", "value": 0.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180641.1039171, "plugin": "CLA-2A", "parameter": "mix", "value": 50.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180657.111302, "plugin": "CLA-3A", "parameter": "mix", "value": 50.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180673.147789, "plugin": "CLA-76", "parameter": "mix", "value": 50.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773180737.0083892, "plugin": "CODEX", "parameter": "mix", "value": 50.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773181645.857067, "plugin": "Abbey Road Chambers", "parameter": "mix", "value": 40, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773182244.38285, "plugin": "H-Reverb", "parameter": "dry_wet", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182248.6225011, "plugin": "CLA-76", "parameter": "input_gain_control", "value": 60.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182253.007775, "plugin": "SSL EV2 Channel", "parameter": "line", "value": 10.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182262.6235352, "plugin": "Q10", "parameter": "param_band_freq_l_0", "value": 1000.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182270.739468, "plugin": "L2", "parameter": "thresh_slider", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182278.26464, "plugin": "Abbey Road Chambers", "parameter": "dry_wet", "value": 40.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182306.1876469, "plugin": "API-2500", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182313.584327, "plugin": "API-550", "parameter": "high_gain", "value": 5.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182321.9228501, "plugin": "API-560", "parameter": "analog", "value": 0.5, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182329.359023, "plugin": "AR TG Meter Bridge", "parameter": "headroom_l", "value": 15.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182364.564977, "plugin": "ARPlates", "parameter": "default", "value": 50, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773182368.740713, "plugin": "Abbey Road Chambers", "parameter": "dry_wet", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182372.981476, "plugin": "Abbey Road RS124", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182377.6797838, "plugin": "Abbey Road Saturator", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182385.105473, "plugin": "Abbey Road Studio 3", "parameter": "c_mute", "value": 0.5, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182392.772981, "plugin": "Abbey Road TG Mastering Chain", "parameter": "output_gain", "value": -6.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182400.353487, "plugin": "Abbey Road Vinyl", "parameter": "param_input_gain_no_ip", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182407.713321, "plugin": "Aphex AX", "parameter": "ax_mix", "value": 5.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182415.39229, "plugin": "AudioTrack", "parameter": "band_1_gain", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182423.844766, "plugin": "B360", "parameter": "input_gain", "value": -6.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182431.324167, "plugin": "BB Tubes", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182440.398829, "plugin": "Bass Fingers", "parameter": "drive_mix", "value": 5.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182449.050935, "plugin": "Bass Rider", "parameter": "artifacts", "value": -11.5, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182456.981271, "plugin": "Bass Slapper", "parameter": "drive_mix", "value": 5.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182464.534399, "plugin": "Berzerk Distortion", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182472.228294, "plugin": "Brauer Motion", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182481.620974, "plugin": "Butch Vig Vocals", "parameter": "air", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182489.0365062, "plugin": "C1", "parameter": "output_gain", "value": -11.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182497.540842, "plugin": "C360", "parameter": "thresh_l", "value": -24.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182504.848227, "plugin": "C4", "parameter": "output_gain", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182512.2955189, "plugin": "C6", "parameter": "output_gain", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182520.5017102, "plugin": "CLA Bass", "parameter": "balance", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182527.8255308, "plugin": "CLA Drums", "parameter": "balance", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182535.9728808, "plugin": "CLA EchoSphere", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182544.1793149, "plugin": "CLA Effects", "parameter": "balance", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182552.314504, "plugin": "CLA Epic", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182560.3993652, "plugin": "CLA Guitars", "parameter": "balance", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182567.729238, "plugin": "CLA MixDown", "parameter": "bass", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182576.141908, "plugin": "CLA MixHub", "parameter": "add_plugin_to_bucket", "value": 4.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182583.7626922, "plugin": "CLA Nx", "parameter": "ambience", "value": 110.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182592.000685, "plugin": "CLA Unplugged", "parameter": "balance", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182604.980863, "plugin": "CLA Vocals", "parameter": "balance", "value": 0.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182626.027782, "plugin": "CLA-2A", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182646.918069, "plugin": "CLA-3A", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182668.550891, "plugin": "CLA-76", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773182690.641035, "plugin": "CODEX", "parameter": "reverb_mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773183322.24041, "plugin": "UM", "parameter": "upmix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773183337.1952798, "plugin": "WavesTune LT", "parameter": "auto_scroll", "value": 0.5, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773183460.5566669, "plugin": "Abbey Road Chambers", "parameter": "dry_wet", "value": 40.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773218286.1684859, "plugin": "Abbey Road Chambers", "parameter": "reverb_type", "value": 1.0, "method": null, "success": false, "error": "No macro recorded for this parameter"}
+{"timestamp": 1773222979.6354291, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "Macro control disabled by Waves safe mode. Set FORTRESS_WAVES_ALLOW_MACROS=1 to override."}
+{"timestamp": 1773222979.6378088, "plugin": "Abbey Road Chambers", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "Macro control disabled by Waves safe mode. Set FORTRESS_WAVES_ALLOW_MACROS=1 to override."}
+{"timestamp": 1773222979.63937, "plugin": "IR-L", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "Macro control disabled by Waves safe mode. Set FORTRESS_WAVES_ALLOW_MACROS=1 to override."}
+{"timestamp": 1773239357.747112, "plugin": "Abbey Road Vinyl", "parameter": "input", "value": 6, "method": null, "success": false, "error": "UI automation failed for Logic Pro and Logic Pro X"}
+{"timestamp": 1773239425.982486, "plugin": "Abbey Road Vinyl", "parameter": "input", "value": 6, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for Abbey Road Vinyl.input_drive_50 | MIDIPluginBackend: No CC mapping for Abbey Road Vinyl.input_drive_50 | UIAutomationPluginBackend: No UI slider mapping for Abbey Road Vinyl.input_drive_50"}
+{"timestamp": 1773472461.6488042, "plugin": "H-Reverb", "parameter": "dry_wet", "value": 50.0, "method": "ui_automation", "success": true, "error": null}
+{"timestamp": 1773551350.7148008, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for H-Reverb.filter_mix | MIDIPluginBackend: No CC mapping for H-Reverb.filter_mix | UIAutomationPluginBackend: No UI slider mapping for H-Reverb.filter_mix"}
+{"timestamp": 1773551495.82222, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for H-Reverb.filter_mix | MIDIPluginBackend: No CC mapping for H-Reverb.filter_mix | UIAutomationPluginBackend: No UI slider mapping for H-Reverb.filter_mix"}
+{"timestamp": 1773578733.695322, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for H-Reverb.filter_mix | MIDIPluginBackend: No CC mapping for H-Reverb.filter_mix | UIAutomationPluginBackend: No UI slider mapping for H-Reverb.filter_mix"}
+{"timestamp": 1773579475.714357, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for H-Reverb.filter_mix | MIDIPluginBackend: No CC mapping for H-Reverb.filter_mix | UIAutomationPluginBackend: No UI slider mapping for H-Reverb.filter_mix"}
+{"timestamp": 1773579827.998775, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for H-Reverb.filter_mix | MIDIPluginBackend: No CC mapping for H-Reverb.filter_mix | UIAutomationPluginBackend: No UI slider mapping for H-Reverb.filter_mix"}
+{"timestamp": 1773582527.41471, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for H-Reverb.filter_mix | MIDIPluginBackend: No CC mapping for H-Reverb.filter_mix | UIAutomationPluginBackend: No UI slider mapping for H-Reverb.filter_mix"}
+{"timestamp": 1773585353.178369, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for H-Reverb.filter_mix | MIDIPluginBackend: No CC mapping for H-Reverb.filter_mix | UIAutomationPluginBackend: No UI slider mapping for H-Reverb.filter_mix"}
+{"timestamp": 1773611038.703868, "plugin": "H-Reverb", "parameter": "dry_wet", "value": 50.0, "method": "ui_automation", "success": true, "error": null}
+{"timestamp": 1773611148.474902, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for H-Reverb.filter_mix | MIDIPluginBackend: No CC mapping for H-Reverb.filter_mix | UIAutomationPluginBackend: No UI slider mapping for H-Reverb.filter_mix"}
+{"timestamp": 1773611185.961905, "plugin": "H-Reverb", "parameter": "dry_wet", "value": 50.0, "method": "ui_automation", "success": true, "error": null}
+{"timestamp": 1773613687.605056, "plugin": "H-Reverb", "parameter": "dry_wet", "value": 50.0, "method": "ui_automation", "success": true, "error": null}
+{"timestamp": 1773615517.062848, "plugin": "H-Reverb", "parameter": "dry_wet", "value": 50.0, "method": "ui_automation", "success": true, "error": null}
+{"timestamp": 1773619092.346754, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for H-Reverb.filter_mix | MIDIPluginBackend: No CC mapping for H-Reverb.filter_mix | UIAutomationPluginBackend: No UI slider mapping for H-Reverb.filter_mix"}
+{"timestamp": 1773646620.146878, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773646634.4027362, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773646732.9993842, "plugin": "H-Reverb", "parameter": "mix", "value": 50, "method": null, "success": false, "error": "All plugin backends failed: MacroMappedPluginBackend: No macro mapping for H-Reverb.filter_mix | MIDIPluginBackend: No CC mapping for H-Reverb.filter_mix | UIAutomationPluginBackend: No UI slider mapping for H-Reverb.filter_mix"}
+{"timestamp": 1773651970.886344, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773653196.355873, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1773654847.296882, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}

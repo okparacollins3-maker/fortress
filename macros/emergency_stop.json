@@ -1,0 +1,19 @@
+{
+  "name": "emergency_stop",
+  "version": 1,
+  "metadata": {},
+  "steps": [
+    {
+      "action": "key_code",
+      "payload": {
+        "code": 49
+      }
+    },
+    {
+      "action": "delay",
+      "payload": {
+        "seconds": 0.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "run_id": "overnight_20260316_092959",
+  "started": "2026-03-16T08:29:59+00:00",
+  "finished": "2026-03-16T08:31:39+00:00",
+  "total_plugins": 1,
+  "plugins_attempted": 0,
+  "plugins_passed": 0,
+  "plugins_partial": 0,
+  "plugins_failed": 0,
+  "plugins_skipped": 0,
+  "total_steps_run": 0,
+  "total_steps_passed": 0,
+  "total_steps_failed": 0,
+  "total_steps_unsupported": 0,
+  "total_harness_failures": 0,
+  "total_plugin_failures": 0,
+  "logic_crashes": 1,
+  "passes": 1,
+  "dry_run": false,
+  "track": 1,
+  "session_size": 5,
+  "max_minutes": null,
+  "interrupted": false,
+  "stop_reason": "preflight_failed",
+  "plugins_selected": [
+    "Abbey Road Chambers"
+  ],
+  "plugin_results": [],
+  "boundary_events": [],
+  "recovery_events": [
+    {
+      "crash_number": 1,
+      "timestamp": "2026-03-16T08:30:19+00:00",
+      "outcome": "failed"
+    }
+  ],
+  "circuit_breaks": [],
+  "step_failure_map": {},
+  "step_harness_failure_map": {},
+  "step_plugin_failure_map": {},
+  "step_unsupported_map": {},
+  "non_automatable_gaps": []
+}

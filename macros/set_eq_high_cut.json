@@ -1,0 +1,25 @@
+{
+  "name": "set_eq_high_cut",
+  "version": 1,
+  "metadata": {},
+  "steps": [
+    {
+      "action": "delay",
+      "payload": {
+        "seconds": 0.05
+      }
+    },
+    {
+      "action": "keystroke",
+      "payload": {
+        "text": "{{value}}"
+      }
+    },
+    {
+      "action": "key_code",
+      "payload": {
+        "code": 36
+      }
+    }
+  ]
+}

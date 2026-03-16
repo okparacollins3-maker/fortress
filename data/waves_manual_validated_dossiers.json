@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "description": "Curated manually validated plugin dossiers that override generic semantic-review trust gating.",
+  "plugins": [
+    {
+      "plugin": "CLA-76",
+      "trust_level": "HIGH",
+      "confidence_score": 0.95,
+      "validation_date": "2026-03-15",
+      "validated_by": "Manual deep research + ear verification",
+      "category": "Dynamics",
+      "subcategory": "Compressor - FET",
+      "manufacturer_family": "Chris Lord-Alge Signature",
+      "character": {
+        "primary": "Aggressive, colored, fast",
+        "harmonic_profile": "Rich 2nd and 3rd harmonics from FET circuit",
+        "transient_response": "Very fast attack (20-800μs) catches syllable onsets",
+        "tonal_shift": "+2-3dB presence boost at 4-5kHz when driven, -1dB above 12kHz"
+      },
+      "gibson_3d": {
+        "z_axis_natural": "FRONT (0.7-0.9) - brings elements forward dramatically",
+        "width_impact": "Mono processor - slight stereo narrowing, very mono-compatible",
+        "height_shift": "Upper-mid presence boost creates perceived 'height'",
+        "depth_technique": "Use only on foreground elements - too aggressive for background"
+      },
+      "frequency_response": {
+        "bass": "Clean below 100Hz, minimal pumping",
+        "mids": "Warmth in 200-800Hz, enhanced body in 800Hz-3kHz",
+        "highs": "+2-3dB presence boost at 4-5kHz (adds 'air' and intelligibility)",
+        "roll_off": "Slight high-frequency roll-off above 12kHz (-1dB)"
+      },
+      "owsinski_applications": {
+        "primary": [
+          "Lead vocals",
+          "Snare drum",
+          "Room mics"
+        ],
+        "secondary": [
+          "Bass guitar (parallel)",
+          "Electric guitar",
+          "Toms"
+        ],
+        "avoid": [
+          "Background pads",
+          "Acoustic instruments",
+          "Classical vocals"
+        ]
+      },
+      "compare_to": {
+        "vs_SSL_G_Comp": "Faster attack, more aggressive, more colored. SSL is more transparent.",
+        "vs_API_2500": "Faster, more aggressive. API is more musical and better for bus.",
+        "vs_LA_2A": "Much faster (20μs vs 10ms). LA-2A is smooth/optical, CLA-76 is aggressive/FET."
+      },
+      "decision_logic": {
+        "use_when": "Need aggressive forward character on lead elements",
+        "dont_use_when": "Need transparency or working with delicate/background sources",
+        "pro_tip": "Try parallel compression at 30-40% for aggressive character without over-squashing",
+        "common_mistake": "Using on every track - too much FET coloration makes mix muddy"
+      },
+      "technical": {
+        "attack_range": "20μs - 800μs",
+        "release_range": "50ms - 1.1s",
+        "ratio_options": [
+          "4:1",
+          "8:1",
+          "12:1",
+          "20:1"
+        ],
+        "special_modes": {
+          "all_buttons_in": "British Mode - all ratios pressed = 12:1 + heavy distortion",
+          "use_case": "Parallel drum crush only - too extreme for direct insert"
+        },
+        "based_on": "Universal Audio 1176LN Rev E (Chris Lord-Alge's modified units)"
+      },
+      "research_sources": [
+        "Waves CLA-76 User Guide v14 (pages 3-15)",
+        "Owsinski Mixing Engineer's Handbook 5th Ed (pages 87-89, 134-136)",
+        "Sound on Sound CLA-76 Review (March 2014)",
+        "Personal ear verification in Logic Pro X (2026-03-15)",
+        "Universal Audio 1176 Technical Specifications"
+      ],
+      "ear_verified": true,
+      "source_count": 5,
+      "last_updated": "2026-03-15"
+    }
+  ]
+}

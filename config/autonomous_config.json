@@ -1,0 +1,180 @@
+{
+  "active_profile": "Underground_Trap",
+  "profiles": {
+    "High_Class_Basic": {
+      "description": "Conservative mix-supervision profile that protects clarity, punch, and translation before creative tone shaping.",
+      "analysis_mode": "conservative",
+      "voice_style": "direct",
+      "target_z_depth": 6,
+      "saturation_tolerance": "medium",
+      "clipping_allowed": false,
+      "buffer_size_active": 1024,
+      "key_plugins": [
+        "F6",
+        "CLA-2A",
+        "H-Reverb",
+        "WLM Plus"
+      ],
+      "guardrails": [
+        "phase_before_width",
+        "surgery_before_character",
+        "limiter_last"
+      ],
+      "intent_biases": {
+        "clean_the_mud": {
+          "description": "Remove low-mid masking and sub collisions before tone moves.",
+          "required_strategy_role": "surgeon",
+          "desired_tags": [
+            "masking_control",
+            "surgical_clarity",
+            "sidechain_pocketing"
+          ],
+          "default_track_role": "mix_bus",
+          "preferred_plugins": [
+            "F6",
+            "Q10",
+            "C6"
+          ],
+          "notes": [
+            "Prefer dynamic cuts before broad tone moves.",
+            "Do not widen unstable material."
+          ],
+          "buffer_override": 1024,
+          "clipping_override": false
+        },
+        "vocal_forward": {
+          "description": "Move the lead vocal forward without destroying translation.",
+          "required_strategy_role": "anchor",
+          "desired_tags": [
+            "forwardness",
+            "glue",
+            "transient_snap"
+          ],
+          "default_track_role": "lead_vocal",
+          "preferred_plugins": [
+            "CLA-76",
+            "CLA-2A",
+            "RVox"
+          ],
+          "notes": [
+            "Use forward compression before brightening.",
+            "Keep de-essing and hard limiting secondary."
+          ],
+          "buffer_override": 1024,
+          "clipping_override": false
+        }
+      }
+    },
+    "Underground_Trap": {
+      "description": "Aggressive front-of-face trap profile that tolerates saturation and deliberate pressure while keeping low-end conflicts supervised.",
+      "analysis_mode": "aggressive",
+      "voice_style": "assertive",
+      "target_z_depth": 10,
+      "saturation_tolerance": "high",
+      "clipping_allowed": true,
+      "buffer_size_active": 2048,
+      "key_plugins": [
+        "Abbey Road RS124",
+        "API-2500",
+        "L3-16",
+        "RBass",
+        "Abbey Road Saturator"
+      ],
+      "guardrails": [
+        "phase_before_width",
+        "anchor_center_protection",
+        "limiter_last"
+      ],
+      "intent_biases": {
+        "go_underground": {
+          "description": "Prioritize dense, forward vocal and drum pressure with deliberate saturation tolerance.",
+          "required_strategy_role": "anchor",
+          "desired_tags": [
+            "vintage_glue",
+            "weight",
+            "forwardness",
+            "aggression"
+          ],
+          "default_track_role": "lead_vocal",
+          "preferred_plugins": [
+            "Abbey Road RS124",
+            "CLA-76",
+            "API-2500",
+            "L3-16"
+          ],
+          "notes": [
+            "Drive foreground anchors before widening support layers.",
+            "Use clipping tolerance as a creative choice, not a default."
+          ],
+          "buffer_override": 2048,
+          "clipping_override": true
+        },
+        "lock_z_axis": {
+          "description": "Pin the anchor elements to the front while support layers stay behind them.",
+          "required_strategy_role": "anchor",
+          "desired_tags": [
+            "forwardness",
+            "weight",
+            "glue",
+            "bass_translation"
+          ],
+          "default_track_role": "lead_vocal",
+          "preferred_plugins": [
+            "CLA-76",
+            "Abbey Road RS124",
+            "API-2500",
+            "RBass"
+          ],
+          "notes": [
+            "Protect the center before any stereo widening.",
+            "Push anchors forward by preserving punch, not by blurring the background."
+          ],
+          "buffer_override": 2048,
+          "clipping_override": true
+        },
+        "clean_the_mud": {
+          "description": "Cut masking fast, then return to aggressive tone shaping.",
+          "required_strategy_role": "surgeon",
+          "desired_tags": [
+            "masking_control",
+            "surgical_clarity",
+            "sidechain_pocketing"
+          ],
+          "default_track_role": "808",
+          "preferred_plugins": [
+            "F6",
+            "Q10",
+            "C6"
+          ],
+          "notes": [
+            "Clean the conflict before adding crush.",
+            "Keep the vocal/808 pocket clear before RBass or bus pressure."
+          ],
+          "buffer_override": 2048,
+          "clipping_override": false
+        },
+        "808_vs_vocal": {
+          "description": "Resolve the 808/vocal lane fight without collapsing the low-end personality.",
+          "required_strategy_role": "surgeon",
+          "desired_tags": [
+            "sidechain_pocketing",
+            "masking_control",
+            "surgical_clarity"
+          ],
+          "default_track_role": "808",
+          "preferred_plugins": [
+            "F6",
+            "C6",
+            "Q10"
+          ],
+          "notes": [
+            "Open the vocal lane first, then add weight back deliberately.",
+            "Do not use broad low-end boosts until the collision is controlled."
+          ],
+          "buffer_override": 2048,
+          "clipping_override": true
+        }
+      }
+    }
+  }
+}

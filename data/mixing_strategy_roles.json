@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "description": "Supervision-layer roles that translate plugin facts into mix strategy. Core roles represent the first decision buckets the FORTRESS brain should reason about before it chooses a specific processor.",
+  "core_roles": [
+    {
+      "id": "surgeon",
+      "label": "The Surgeon",
+      "purpose": "Remove problems, isolate masking, control spill, and restore translation before adding style.",
+      "typical_jobs": [
+        "notching conflicts",
+        "dynamic cleanup",
+        "phase repair",
+        "noise reduction",
+        "frequency surgery"
+      ],
+      "decision_questions": [
+        "What is clashing?",
+        "What is muddy or harsh?",
+        "What must be repaired before tone shaping?"
+      ],
+      "preferred_categories": [
+        "Eq",
+        "Dynamic Eq",
+        "Utility",
+        "Restoration",
+        "Phase Alignment"
+      ],
+      "watchouts": [
+        "Do not over-cut until the source loses identity.",
+        "Solve translation and masking first, then re-evaluate character moves."
+      ]
+    },
+    {
+      "id": "character",
+      "label": "The Character",
+      "purpose": "Add vibe, density, identity, and emotional color once the source is under control.",
+      "typical_jobs": [
+        "harmonic enhancement",
+        "tape or tube coloration",
+        "creative movement",
+        "distortion and attitude"
+      ],
+      "decision_questions": [
+        "What makes this source memorable?",
+        "Does the track need polish, grit, or analog-style weight?"
+      ],
+      "preferred_categories": [
+        "Saturation",
+        "Creative Fx",
+        "Amp Or Guitar Fx",
+        "Enhancer"
+      ],
+      "watchouts": [
+        "Character moves should follow cleanup and gain staging.",
+        "Do not confuse excitement with intelligibility."
+      ]
+    },
+    {
+      "id": "anchor",
+      "label": "The Anchor",
+      "purpose": "Control dynamics, hold focal elements in place, and create the stable center of the mix.",
+      "typical_jobs": [
+        "leveling",
+        "bus glue",
+        "peak control",
+        "center stability",
+        "vocal control"
+      ],
+      "decision_questions": [
+        "What must stay emotionally and rhythmically stable?",
+        "Where does the mix need grip without flattening impact?"
+      ],
+      "preferred_categories": [
+        "Compressor",
+        "Dynamics",
+        "Limiter",
+        "Vocal Processor",
+        "Bass Enhancement",
+        "Channel Strip"
+      ],
+      "watchouts": [
+        "Compression is not a substitute for balance decisions.",
+        "Hold the center without crushing crest factor."
+      ]
+    },
+    {
+      "id": "space",
+      "label": "The Space",
+      "purpose": "Place sources front-to-back and side-to-side so the mix reads like a stage instead of a stack.",
+      "typical_jobs": [
+        "reverb depth",
+        "delay perspective",
+        "stereo width",
+        "surround placement",
+        "immersive positioning"
+      ],
+      "decision_questions": [
+        "What should feel close or distant?",
+        "What deserves width and what must remain center-safe?"
+      ],
+      "preferred_categories": [
+        "Reverb",
+        "Delay",
+        "Stereo Imager",
+        "Surround Or Multichannel",
+        "Immersive Processor"
+      ],
+      "watchouts": [
+        "Fix phase before widening.",
+        "If you clearly hear the effect instead of the scene, it is probably too much."
+      ]
+    }
+  ],
+  "support_roles": [
+    {
+      "id": "scope",
+      "label": "The Scope",
+      "purpose": "Measure loudness, phase, translation, and reference conditions before or after a move.",
+      "typical_jobs": [
+        "loudness metering",
+        "phase observation",
+        "translation monitoring",
+        "master-bus guardrails"
+      ],
+      "preferred_categories": [
+        "Metering Or Mastering",
+        "Metering"
+      ]
+    },
+    {
+      "id": "source",
+      "label": "The Source",
+      "purpose": "Generate or model the source itself rather than process an existing recording.",
+      "typical_jobs": [
+        "instrument generation",
+        "amp tone creation",
+        "sampler or synth voicing"
+      ],
+      "preferred_categories": [
+        "Instrument",
+        "Amp Or Guitar Fx"
+      ]
+    }
+  ],
+  "workflow_order": [
+    "scope",
+    "surgeon",
+    "anchor",
+    "character",
+    "space"
+  ]
+}

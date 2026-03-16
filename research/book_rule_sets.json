@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "description": "Deterministic role and spatial rule sets used by the research harvester when local book text is not available.",
+  "mixing_roles": {
+    "Foundation": {
+      "track_roles": ["kick", "bass", "808", "mix_bus", "drum_bus", "parallel_drums", "vocal_bus"],
+      "category_keywords": ["compressor", "limiter", "maximizer", "mastering", "bass", "sub", "dynamics"],
+      "text_keywords": {
+        "low end": 4,
+        "low-end": 4,
+        "sub": 3,
+        "foundation": 4,
+        "stability": 3,
+        "glue": 3,
+        "bus": 2,
+        "master": 2,
+        "punch": 2,
+        "weight": 2,
+        "thrust": 2,
+        "tighten": 2
+      }
+    },
+    "Rhythm": {
+      "track_roles": ["snare", "clap", "hi_hat", "percussion", "drum_bus", "parallel_drums"],
+      "category_keywords": ["transient", "gate", "drums", "rhythm"],
+      "text_keywords": {
+        "groove": 4,
+        "rhythm": 4,
+        "transient": 3,
+        "snap": 3,
+        "attack": 2,
+        "timing": 2,
+        "drum": 3,
+        "percussion": 3,
+        "sync": 2,
+        "pulse": 2
+      }
+    },
+    "Pad": {
+      "track_roles": ["pads", "backing_vocal", "fx_long", "room_bus"],
+      "category_keywords": ["reverb", "room", "plate", "chamber", "spatial", "surround", "immersive"],
+      "text_keywords": {
+        "space": 4,
+        "depth": 4,
+        "ambient": 3,
+        "back": 3,
+        "distance": 3,
+        "room": 3,
+        "plate": 3,
+        "chamber": 3,
+        "reverb": 3,
+        "tail": 2,
+        "surround": 2,
+        "immersive": 2
+      }
+    },
+    "Lead": {
+      "track_roles": ["lead_vocal", "synth_lead", "guitar", "keys"],
+      "category_keywords": ["vocal", "pitch", "eq", "channel", "de-esser", "clarity"],
+      "text_keywords": {
+        "lead": 4,
+        "forward": 4,
+        "presence": 3,
+        "clarity": 3,
+        "focus": 3,
+        "intelligibility": 3,
+        "front": 2,
+        "vocal": 3,
+        "bright": 2,
+        "air": 2
+      }
+    },
+    "Fill": {
+      "track_roles": ["adlib", "fx_short", "fx_long"],
+      "category_keywords": ["delay", "distortion", "modulation", "filter", "fx", "creative"],
+      "text_keywords": {
+        "effect": 4,
+        "motion": 3,
+        "movement": 3,
+        "delay": 3,
+        "echo": 3,
+        "distortion": 3,
+        "modulation": 3,
+        "special": 2,
+        "character": 2,
+        "ear candy": 4,
+        "creative": 2
+      }
+    }
+  },
+  "axis_keywords": {
+    "x": {
+      "positive": {
+        "wide": 3,
+        "widen": 4,
+        "width": 4,
+        "stereo": 2,
+        "spread": 3,
+        "side": 2,
+        "panorama": 3,
+        "surround": 4,
+        "immersive": 4,
+        "binaural": 4
+      },
+      "negative": {
+        "mono": 4,
+        "center": 3,
+        "centre": 3,
+        "narrow": 4,
+        "collapse": 3,
+        "focus": 1
+      }
+    },
+    "y": {
+      "positive": {
+        "air": 4,
+        "brightness": 4,
+        "bright": 3,
+        "presence": 3,
+        "top end": 4,
+        "upper mid": 2,
+        "upper mids": 2,
+        "high shelf": 4,
+        "sparkle": 3,
+        "shimmer": 3,
+        "bite": 2
+      },
+      "negative": {
+        "dark": 4,
+        "darken": 4,
+        "warmth": 2,
+        "weight": 2,
+        "body": 1,
+        "low-mid": 3,
+        "low mid": 3,
+        "bass": 2,
+        "low end": 3,
+        "roll-off": 3,
+        "roll off": 3,
+        "damping": 3
+      }
+    },
+    "z": {
+      "positive": {
+        "front": 4,
+        "forward": 4,
+        "upfront": 4,
+        "punch": 3,
+        "aggressive": 2,
+        "thickens": 2,
+        "thickness": 2,
+        "attack": 2,
+        "presence": 1,
+        "glue": 1
+      },
+      "negative": {
+        "back": 4,
+        "depth": 3,
+        "distant": 4,
+        "distance": 3,
+        "diffusion": 4,
+        "reverb": 2,
+        "room": 2,
+        "chamber": 3,
+        "plate": 3,
+        "hall": 3,
+        "tail": 2,
+        "ambient": 2,
+        "pushes material back": 4
+      }
+    }
+  },
+  "control_axis_keywords": {
+    "x": ["width", "stereo", "spread", "pan", "side", "mono", "surround", "immersive"],
+    "y": ["air", "bright", "brightness", "presence", "high", "treble", "tone", "damp", "hf", "shelf", "eq"],
+    "z": ["depth", "distance", "diffusion", "decay", "predelay", "attack", "release", "room", "reverb", "tail", "wet", "dry"]
+  }
+}

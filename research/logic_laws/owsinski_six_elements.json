@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "description": "Operational law extraction from Bobby Owsinski's Six Elements framework. These laws compile arrangement guidance into enforceable Fortress planning rules.",
+  "source": {
+    "book": "The Mixing Engineer's Handbook",
+    "chapter": "Six Elements"
+  },
+  "elements": [
+    {
+      "id": "foundation",
+      "title": "Foundation",
+      "law_id": "owsinski_foundation_stability",
+      "provenance": "derived_from_source",
+      "source_claim": "Kick, bass, 808, and low-end anchors should behave as the most stable structural element in the mix.",
+      "operational_law": "Protect the low-end anchor by keeping it center-biased, weight-first, and stable in depth before widening or decorating anything around it.",
+      "applies_to_roles": [
+        "kick",
+        "808",
+        "bass",
+        "sub",
+        "low_end_bus"
+      ],
+      "spatial_implication": {
+        "x_axis": "center_biased",
+        "y_axis": "weight_over_air",
+        "z_axis": "stable_front_mid"
+      },
+      "violation_signals": [
+        "wide_sub_information",
+        "low_end_reverb_tail",
+        "depth_modulation_on_anchor",
+        "phasey_center_loss"
+      ],
+      "preferred_primary_roles": [
+        "anchor",
+        "surgeon"
+      ],
+      "preferred_z_labels": [
+        "front_mid",
+        "foreground"
+      ],
+      "forbidden_z_labels": [
+        "background",
+        "lateral_only"
+      ],
+      "preferred_foreground_background": [
+        "foreground"
+      ],
+      "candidate_plugins": [
+        "Abbey Road RS124",
+        "API-2500",
+        "RBass",
+        "MaxxBass",
+        "C4",
+        "F6"
+      ],
+      "preferred_plugin_traits": [
+        "stable_gain_control",
+        "mono_low_end_protection",
+        "transient_containment",
+        "harmonic_density_without_depth_smear"
+      ],
+      "forbidden_moves": [
+        "stereo_widen_sub",
+        "long_reverb_on_foundation",
+        "blurry_slow_compression_on_kick_anchor"
+      ],
+      "testable_assertions": [
+        "If a foundation role is planned, background-only space tools should rank below anchor-control tools.",
+        "If the user wants locked Z-axis on bass or 808, Fortress should prefer stable front-mid anchors."
+      ]
+    },
+    {
+      "id": "rhythm",
+      "title": "Rhythm",
+      "law_id": "owsinski_rhythm_pulse",
+      "provenance": "derived_from_source",
+      "source_claim": "Rhythm elements carry pulse, urgency, and movement and need transient definition to read clearly.",
+      "operational_law": "Preserve rhythmic articulation before adding space. Let attack, decay, and pocket define motion instead of washing the groove backward.",
+      "applies_to_roles": [
+        "snare",
+        "percussion",
+        "hi_hat",
+        "drums",
+        "drum_bus",
+        "room_mics"
+      ],
+      "spatial_implication": {
+        "x_axis": "controlled_spread",
+        "y_axis": "presence_for_attack",
+        "z_axis": "front_mid_with_defined_decay"
+      },
+      "violation_signals": [
+        "groove_smear",
+        "transient_blur",
+        "excessive_tail_masking",
+        "pump_without_pocket"
+      ],
+      "preferred_primary_roles": [
+        "anchor",
+        "character",
+        "surgeon"
+      ],
+      "preferred_z_labels": [
+        "front_mid",
+        "foreground"
+      ],
+      "forbidden_z_labels": [
+        "background"
+      ],
+      "preferred_foreground_background": [
+        "foreground"
+      ],
+      "candidate_plugins": [
+        "CLA-76",
+        "Smack Attack",
+        "API-2500",
+        "TransX",
+        "H-Comp"
+      ],
+      "preferred_plugin_traits": [
+        "transient_emphasis",
+        "attack_shaping",
+        "release_timing_control",
+        "groove_preservation"
+      ],
+      "forbidden_moves": [
+        "long_tail_before_pocket_is_clear",
+        "slow_smearing_compression_on_snare_attack"
+      ],
+      "testable_assertions": [
+        "If a rhythm role is planned, transient-shaping tools should outrank purely background space tools.",
+        "If groove clarity is the target, Fortress should avoid pushing drums to the back of the stage."
+      ]
+    },
+    {
+      "id": "lead",
+      "title": "Lead",
+      "law_id": "owsinski_lead_presence",
+      "provenance": "derived_from_source",
+      "source_claim": "Lead elements must command attention and remain intelligible above the arrangement.",
+      "operational_law": "Keep lead material forward, intelligible, and emotionally legible. Shape the center lane first, then add color or aggression without losing focus.",
+      "applies_to_roles": [
+        "lead_vocal",
+        "lead_synth",
+        "lead_guitar",
+        "hook",
+        "main_melody"
+      ],
+      "spatial_implication": {
+        "x_axis": "focus_first",
+        "y_axis": "presence_and_air_control",
+        "z_axis": "foreground_command"
+      },
+      "violation_signals": [
+        "lead_buried_in_background",
+        "center_focus_loss",
+        "presence_masking",
+        "excessive_depth_on_main_message"
+      ],
+      "preferred_primary_roles": [
+        "anchor",
+        "character",
+        "surgeon"
+      ],
+      "preferred_z_labels": [
+        "foreground",
+        "front_mid"
+      ],
+      "forbidden_z_labels": [
+        "background"
+      ],
+      "preferred_foreground_background": [
+        "foreground"
+      ],
+      "candidate_plugins": [
+        "CLA-76",
+        "Abbey Road RS124",
+        "RComp",
+        "Vocal Rider",
+        "Sibilance",
+        "F6"
+      ],
+      "preferred_plugin_traits": [
+        "forwardness",
+        "presence_management",
+        "controlled_aggression",
+        "lead_intelligibility"
+      ],
+      "forbidden_moves": [
+        "bury_lead_in_reverb_before_center_is_stable",
+        "favor_clean_limiter_over_character_when_profile_requires_aggression"
+      ],
+      "testable_assertions": [
+        "If the user wants an underground lead vocal, saturated foreground compressors should outrank clean finishing limiters.",
+        "If a lead role is planned, the top candidates should not be background-only space tools."
+      ]
+    },
+    {
+      "id": "pad",
+      "title": "Pad",
+      "law_id": "owsinski_pad_support",
+      "provenance": "derived_from_source",
+      "source_claim": "Pad elements support the arrangement by supplying atmosphere, bed, and continuity rather than direct command.",
+      "operational_law": "Keep pad material supportive, wide where useful, and behind the lead message. Build atmosphere without stealing center authority from anchors and leads.",
+      "applies_to_roles": [
+        "pads",
+        "strings",
+        "texture",
+        "backing_vocal",
+        "atmosphere",
+        "support_harmony"
+      ],
+      "spatial_implication": {
+        "x_axis": "controlled_width",
+        "y_axis": "tonal_support",
+        "z_axis": "background_or_neutral_bed"
+      },
+      "violation_signals": [
+        "pad_center_takeover",
+        "support_layer_front_of_lead",
+        "depth_confusion",
+        "masking_midrange_message"
+      ],
+      "preferred_primary_roles": [
+        "space",
+        "character",
+        "surgeon"
+      ],
+      "preferred_z_labels": [
+        "background",
+        "neutral",
+        "adaptive"
+      ],
+      "forbidden_z_labels": [
+        "foreground"
+      ],
+      "preferred_foreground_background": [
+        "background",
+        "neutral"
+      ],
+      "candidate_plugins": [
+        "Abbey Road Chambers",
+        "ARPlates",
+        "H-Reverb",
+        "RVerb",
+        "S1"
+      ],
+      "preferred_plugin_traits": [
+        "spatial_support",
+        "controlled_width",
+        "depth_creation",
+        "background_consistency"
+      ],
+      "forbidden_moves": [
+        "pad_ahead_of_lead",
+        "support_layer_competing_for_center_focus"
+      ],
+      "testable_assertions": [
+        "If a pad role is planned, background space tools should outrank foreground compression tools.",
+        "If the lead is already unstable, Fortress should avoid promoting pad layers forward."
+      ]
+    },
+    {
+      "id": "fill",
+      "title": "Fill",
+      "law_id": "owsinski_fill_interest",
+      "provenance": "derived_from_source",
+      "source_claim": "Fill elements create contrast, transition, and surprise without replacing the main arrangement hierarchy.",
+      "operational_law": "Use fills to add motion and interest at controlled moments. They should decorate the story, not become the story unless explicitly promoted.",
+      "applies_to_roles": [
+        "fx",
+        "fx_long",
+        "fx_short",
+        "delay_throw",
+        "transition",
+        "adlib",
+        "ear_candy"
+      ],
+      "spatial_implication": {
+        "x_axis": "can_expand_or_move",
+        "y_axis": "effect_dependent",
+        "z_axis": "adaptive_motion"
+      },
+      "violation_signals": [
+        "fill_overrides_hook",
+        "transition_masks_downbeat",
+        "effect_tail_blocks_next_phrase",
+        "interest_layer_becomes_anchor"
+      ],
+      "preferred_primary_roles": [
+        "character",
+        "space",
+        "scope"
+      ],
+      "preferred_z_labels": [
+        "adaptive",
+        "background",
+        "lateral_only"
+      ],
+      "forbidden_z_labels": [
+        "foreground"
+      ],
+      "preferred_foreground_background": [
+        "background",
+        "neutral"
+      ],
+      "candidate_plugins": [
+        "H-Delay",
+        "SuperTap",
+        "CLA Epic",
+        "MondoMod",
+        "MetaFlanger"
+      ],
+      "preferred_plugin_traits": [
+        "motion",
+        "contrast",
+        "timed_interest",
+        "controlled_tail_management"
+      ],
+      "forbidden_moves": [
+        "fill_becoming_primary_anchor",
+        "delay_tail_covering_main_phrase"
+      ],
+      "testable_assertions": [
+        "If a fill role is planned, motion and effect tools should outrank foundation compressors.",
+        "If a fill starts covering the message, Fortress should surface a guardrail."
+      ]
+    }
+  ]
+}

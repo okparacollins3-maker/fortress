@@ -1,0 +1,1439 @@
+{
+  "version": 1,
+  "description": "Operational report for the fused Waves reverse-engineering map.",
+  "summary": {
+    "total_plugins": 252,
+    "plugins_with_runtime_status": 252,
+    "plugins_with_parameter_scan_success": 252,
+    "plugins_with_control_map": 252,
+    "plugins_with_manual_semantics": 252,
+    "plugins_with_full_manual_text": 250,
+    "plugins_with_partial_manual_text": 1,
+    "plugins_with_metadata_fallback": 1,
+    "plugins_with_book_grounding": 252,
+    "plugins_with_trusted_override": 1,
+    "plugins_requiring_ear_validation": 251,
+    "fusion_grade_breakdown": {
+      "ear_verified": 1,
+      "manual_grounded": 249,
+      "metadata_backfill": 1,
+      "partial_manual_grounded": 1
+    },
+    "next_action_breakdown": {
+      "acquire_manual_or_listen": 1,
+      "ear_validation": 198,
+      "locked": 1,
+      "recover_manual_text_then_listen": 1,
+      "review_manual_semantics": 51
+    },
+    "host_kind_breakdown": {
+      "immersive": 3,
+      "instrument": 13,
+      "standard_fx": 225,
+      "surround_or_multichannel": 11
+    }
+  },
+  "queues": {
+    "metadata_backfill": [
+      "EMO-IEM"
+    ],
+    "partial_manual_grounded": [
+      "Lil Tube"
+    ],
+    "manual_review_needed": [
+      "API-550",
+      "API-560",
+      "Clarity Vx",
+      "MV2",
+      "REQ",
+      "Sibilance",
+      "BB Tubes",
+      "Center",
+      "EMO-F2",
+      "EMO-Q4",
+      "GEQ",
+      "Greg Wells ToneCentric",
+      "JJP-Drums",
+      "KramerPIE",
+      "LoAir",
+      "MaxxVolume",
+      "NS1",
+      "PuigTec",
+      "RS56",
+      "Sub Align",
+      "VU Meter",
+      "WNS",
+      "X-FDBK",
+      "Aphex AX",
+      "COSMOS",
+      "DTS Neural DownMix",
+      "DTS Neural UpMix",
+      "EddieKramer BA",
+      "EddieKramer DR",
+      "EddieKramer FX",
+      "EddieKramer VC",
+      "Greg Wells PianoCentric",
+      "GTRTuner",
+      "IRLive",
+      "JJP-Cymb-Perc",
+      "JJP-Guitars",
+      "Key Detector",
+      "KingsMic",
+      "LFE360",
+      "Maserati DRM",
+      "MV360",
+      "NLS",
+      "PlaylistRider",
+      "REDD17",
+      "REDD37-51",
+      "RenAxx",
+      "Scheps 73",
+      "SignalGenerator",
+      "Torque",
+      "W43",
+      "Waves Stream"
+    ],
+    "ear_validation": [
+      {
+        "plugin": "Abbey Road Chambers",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Abbey Road RS124",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Abbey Road Saturator",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "API-2500",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "AudioTrack",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "C1",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "C4",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "C6",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "CLA MixHub",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "CLA Vocals",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "CLA-2A",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "dbx-160",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "DeEsser",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "F6",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "H-Comp",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "H-Delay",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "H-EQ",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "H-Reverb",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "InPhase",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "IR-L",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "J37",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "KramerTape",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L1",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L2",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L3-16",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "LinEQ",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "LinMB",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "MaxxBass",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "RBass",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "RChannel",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "RComp",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "RDeEsser",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "RVerb",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "RVox",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "S1",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Scheps Omni Channel",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Smack Attack",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Rhythm"
+      },
+      {
+        "plugin": "SSL E-Channel",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "SSL EV2 Channel",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "SSLComp",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Vitamin",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Vocal Rider",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "WLM",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Abbey Road Studio 3",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Abbey Road TG Mastering Chain",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Abbey Road Vinyl",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Bass Rider",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Brauer Motion",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "CLA Bass",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "CLA Drums",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "CLA EchoSphere",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "CLA Effects",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "CLA Epic",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "CLA Guitars",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "CLA MixDown",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "CLA Nx",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "CLA-3A",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Clarity Vx DeReverb",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Clarity Vx DeReverb Pro",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Clarity Vx Pro",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Curves AQ",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Curves Equator",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Curves Resolve",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Doppler",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Dorrough",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Doubler",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "DPR-402",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "DTS Neural Mono2Stereo",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "EMO-D5",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Enigma",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Greg Wells MixCentric",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "GTRAmp",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "GTRSoloToolRack",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "GTRStomp",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "GTRToolRack",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "IDX Intelligent Dynamics",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "IMPusher",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "IR-360",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "JJP-Vocals",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Kaleidoscopes",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "KramerHLS",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "L3 Multi",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L3 Ultra",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L3-LL Multi",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L3-LL Ultra",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L4 Ultramaximizer",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "MagmaChannelStrip",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "MannyM-Delay",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "MannyM-EQ",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "MetaFilter",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "MetaFlanger",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "MondoMod",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Morphoder",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "MultiMod Rack",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "NX",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Nx Germano Studios",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Nx Ocean Way Nashville",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "PAZ",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "PRS Supermodels",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "PS22",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "PuigChild",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Q-Clone",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Q10",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Reel ADT",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "SoundShifter",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Space Rider",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "SSL G-Channel",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "SSLEQ",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Submarine",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "SuperTap",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "TRACT",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "TransX",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "UltraPitch",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "VComp",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "VEQ3",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "VEQ4",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Voltage Amps Bass",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Voltage Amps Guitar",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Waves Gemstones",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "WLM Plus",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "X-Click",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "X-Crackle",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "X-Hum",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "X-Noise",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Z-Noise",
+        "priority_tier": "tier_2_important",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "AR TG Meter Bridge",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "ARPlates",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "B360",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "surround_or_multichannel",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Bass Fingers",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Bass Slapper",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Berzerk Distortion",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Butch Vig Vocals",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "C360",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "surround_or_multichannel",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "CLA Unplugged",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Clavinet",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "CODEX",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "CR8 Sampler",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "DeBreath",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Dorrough Surround 5.0",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "surround_or_multichannel",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Dorrough Surround 5.1",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "surround_or_multichannel",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "EddieKramer GT",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Electric Grand 80",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Electric200",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Electric88",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Element2",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Flow Motion",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "GrandRhapsody",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Greg Wells VoiceCentric",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Immersive Wrapper",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "immersive",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "InPhase LT",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "InTrigger",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Rhythm"
+      },
+      {
+        "plugin": "InTrigger Live",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Rhythm"
+      },
+      {
+        "plugin": "IR-1",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "JJP-Bass",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "JJP-Strings-Keys",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L360",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "surround_or_multichannel",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Lofi Space",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Magma StressBox",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "MagmaSprings",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "MannyM-Distortion",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "MannyM-Reverb",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "MannyM-ToneShaper",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "MannyM-TripleD",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Maserati ACG",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Maserati B72",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Maserati GRP",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Maserati GTi",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Maserati HMX",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Maserati VX1",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "MDMX Distortion",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "OKBrighter",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "OKDriver",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "OKFilter",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "OKLouder",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "OKPhatter",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "OKPressure",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "OKPumper",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "OKWetter",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "OVox",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "R360",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "surround_or_multichannel",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Retro Fi",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "S360",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "surround_or_multichannel",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Saphira",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Scheps Parallel Particles",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Silk Vocal",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Spherix Immersive Compressor",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "immersive",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Spherix Immersive Limiter",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "immersive",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "StudioVerse Audio Effects",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "StudioVerse Instruments",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "instrument",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "Sync Vx",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "TG12345",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "TrueVerb",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "UM",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "surround_or_multichannel",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Vocal Bender",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Waves Harmony",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "Waves Tune Real-Time",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "WavesTune",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "WavesTune LT",
+        "priority_tier": "tier_3_complete",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      }
+    ],
+    "top_priority_ear_validation": [
+      {
+        "plugin": "Abbey Road Chambers",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "Abbey Road RS124",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "Abbey Road Saturator",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "API-2500",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "AudioTrack",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "C1",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "C4",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "C6",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "CLA MixHub",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "CLA Vocals",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "CLA-2A",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "dbx-160",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "DeEsser",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "F6",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "H-Comp",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "H-Delay",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "H-EQ",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "H-Reverb",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Pad"
+      },
+      {
+        "plugin": "InPhase",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "IR-L",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      },
+      {
+        "plugin": "J37",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Fill"
+      },
+      {
+        "plugin": "KramerTape",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L1",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L2",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Foundation"
+      },
+      {
+        "plugin": "L3-16",
+        "priority_tier": "tier_1_critical",
+        "host_kind": "standard_fx",
+        "mixing_role": "Lead"
+      }
+    ]
+  }
+}

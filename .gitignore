@@ -1,0 +1,25 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+.DS_Store
+node_modules/
+generated/
+runtime/
+logs/
+
+# Local GUI/runtime state
+reports/overnight_report.json
+reports/overnight_report.md
+
+# Raw third-party source docs stay local; derived maps and summaries are tracked
+reports/waves_manuals_finder/
+research/waves_manual_text/
+research/side_brain/books/
+
+# Accidental local key dumps should never enter git
+eval "$(ssh-agent -s)"
+eval "$(ssh-agent -s)".pub

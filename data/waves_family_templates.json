@@ -1,0 +1,632 @@
+{
+  "version": 1,
+  "description": "Week 1 family templates used to give every Waves plugin a first-pass theory identity when no explicit plugin entry exists yet.",
+  "families": [
+    {
+      "family": "compressor_dynamics",
+      "category": "compressor",
+      "topology": "varies_by_plugin",
+      "mix_goals": [
+        "dynamic_control",
+        "energy_management",
+        "punch_or_leveling"
+      ],
+      "default_track_roles": [
+        "lead_vocal",
+        "bass",
+        "snare",
+        "drum_bus",
+        "mix_bus"
+      ],
+      "spatial_effect": {
+        "x_width": 0,
+        "y_tone": "dynamic_density",
+        "z_depth": "front_mid"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "threshold_or_input",
+          "target_hint": "2_to_4_db_gain_reduction"
+        },
+        {
+          "parameter": "attack",
+          "target_hint": "medium_unless_transients_need_grab"
+        },
+        {
+          "parameter": "release",
+          "target_hint": "auto_or_music_timed"
+        }
+      ],
+      "avoid_when": [
+        "tone_problem_is_primary",
+        "phase_or_masking_problem_is_unsolved"
+      ]
+    },
+    {
+      "family": "eq_tonal_shaping",
+      "category": "eq",
+      "topology": "digital_or_analog_modeled_eq",
+      "mix_goals": [
+        "clarity",
+        "tonal_balance",
+        "frequency_slotting"
+      ],
+      "default_track_roles": [
+        "lead_vocal",
+        "kick",
+        "bass",
+        "guitar",
+        "keys",
+        "mix_bus"
+      ],
+      "spatial_effect": {
+        "x_width": 0,
+        "y_tone": "frequency_rebalancing",
+        "z_depth": "neutral"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "high_pass",
+          "target_hint": "remove_unneeded_lows"
+        },
+        {
+          "parameter": "target_band_gain",
+          "target_hint": "1_to_3_db_broad_move"
+        }
+      ],
+      "avoid_when": [
+        "problem_requires_dynamic_processing",
+        "change_is_being_used_to_fake_balance"
+      ]
+    },
+    {
+      "family": "reverb_space",
+      "category": "reverb",
+      "topology": "algorithmic_or_convolution",
+      "mix_goals": [
+        "depth",
+        "space_design",
+        "back_of_stage_placement"
+      ],
+      "default_track_roles": [
+        "lead_vocal",
+        "backing_vocal",
+        "snare",
+        "fx_long",
+        "pads"
+      ],
+      "spatial_effect": {
+        "x_width": 1,
+        "y_tone": "tail_shaping",
+        "z_depth": "back"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "pre_delay",
+          "target_hint": "tempo_aware_0_to_40_ms"
+        },
+        {
+          "parameter": "decay",
+          "target_hint": "0.6_to_2.5_s_based_on_role"
+        },
+        {
+          "parameter": "high_cut",
+          "target_hint": "darken_support_layers_first"
+        }
+      ],
+      "avoid_when": [
+        "center_is_already_cloudy",
+        "delay_would_solve_rhythm_better_than_reverb"
+      ]
+    },
+    {
+      "family": "delay_time",
+      "category": "delay",
+      "topology": "tempo_or_modulated_delay",
+      "mix_goals": [
+        "rhythmic_space",
+        "echo_interest",
+        "depth_without_wash"
+      ],
+      "default_track_roles": [
+        "lead_vocal",
+        "adlib",
+        "snare",
+        "fx_short"
+      ],
+      "spatial_effect": {
+        "x_width": 1,
+        "y_tone": "filtered_repetition",
+        "z_depth": "back_mid"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "delay_time",
+          "target_hint": "tempo_synced_eighth_or_quarter"
+        },
+        {
+          "parameter": "feedback",
+          "target_hint": "10_to_30_percent"
+        },
+        {
+          "parameter": "filter",
+          "target_hint": "darken_repeats"
+        }
+      ],
+      "avoid_when": [
+        "track_is_already_busy_in_the_midrange",
+        "natural_room_depth_is_the_goal"
+      ]
+    },
+    {
+      "family": "saturation_color",
+      "category": "saturation",
+      "topology": "tube_tape_or_distortion",
+      "mix_goals": [
+        "harmonic_weight",
+        "vibe",
+        "forward_character"
+      ],
+      "default_track_roles": [
+        "bass",
+        "lead_vocal",
+        "drum_bus",
+        "guitar",
+        "mix_bus"
+      ],
+      "spatial_effect": {
+        "x_width": 0,
+        "y_tone": "harmonic_density",
+        "z_depth": "front"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "drive",
+          "target_hint": "subtle_until_tone_changes"
+        },
+        {
+          "parameter": "mix",
+          "target_hint": "parallel_if_texture_gets_harsh"
+        }
+      ],
+      "avoid_when": [
+        "source_is_already_brittle",
+        "clean_mastering_is_the_current_stage"
+      ]
+    },
+    {
+      "family": "channel_strip",
+      "category": "channel_strip",
+      "topology": "console_or_modular_channel",
+      "mix_goals": [
+        "broad_correction",
+        "workflow_speed",
+        "track_cohesion"
+      ],
+      "default_track_roles": [
+        "lead_vocal",
+        "bass",
+        "kick",
+        "snare",
+        "guitar",
+        "keys"
+      ],
+      "spatial_effect": {
+        "x_width": 0,
+        "y_tone": "broad_console_shaping",
+        "z_depth": "front_mid"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "high_pass",
+          "target_hint": "clean_lows_first"
+        },
+        {
+          "parameter": "eq",
+          "target_hint": "broad_1_to_3_db_moves"
+        },
+        {
+          "parameter": "compressor",
+          "target_hint": "light_gain_reduction"
+        }
+      ],
+      "avoid_when": [
+        "needs_specialist_problem_solving",
+        "source_already_has_stable_balance"
+      ]
+    },
+    {
+      "family": "vocal_processing",
+      "category": "vocal_processor",
+      "topology": "vocal_specialist_chain",
+      "mix_goals": [
+        "intelligibility",
+        "presence",
+        "vocal_control"
+      ],
+      "default_track_roles": [
+        "lead_vocal",
+        "backing_vocal",
+        "adlib",
+        "vocal_bus"
+      ],
+      "spatial_effect": {
+        "x_width": 0,
+        "y_tone": "presence_focus",
+        "z_depth": "front"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "intensity",
+          "target_hint": "solve_problem_without_dehumanizing_voice"
+        },
+        {
+          "parameter": "mix",
+          "target_hint": "parallel_if_available"
+        }
+      ],
+      "avoid_when": [
+        "instrumental_track",
+        "broad_mix_problem_is_being_pushed_onto_vocal_processing"
+      ]
+    },
+    {
+      "family": "cleanup_restoration",
+      "category": "restoration",
+      "topology": "noise_or_resonance_reduction",
+      "mix_goals": [
+        "noise_reduction",
+        "room_cleanup",
+        "problem_removal"
+      ],
+      "default_track_roles": [
+        "lead_vocal",
+        "backing_vocal",
+        "field_recording",
+        "dialog"
+      ],
+      "spatial_effect": {
+        "x_width": 0,
+        "y_tone": "problem_reduction",
+        "z_depth": "neutral"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "reduction_amount",
+          "target_hint": "smallest_effective_amount"
+        }
+      ],
+      "avoid_when": [
+        "used_to_replace_gain_staging_or_editing",
+        "artifacts_become_more_obvious_than_original_problem"
+      ]
+    },
+    {
+      "family": "monitoring_imaging",
+      "category": "stereo_imager",
+      "topology": "monitoring_or_image_control",
+      "mix_goals": [
+        "width",
+        "translation",
+        "image_management"
+      ],
+      "default_track_roles": [
+        "pads",
+        "keys",
+        "guitar",
+        "mix_bus"
+      ],
+      "spatial_effect": {
+        "x_width": 2,
+        "y_tone": "neutral",
+        "z_depth": "side_expansion"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "width",
+          "target_hint": "small_expansion_first"
+        },
+        {
+          "parameter": "rotation_or_balance",
+          "target_hint": "correct_only_real_lateral_imbalance"
+        }
+      ],
+      "avoid_when": [
+        "mono_anchor_material",
+        "phase_instability_is_not_checked"
+      ]
+    },
+    {
+      "family": "mastering_metering",
+      "category": "metering_or_mastering",
+      "topology": "metering_or_final_stage",
+      "mix_goals": [
+        "delivery_control",
+        "loudness_management",
+        "translation"
+      ],
+      "default_track_roles": [
+        "mix_bus",
+        "print_bus"
+      ],
+      "spatial_effect": {
+        "x_width": 0,
+        "y_tone": "global",
+        "z_depth": "global"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "target",
+          "target_hint": "set_release_loudness_goal_first"
+        },
+        {
+          "parameter": "threshold_or_ceiling",
+          "target_hint": "last_stage_only"
+        }
+      ],
+      "avoid_when": [
+        "balance_is_not_finished",
+        "used_to_force_competitive_loudness_too_early"
+      ]
+    },
+    {
+      "family": "bass_low_end",
+      "category": "bass_enhancement",
+      "topology": "low_end_tool",
+      "mix_goals": [
+        "weight",
+        "low_end_translation",
+        "sub_definition"
+      ],
+      "default_track_roles": [
+        "bass",
+        "808",
+        "kick"
+      ],
+      "spatial_effect": {
+        "x_width": 0,
+        "y_tone": "low_band_focus",
+        "z_depth": "front_mid"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "amount",
+          "target_hint": "small_until_low_end_reads_on_small_speakers"
+        },
+        {
+          "parameter": "frequency",
+          "target_hint": "match_fundamental_or_first_harmonic"
+        }
+      ],
+      "avoid_when": [
+        "sub_is_already_uncontrolled",
+        "kick_bass_masking_is_unsolved"
+      ]
+    },
+    {
+      "family": "guitar_amp_fx",
+      "category": "amp_or_guitar_fx",
+      "topology": "amp_stomp_or_guitar_chain",
+      "mix_goals": [
+        "amp_tone",
+        "guitar_character",
+        "performance_shape"
+      ],
+      "default_track_roles": [
+        "guitar",
+        "bass"
+      ],
+      "spatial_effect": {
+        "x_width": 1,
+        "y_tone": "midrange_character",
+        "z_depth": "front_mid"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "drive_or_gain",
+          "target_hint": "preserve_note_definition"
+        },
+        {
+          "parameter": "cab_or_tone",
+          "target_hint": "fit_arrangement_not_solo_tone"
+        }
+      ],
+      "avoid_when": [
+        "clean_DI_is_still_needed_for_reamp_or_editing",
+        "tone_is_being_designed_without_arrangement_context"
+      ]
+    },
+    {
+      "family": "creative_fx",
+      "category": "creative_fx",
+      "topology": "modulation_or_special_effect",
+      "mix_goals": [
+        "interest",
+        "movement",
+        "signature_texture"
+      ],
+      "default_track_roles": [
+        "adlib",
+        "fx_short",
+        "pads",
+        "synth_lead"
+      ],
+      "spatial_effect": {
+        "x_width": 1,
+        "y_tone": "character_shift",
+        "z_depth": "varies"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "mix",
+          "target_hint": "parallel_or_subtle_first"
+        },
+        {
+          "parameter": "rate_or_motion",
+          "target_hint": "tempo_related_if_possible"
+        }
+      ],
+      "avoid_when": [
+        "core_anchor_needs_clarity_first",
+        "mix_is_already_overcrowded"
+      ]
+    },
+    {
+      "family": "utility_phase",
+      "category": "utility",
+      "topology": "phase_trigger_or_signal_utility",
+      "mix_goals": [
+        "alignment",
+        "routing_support",
+        "measurement"
+      ],
+      "default_track_roles": [
+        "kick",
+        "snare",
+        "drum_bus",
+        "mix_bus"
+      ],
+      "spatial_effect": {
+        "x_width": 0,
+        "y_tone": "none",
+        "z_depth": "focus"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "mode_or_delay",
+          "target_hint": "change_only_when_measurement_supports_it"
+        }
+      ],
+      "avoid_when": [
+        "used_without_a_measurement_or_clear_problem",
+        "used_as_a_creative_fx_substitute"
+      ]
+    },
+    {
+      "family": "instrument_sound_design",
+      "category": "instrument",
+      "topology": "synth_sampler_or_modeled_instrument",
+      "mix_goals": [
+        "source_creation",
+        "sound_design",
+        "arrangement_fit"
+      ],
+      "default_track_roles": [
+        "bass",
+        "keys",
+        "pads",
+        "synth_lead"
+      ],
+      "spatial_effect": {
+        "x_width": 1,
+        "y_tone": "source_dependent",
+        "z_depth": "source_dependent"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "filter_or_timbre",
+          "target_hint": "fit_arrangement_before_fx"
+        },
+        {
+          "parameter": "envelope",
+          "target_hint": "shape_attack_and_release_for_role"
+        }
+      ],
+      "avoid_when": [
+        "trying_to_fix_mix_balance_with_source_sound_design_only"
+      ]
+    },
+    {
+      "family": "multichannel_spatial",
+      "category": "surround_or_multichannel",
+      "topology": "surround_processor",
+      "mix_goals": [
+        "multichannel_control",
+        "surround_imaging",
+        "immersive_translation"
+      ],
+      "default_track_roles": [
+        "mix_bus",
+        "fx_long",
+        "surround_bus"
+      ],
+      "spatial_effect": {
+        "x_width": 3,
+        "y_tone": "spatial",
+        "z_depth": "surround_field"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "format_or_mode",
+          "target_hint": "match_project_channel_layout"
+        },
+        {
+          "parameter": "balance",
+          "target_hint": "preserve_front_anchor"
+        }
+      ],
+      "avoid_when": [
+        "host_format_is_not_verified",
+        "stereo_problem_is_being_pushed_into_surround_processing"
+      ]
+    },
+    {
+      "family": "immersive_spatial",
+      "category": "immersive_processor",
+      "topology": "atmos_or_7_1_2_processor",
+      "mix_goals": [
+        "immersive_dynamics",
+        "immersive_translation",
+        "height_field_control"
+      ],
+      "default_track_roles": [
+        "mix_bus",
+        "immersive_bus"
+      ],
+      "spatial_effect": {
+        "x_width": 4,
+        "y_tone": "immersive",
+        "z_depth": "height_field"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "mode",
+          "target_hint": "match_atmos_project"
+        },
+        {
+          "parameter": "threshold_or_input",
+          "target_hint": "small_moves_with_host_validation"
+        }
+      ],
+      "avoid_when": [
+        "atmos_host_is_not_active",
+        "plugin_not_visible_in_current_logic_configuration"
+      ]
+    },
+    {
+      "family": "other_generic",
+      "category": "generic_processor",
+      "topology": "unknown_or_mixed",
+      "mix_goals": [
+        "context_dependent_processing"
+      ],
+      "default_track_roles": [
+        "mix_bus"
+      ],
+      "spatial_effect": {
+        "x_width": 0,
+        "y_tone": "unknown",
+        "z_depth": "unknown"
+      },
+      "safe_starting_moves": [
+        {
+          "parameter": "output_or_mix",
+          "target_hint": "start_conservative_and_measure"
+        }
+      ],
+      "avoid_when": [
+        "plugin_character_is_not_understood_yet"
+      ]
+    }
+  ]
+}

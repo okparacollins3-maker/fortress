@@ -1,0 +1,3 @@
+Mastering Notes
+
+Limiter ceiling and release settings define how loudness behaves during final control.

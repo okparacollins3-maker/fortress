@@ -1,0 +1,115 @@
+{
+  "plugin": "CLA-76",
+  "aliases": [],
+  "priority_tier": "tier_1_critical",
+  "validation_status": "generated_candidate",
+  "research_confidence": "medium",
+  "verified_by_ear": false,
+  "needs_manual_validation": true,
+  "last_updated": "2026-03-14",
+  "generation_method": "family_template_expansion",
+  "category": "Compressor",
+  "subcategory": "Compressor - Fet",
+  "manufacturer_family": "Chris Lord-Alge",
+  "character": {
+    "primary": "Aggressive and forward",
+    "harmonic_profile": "Edge and upper-mid energy when driven",
+    "transient_response": "Fast transient clamp with obvious front-push",
+    "tonal_shift": "Shifts attention toward upper mids and presence"
+  },
+  "gibson_3d": {
+    "z_axis_natural": "Front",
+    "width_impact": "Little to no deliberate width increase",
+    "height_shift": "Shifts attention toward upper mids and presence",
+    "depth_technique": "Use on anchor elements or transient-forward material"
+  },
+  "frequency_response": {
+    "bass": "Low-band impact depends on source and gain staging",
+    "mids": "Presence and intelligibility usually live around 2-6 kHz",
+    "highs": "Fast compression can emphasize upper-mid bite if pushed",
+    "sweet_spot": "2-6 kHz"
+  },
+  "owsinski_applications": {
+    "primary": [
+      "lead_vocal",
+      "snare",
+      "parallel_drums"
+    ],
+    "secondary": [
+      "lead_vocal",
+      "snare"
+    ],
+    "avoid": [
+      "needs_transparent_leveling",
+      "background_depth"
+    ]
+  },
+  "compare_to": {
+    "same_manufacturer_family": [],
+    "similar_processors": [],
+    "selection_bias": "Choose this when the named character and role fit better than a generic family alternative."
+  },
+  "decision_logic": {
+    "use_when": "forwardness, transient snap, aggression",
+    "dont_use_when": "needs transparent leveling, background depth",
+    "pro_tip": "Start with gain reduction goals, not ratio obsession.",
+    "common_mistake": "Using it to fix balance or tone problems that should be solved earlier."
+  },
+  "safe_starting_moves": [
+    {
+      "parameter": "attack",
+      "target_hint": "fast"
+    },
+    {
+      "parameter": "release",
+      "target_hint": "medium_fast"
+    }
+  ],
+  "track_roles": [
+    {
+      "role": "lead_vocal",
+      "anchor_priority": 100
+    }
+  ],
+  "technical": {
+    "topology": "fet",
+    "host_kind": "standard_fx",
+    "runtime_dependency": "none",
+    "component": "CLA-76 (m)",
+    "sample_parameter": "Attack",
+    "inventory_controllable": true
+  },
+  "authoritative_sources": [],
+  "recommended_research_sources": [
+    "Waves official manual for CLA-76",
+    "Bobby Owsinski - The Mixing Engineer's Handbook",
+    "David Gibson - The Art of Mixing",
+    "Manual listening pass in Logic Pro"
+  ],
+  "research_sources": [
+    "FORTRESS explicit theory map seed",
+    "FORTRESS family templates",
+    "FORTRESS Waves inventory backlog",
+    "FORTRESS role model"
+  ],
+  "research_completion": {
+    "profile_written": true,
+    "manual_reviewed": false,
+    "gibson_3d_reviewed": false,
+    "owsinski_cross_checked": false,
+    "authoritative_source_count": 0,
+    "minimum_sources_met": false,
+    "ear_verified": false,
+    "complete": false
+  },
+  "quality_gates": {
+    "all_fields_filled": true,
+    "specific_language_reviewed": false,
+    "comparison_section_present": true,
+    "minimum_authoritative_sources": 2,
+    "requires_ear_verification": true
+  },
+  "notes": [
+    "Manual listening and documentation review are still required before marking verified_by_ear true."
+  ]
+}

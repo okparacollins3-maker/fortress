@@ -1,0 +1,233 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "FORTRESS: Tier-1 Status",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/tier1_agent.py --status'",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Fix Live Gaps (RS124 + Saturator)",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/tier1_agent.py --phase live'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Run Trust Promotions",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/tier1_agent.py --phase trust'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Ear Session (5 plugins)",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/tier1_agent.py --phase ear --session-size 5'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Ear Session \u2014 API-2500",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/tier1_agent.py --phase ear --ear-plugin \"API-2500\"'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Ear Session \u2014 Abbey Road RS124",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/tier1_agent.py --phase ear --ear-plugin \"Abbey Road RS124\"'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Full Pipeline (all phases)",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/tier1_agent.py --phase all'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Dry Run \u2014 Preview What Will Happen",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/tier1_agent.py --dry-run'",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Overnight \u2014 Dry Run",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/overnight_runner.py --dry-run'",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Overnight \u2014 Tier 1",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/overnight_runner.py --tier 1'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Overnight \u2014 Tier 1 + 2",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/overnight_runner.py --tier 1 --tier 2'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Overnight \u2014 All Plugins",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/overnight_runner.py'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Overnight \u2014 3 Passes",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/overnight_runner.py --passes 3'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Morning Report",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/overnight_runner.py --status && open reports/overnight_report.md'",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Rebuild Certification Artifacts",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/build_trusted_manual_brain.py && python3.11 tools/build_waves_plugin_dna.py && python3.11 tools/build_waves_research_checklist.py && python3.11 tools/build_waves_reverse_engineering_map.py && python3.11 tools/build_tier1_certification_checklist.py && python3.11 tools/build_tier1_scan_review.py && python3.11 tools/build_tier1_no_excuses_gate.py'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Overnight \u2014 Tier 1 Only",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/overnight_runner.py --tier 1'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Overnight \u2014 ALL 252 PLUGINS",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/overnight_runner.py'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Tier-1 Full Pipeline",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/tier1_agent.py --phase all'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Ear Session",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/tier1_agent.py --phase ear --session-size 5'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

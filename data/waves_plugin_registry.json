@@ -1,0 +1,2328 @@
+{
+  "total_plugins": 259,
+  "plugins": [
+    {
+      "name": "API-2500",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/API-2500.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "API-550",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/API-550.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "API-560",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/API-560.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "AR TG Meter Bridge",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/AR TG Meter Bridge.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "ARPlates",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/ARPlates.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Abbey Road Chambers",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Abbey Road Chambers.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Abbey Road RS124",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Abbey Road RS124.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Abbey Road Saturator",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Abbey Road Saturator.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Abbey Road Studio 3",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Abbey Road Studio 3.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Abbey Road TG Mastering Chain",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Abbey Road TG Mastering Chain.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Abbey Road Vinyl",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Abbey Road Vinyl.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Aphex AX",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Aphex AX.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "AudioTrack",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/AudioTrack.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "B360",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/B360.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "BB Tubes",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/BB Tubes.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Bass Fingers",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Bass Fingers.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Bass Rider",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Bass Rider.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Bass Slapper",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Bass Slapper.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Berzerk Distortion",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Berzerk Distortion.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Brauer Motion",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Brauer Motion.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Butch Vig Vocals",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Butch Vig Vocals.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "C1",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/C1.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "C360",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/C360.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "C4",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/C4.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "C6",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/C6.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA Bass",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA Bass.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA Drums",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA Drums.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA EchoSphere",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA EchoSphere.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA Effects",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA Effects.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA Epic",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA Epic.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA Guitars",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA Guitars.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA MixDown",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA MixDown.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA MixHub",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA MixHub.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA Nx",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA Nx.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA Unplugged",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA Unplugged.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA Vocals",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA Vocals.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA-2A",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA-2A.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA-3A",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA-3A.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CLA-76",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CLA-76.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CODEX",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CODEX.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "COSMOS",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/COSMOS.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "CR8 Sampler",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/CR8 Sampler.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Center",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Center.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Clarity Vx DeReverb Pro",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Clarity Vx DeReverb Pro.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Clarity Vx DeReverb",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Clarity Vx DeReverb.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Clarity Vx Pro",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Clarity Vx Pro.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Clarity Vx",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Clarity Vx.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Clarix LB",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Clarix LB.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Clavinet",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Clavinet.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Curves AQ",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Curves AQ.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Curves Equator",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Curves Equator.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Curves Resolve",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Curves Resolve.bundle",
+      "version": "16.7.76"
+    },
+    {
+      "name": "DPR-402",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/DPR-402.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "DTS Neural DownMix",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/DTS Neural DownMix.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "DTS Neural Mono2Stereo",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/DTS Neural Mono2Stereo.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "DTS Neural UpMix",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/DTS Neural UpMix.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "DeBreath",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/DeBreath.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "DeEsser",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/DeEsser.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Doppler",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Doppler.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Dorrough Surround 5.0",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Dorrough Surround 5.0.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Dorrough Surround 5.1",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Dorrough Surround 5.1.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Dorrough",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Dorrough.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Doubler",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Doubler.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Dugan Speech",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Dugan Speech.bundle",
+      "version": "16.5.15"
+    },
+    {
+      "name": "EMO-D5",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/EMO-D5.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "EMO-F2",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/EMO-F2.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "EMO-IEM",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/EMO-IEM.bundle",
+      "version": "16.5.15"
+    },
+    {
+      "name": "EMO-Q4",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/EMO-Q4.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "EddieKramer BA",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/EddieKramer BA.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "EddieKramer DR",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/EddieKramer DR.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "EddieKramer FX",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/EddieKramer FX.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "EddieKramer GT",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/EddieKramer GT.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "EddieKramer VC",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/EddieKramer VC.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Electric Grand 80",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Electric Grand 80.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Electric200",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Electric200.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Electric88",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Electric88.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Element2",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Element2.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Enigma",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Enigma.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "F6",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/F6.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Feedback Hunter",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Feedback Hunter.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Flow Motion",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Flow Motion.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "GEQ",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/GEQ.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "GTRAmp",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/GTRAmp.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "GTRSoloToolRack",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/GTRSoloToolRack.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "GTRStomp",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/GTRStomp.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "GTRToolRack",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/GTRToolRack.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "GTRTuner",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/GTRTuner.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "GrandRhapsody",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/GrandRhapsody.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Greg Wells MixCentric",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Greg Wells MixCentric.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Greg Wells PianoCentric",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Greg Wells PianoCentric.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Greg Wells ToneCentric",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Greg Wells ToneCentric.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Greg Wells VoiceCentric",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Greg Wells VoiceCentric.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "H-Comp",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/H-Comp.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "H-Delay",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/H-Delay.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "H-EQ",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/H-EQ.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "H-Reverb",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/H-Reverb.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "IDX Intelligent Dynamics",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/IDX Intelligent Dynamics.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "IMPusher",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/IMPusher.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "IR-1",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/IR-1.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "IR-360",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/IR-360.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "IR-L",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/IR-L.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "IRLive",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/IRLive.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Immersive Wrapper",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Immersive Wrapper.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "InPhase LT",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/InPhase LT.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "InPhase",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/InPhase.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "InTrigger Live",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/InTrigger Live.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "InTrigger",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/InTrigger.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "J37",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/J37.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "JJP-Bass",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/JJP-Bass.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "JJP-Cymb-Perc",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/JJP-Cymb-Perc.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "JJP-Drums",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/JJP-Drums.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "JJP-Guitars",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/JJP-Guitars.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "JJP-Strings-Keys",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/JJP-Strings-Keys.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "JJP-Vocals",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/JJP-Vocals.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Kaleidoscopes",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Kaleidoscopes.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Key Detector",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Key Detector.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "KingsMic",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/KingsMic.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "KramerHLS",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/KramerHLS.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "KramerPIE",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/KramerPIE.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "KramerTape",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/KramerTape.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "L1",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/L1.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "L2",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/L2.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "L3 Multi",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/L3 Multi.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "L3 Ultra",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/L3 Ultra.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "L3-16",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/L3-16.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "L3-LL Multi",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/L3-LL Multi.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "L3-LL Ultra",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/L3-LL Ultra.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "L360",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/L360.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "L4 Ultramaximizer",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/L4 Ultramaximizer.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "LFE360",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/LFE360.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Lil Tube",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Lil Tube.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "LinEQ",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/LinEQ.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "LinMB",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/LinMB.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "LoAir",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/LoAir.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Lofi Space",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Lofi Space.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MDMX Distortion",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MDMX Distortion.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MV2",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MV2.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MV360",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MV360.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Magma StressBox",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Magma StressBox.bundle",
+      "version": "16.6.53"
+    },
+    {
+      "name": "MagmaChannelStrip",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MagmaChannelStrip.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MagmaSprings",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MagmaSprings.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MannyM-Delay",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MannyM-Delay.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MannyM-Distortion",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MannyM-Distortion.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MannyM-EQ",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MannyM-EQ.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MannyM-Reverb",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MannyM-Reverb.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MannyM-ToneShaper",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MannyM-ToneShaper.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MannyM-TripleD",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MannyM-TripleD.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Maserati ACG",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Maserati ACG.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Maserati B72",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Maserati B72.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Maserati DRM",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Maserati DRM.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Maserati GRP",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Maserati GRP.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Maserati GTi",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Maserati GTi.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Maserati HMX",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Maserati HMX.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Maserati VX1",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Maserati VX1.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MaxxBass",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MaxxBass.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MaxxVolume",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MaxxVolume.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MetaFilter",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MetaFilter.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MetaFlanger",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MetaFlanger.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MondoMod",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MondoMod.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Morphoder",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Morphoder.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "MultiMod Rack",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/MultiMod Rack.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "NLS",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/NLS.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "NS1",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/NS1.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "NX",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/NX.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Nx Germano Studios",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Nx Germano Studios.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Nx Ocean Way Nashville",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Nx Ocean Way Nashville.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "OKBrighter",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/OKBrighter.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "OKDriver",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/OKDriver.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "OKFilter",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/OKFilter.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "OKLouder",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/OKLouder.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "OKPhatter",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/OKPhatter.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "OKPressure",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/OKPressure.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "OKPumper",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/OKPumper.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "OKWetter",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/OKWetter.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "OVox",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/OVox.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "PAZ",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/PAZ.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "PRS Supermodels",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/PRS Supermodels.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "PS22",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/PS22.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "PlaylistRider",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/PlaylistRider.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Primary Source Expander",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Primary Source Expander.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "PuigChild",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/PuigChild.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "PuigTec",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/PuigTec.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Q-Clone",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Q-Clone.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Q10",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Q10.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "R360",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/R360.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "RBass",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/RBass.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "RChannel",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/RChannel.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "RComp",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/RComp.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "RDeEsser",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/RDeEsser.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "REDD17",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/REDD17.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "REDD37-51",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/REDD37-51.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "REQ",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/REQ.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "RS56",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/RS56.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "RVerb",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/RVerb.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "RVox",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/RVox.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Reel ADT",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Reel ADT.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "RenAxx",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/RenAxx.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Retro Fi",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Retro Fi.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "S1",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/S1.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "S360",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/S360.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "SSL E-Channel",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/SSL E-Channel.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "SSL EV2 Channel",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/SSL EV2 Channel.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "SSL G-Channel",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/SSL G-Channel.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "SSLComp",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/SSLComp.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "SSLEQ",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/SSLEQ.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Saphira",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Saphira.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Scheps 73",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Scheps 73.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Scheps Omni Channel",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Scheps Omni Channel.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Scheps Parallel Particles",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Scheps Parallel Particles.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Sibilance",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Sibilance.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "SignalGenerator",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/SignalGenerator.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Silk Vocal",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Silk Vocal.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Smack Attack",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Smack Attack.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "SoundShifter",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/SoundShifter.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Space Rider",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Space Rider.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Spherix Immersive Compressor",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Spherix Immersive Compressor.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Spherix Immersive Limiter",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Spherix Immersive Limiter.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "StudioVerse Audio Effects",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/StudioVerse Audio Effects.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "StudioVerse Instruments",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/StudioVerse Instruments.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Sub Align",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Sub Align.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Submarine",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Submarine.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "SuperTap",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/SuperTap.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Sync Vx",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Sync Vx.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "TG12345",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/TG12345.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "TRACT",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/TRACT.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Torque",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Torque.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "TransX",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/TransX.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "TrueVerb",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/TrueVerb.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "UM",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/UM.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "UltraPitch",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/UltraPitch.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "VComp",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/VComp.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "VEQ3",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/VEQ3.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "VEQ4",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/VEQ4.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "VU Meter",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/VU Meter.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Vitamin",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Vitamin.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Vocal Bender",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Vocal Bender.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Vocal Rider",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Vocal Rider.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Voltage Amps Bass",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Voltage Amps Bass.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Voltage Amps Guitar",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Voltage Amps Guitar.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "W43",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/W43.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "WLM Plus",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/WLM Plus.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "WLM",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/WLM.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "WNS",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/WNS.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Waves Gemstones",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Waves Gemstones.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Waves Harmony",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Waves Harmony.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Waves Stream",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Waves Stream.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Waves Tune Real-Time",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Waves Tune Real-Time.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "WavesTune LT",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/WavesTune LT.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "WavesTune",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/WavesTune.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "X-Click",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/X-Click.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "X-Crackle",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/X-Crackle.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "X-FDBK",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/X-FDBK.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "X-Hum",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/X-Hum.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "X-Noise",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/X-Noise.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Z-Noise",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/Z-Noise.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "dbx-160",
+      "type": "AU",
+      "manufacturer": "Wavs",
+      "code": "UNKN",
+      "au_type": "aufx",
+      "bundle_path": "/Applications/Waves/Plug-Ins V16/dbx-160.bundle",
+      "version": "16.7.33"
+    },
+    {
+      "name": "Waves StudioRack for OBS",
+      "type": "VST2",
+      "path": "/Library/Audio/Plug-Ins/VST/Waves StudioRack for OBS.vst",
+      "manufacturer": "Waves"
+    },
+    {
+      "name": "WaveShell1-VST3-ARA 16.7",
+      "type": "VST3",
+      "path": "/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3-ARA 16.7.vst3",
+      "manufacturer": "Waves"
+    },
+    {
+      "name": "WaveShell1-VST3 16.7",
+      "type": "VST3",
+      "path": "/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 16.7.vst3",
+      "manufacturer": "Waves"
+    }
+  ],
+  "scan_date": "Tue Mar 10 22:30:24 CET 2026"
+}

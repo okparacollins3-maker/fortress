@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "description": "Locally imported reference books for Fortress side-brain and research harvesting.",
+  "summary": {
+    "configured_books": 8,
+    "imported_books": 7,
+    "unsupported_books": 1,
+    "missing_books": 0
+  },
+  "books": [
+    {
+      "slug": "mixing_engineers_handbook",
+      "title": "The Mixing Engineer's Handbook",
+      "status": "imported",
+      "format_hint": "pdf",
+      "source_path": "/Users/dxxb/Downloads/The Mixing Engineers Handbook -- Bobby Owsinski -- 3, 2013 -- Cengage Learning PTR -- 9781285420875 -- 78057a0c0438357f5255b5a1cdeae768 -- Anna\u2019s Archive.pdf",
+      "text_path": "/Users/dxxb/trap-machine/fortress/research/side_brain/books/mixing_engineers_handbook.txt",
+      "word_count": 125238
+    },
+    {
+      "slug": "mixing_audio_izhaki",
+      "title": "Mixing Audio - Concepts, Practices and Tools",
+      "status": "imported",
+      "format_hint": "pdf",
+      "source_path": "/Users/dxxb/Downloads/Mixing Audio - Concepts, Practices and Tools -- Izhaki, Roey -- Taylor & Francis (Unlimited), Amsterdam, 2008 -- Focal Press; Elsevier Focal Press -- 9780080556154 -- 4ad1db1affa6cd6462981928f1bc2a72 -- Anna\u2019s Archive.pdf",
+      "text_path": "/Users/dxxb/trap-machine/fortress/research/side_brain/books/mixing_audio_izhaki.txt",
+      "word_count": 217994
+    },
+    {
+      "slug": "mixing_with_impact",
+      "title": "Mixing with Impact - Learning to Make Musical Choices",
+      "status": "imported",
+      "format_hint": "pdf",
+      "source_path": "/Users/dxxb/Downloads/Mixing with Impact - Learning to Make Musical Choices -- Oltheten, Wessel; Osch, Gijs van -- 1st edition, Erscheinungsort nicht ermittelbar, 2018 -- 9781138080881 -- 21457548e4db36d6f51601954d7e40ba -- Anna\u2019s Archive.pdf",
+      "text_path": "/Users/dxxb/trap-machine/fortress/research/side_brain/books/mixing_with_impact.txt",
+      "word_count": 138335
+    },
+    {
+      "slug": "modern_recording_techniques",
+      "title": "Modern Recording Techniques",
+      "status": "imported",
+      "format_hint": "pdf",
+      "source_path": "/Users/dxxb/Downloads/Modern Recording Techniques - A Practical Guide to Modern -- David Miles Huber, Emiliano Caballero, Robert E_ Runstein -- Audio Engineering Society -- 9781000926729 -- 8e21bf15c5a1173d5d498b0d0b8cf53c -- Anna\u2019s Archive.pdf",
+      "text_path": "/Users/dxxb/trap-machine/fortress/research/side_brain/books/modern_recording_techniques.txt",
+      "word_count": 268364
+    },
+    {
+      "slug": "music_theory_for_computer_musicians",
+      "title": "Music Theory for Computer Musicians",
+      "status": "imported",
+      "format_hint": "pdf",
+      "source_path": "/Users/dxxb/Downloads/Music Theory for Computer Musicians (Computer Musicians, #1) -- Michael Hewitt; ebrary, Inc -- 1st, 2008 -- Course Technology PTR -- 9781598635034 -- f4ad28b8a8aabc59d97f9f0045a6921a -- Anna\u2019s Archive.pdf",
+      "text_path": "/Users/dxxb/trap-machine/fortress/research/side_brain/books/music_theory_for_computer_musicians.txt",
+      "word_count": 65792
+    },
+    {
+      "slug": "behind_the_glass",
+      "title": "Behind the Glass",
+      "status": "imported",
+      "format_hint": "epub",
+      "source_path": "/Users/dxxb/Downloads/Behind the Glass- Top Record Producers Tell How They Craft -- Massey, Howard -- 2000 Nov -- Hal Leonard Corporation -- 9780879306144 -- 8aa2fcb89a3dfb971e6bc55fda1e8e8d -- Anna\u2019s Archive.epub",
+      "text_path": "/Users/dxxb/trap-machine/fortress/research/side_brain/books/behind_the_glass.txt",
+      "word_count": 204739
+    },
+    {
+      "slug": "zen_and_the_art_of_mixing",
+      "title": "Zen and the Art of MIXING",
+      "status": "imported",
+      "format_hint": "epub",
+      "source_path": "/Users/dxxb/Downloads/Zen and the Art of MIXING 2021 -- Mixerman [Mixerman] -- Major revision (2021-2022), Ashville, NC -- Mixerman Publishes -- 9780960040513 -- c38fea495dec735a4fb620d97eaa0e2a -- Anna\u2019s Archive.epub",
+      "text_path": "/Users/dxxb/trap-machine/fortress/research/side_brain/books/zen_and_the_art_of_mixing.txt",
+      "word_count": 87993
+    },
+    {
+      "slug": "how_music_works",
+      "title": "How Music Works",
+      "status": "unsupported",
+      "format_hint": "mobi",
+      "source_path": "/Users/dxxb/Downloads/How Music Works -- Bryne, David -- Canongate Books Ltd, Edinburgh, 2012 -- Canongate Books -- 9780804188937 -- 0679c2e1585f084d59b4010bf5a35a5d -- Anna\u2019s Archive.mobi",
+      "error": "Format not supported locally yet. Provide PDF or EPUB for deterministic extraction."
+    }
+  ]
+}

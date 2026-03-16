@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "description": "Canonical track roles and defaults for the first FORTRESS mix-state and decision layers.",
+  "roles": [
+    {
+      "role": "lead_vocal",
+      "anchor_priority": 100,
+      "default_position": {
+        "pan": "center",
+        "depth": "front",
+        "width": "narrow_to_medium"
+      },
+      "analysis_focus_bands_hz": [
+        200,
+        1000,
+        3000,
+        8000
+      ],
+      "default_mix_goals": [
+        "intelligibility",
+        "presence",
+        "emotional_focus"
+      ],
+      "common_conflicts": [
+        "snare",
+        "hi_hat",
+        "synth_lead",
+        "backing_vocal"
+      ]
+    },
+    {
+      "role": "backing_vocal",
+      "anchor_priority": 70,
+      "default_position": {
+        "pan": "wide_pair_or_offset",
+        "depth": "mid_back",
+        "width": "medium_to_wide"
+      },
+      "analysis_focus_bands_hz": [
+        250,
+        1500,
+        5000
+      ],
+      "default_mix_goals": [
+        "support",
+        "blend",
+        "width"
+      ],
+      "common_conflicts": [
+        "lead_vocal",
+        "pads",
+        "keys"
+      ]
+    },
+    {
+      "role": "adlib",
+      "anchor_priority": 65,
+      "default_position": {
+        "pan": "offset",
+        "depth": "mid",
+        "width": "medium"
+      },
+      "analysis_focus_bands_hz": [
+        300,
+        2500,
+        7000
+      ],
+      "default_mix_goals": [
+        "interest",
+        "support",
+        "movement"
+      ],
+      "common_conflicts": [
+        "lead_vocal",
+        "backing_vocal"
+      ]
+    },
+    {
+      "role": "kick",
+      "anchor_priority": 95,
+      "default_position": {
+        "pan": "center",
+        "depth": "front",
+        "width": "mono"
+      },
+      "analysis_focus_bands_hz": [
+        40,
+        60,
+        100,
+        3000
+      ],
+      "default_mix_goals": [
+        "punch",
+        "low_end_anchor",
+        "translation"
+      ],
+      "common_conflicts": [
+        "bass",
+        "808"
+      ]
+    },
+    {
+      "role": "snare",
+      "anchor_priority": 92,
+      "default_position": {
+        "pan": "center",
+        "depth": "front_mid",
+        "width": "narrow"
+      },
+      "analysis_focus_bands_hz": [
+        180,
+        1000,
+        3000,
+        8000
+      ],
+      "default_mix_goals": [
+        "snap",
+        "body",
+        "center_impact"
+      ],
+      "common_conflicts": [
+        "lead_vocal",
+        "clap",
+        "guitar"
+      ]
+    },
+    {
+      "role": "clap",
+      "anchor_priority": 80,
+      "default_position": {
+        "pan": "center_or_slightly_wide",
+        "depth": "front_mid",
+        "width": "medium"
+      },
+      "analysis_focus_bands_hz": [
+        1000,
+        3000,
+        9000
+      ],
+      "default_mix_goals": [
+        "brightness",
+        "groove",
+        "layer_support"
+      ],
+      "common_conflicts": [
+        "snare",
+        "lead_vocal",
+        "hi_hat"
+      ]
+    },
+    {
+      "role": "hi_hat",
+      "anchor_priority": 78,
+      "default_position": {
+        "pan": "slightly_offset_or_wide",
+        "depth": "mid",
+        "width": "medium_to_wide"
+      },
+      "analysis_focus_bands_hz": [
+        4000,
+        8000,
+        12000
+      ],
+      "default_mix_goals": [
+        "air",
+        "groove_definition",
+        "brightness"
+      ],
+      "common_conflicts": [
+        "lead_vocal",
+        "clap",
+        "synth_lead"
+      ]
+    },
+    {
+      "role": "bass",
+      "anchor_priority": 94,
+      "default_position": {
+        "pan": "center",
+        "depth": "front_mid",
+        "width": "mono"
+      },
+      "analysis_focus_bands_hz": [
+        40,
+        80,
+        120,
+        700
+      ],
+      "default_mix_goals": [
+        "weight",
+        "stability",
+        "low_end_translation"
+      ],
+      "common_conflicts": [
+        "kick",
+        "808"
+      ]
+    },
+    {
+      "role": "808",
+      "anchor_priority": 94,
+      "default_position": {
+        "pan": "center",
+        "depth": "front_mid",
+        "width": "mono"
+      },
+      "analysis_focus_bands_hz": [
+        30,
+        55,
+        110,
+        1000
+      ],
+      "default_mix_goals": [
+        "sub_weight",
+        "note_definition",
+        "headroom_discipline"
+      ],
+      "common_conflicts": [
+        "kick",
+        "bass",
+        "lead_vocal"
+      ]
+    },
+    {
+      "role": "synth_lead",
+      "anchor_priority": 82,
+      "default_position": {
+        "pan": "center_or_offset",
+        "depth": "front_mid",
+        "width": "medium"
+      },
+      "analysis_focus_bands_hz": [
+        400,
+        2000,
+        5000
+      ],
+      "default_mix_goals": [
+        "melodic_focus",
+        "clarity",
+        "character"
+      ],
+      "common_conflicts": [
+        "lead_vocal",
+        "snare",
+        "keys"
+      ]
+    },
+    {
+      "role": "pads",
+      "anchor_priority": 60,
+      "default_position": {
+        "pan": "wide",
+        "depth": "back",
+        "width": "wide"
+      },
+      "analysis_focus_bands_hz": [
+        150,
+        700,
+        4000
+      ],
+      "default_mix_goals": [
+        "width",
+        "bed",
+        "depth"
+      ],
+      "common_conflicts": [
+        "backing_vocal",
+        "keys",
+        "lead_vocal"
+      ]
+    },
+    {
+      "role": "keys",
+      "anchor_priority": 72,
+      "default_position": {
+        "pan": "offset_or_wide",
+        "depth": "mid",
+        "width": "medium"
+      },
+      "analysis_focus_bands_hz": [
+        120,
+        500,
+        2500
+      ],
+      "default_mix_goals": [
+        "support",
+        "harmonic_fill",
+        "width"
+      ],
+      "common_conflicts": [
+        "lead_vocal",
+        "guitar",
+        "pads"
+      ]
+    },
+    {
+      "role": "guitar",
+      "anchor_priority": 75,
+      "default_position": {
+        "pan": "offset_or_pair",
+        "depth": "mid",
+        "width": "medium_to_wide"
+      },
+      "analysis_focus_bands_hz": [
+        150,
+        1500,
+        4000
+      ],
+      "default_mix_goals": [
+        "texture",
+        "midrange_support",
+        "rhythm_definition"
+      ],
+      "common_conflicts": [
+        "lead_vocal",
+        "snare",
+        "keys"
+      ]
+    },
+    {
+      "role": "percussion",
+      "anchor_priority": 68,
+      "default_position": {
+        "pan": "offset_or_wide",
+        "depth": "mid",
+        "width": "medium"
+      },
+      "analysis_focus_bands_hz": [
+        200,
+        2500,
+        9000
+      ],
+      "default_mix_goals": [
+        "groove",
+        "movement",
+        "air"
+      ],
+      "common_conflicts": [
+        "hi_hat",
+        "lead_vocal"
+      ]
+    },
+    {
+      "role": "parallel_drums",
+      "anchor_priority": 74,
+      "default_position": {
+        "pan": "follow_source",
+        "depth": "front",
+        "width": "follow_source"
+      },
+      "analysis_focus_bands_hz": [
+        60,
+        200,
+        2000
+      ],
+      "default_mix_goals": [
+        "density",
+        "aggression",
+        "sustain"
+      ],
+      "common_conflicts": [
+        "drum_bus",
+        "lead_vocal"
+      ]
+    },
+    {
+      "role": "drum_bus",
+      "anchor_priority": 90,
+      "default_position": {
+        "pan": "center",
+        "depth": "front_mid",
+        "width": "medium"
+      },
+      "analysis_focus_bands_hz": [
+        50,
+        200,
+        3000,
+        10000
+      ],
+      "default_mix_goals": [
+        "glue",
+        "energy",
+        "cohesion"
+      ],
+      "common_conflicts": [
+        "mix_bus",
+        "lead_vocal"
+      ]
+    },
+    {
+      "role": "vocal_bus",
+      "anchor_priority": 88,
+      "default_position": {
+        "pan": "center",
+        "depth": "front",
+        "width": "narrow_to_medium"
+      },
+      "analysis_focus_bands_hz": [
+        200,
+        1500,
+        5000,
+        10000
+      ],
+      "default_mix_goals": [
+        "consistency",
+        "presence",
+        "blend"
+      ],
+      "common_conflicts": [
+        "mix_bus",
+        "pads"
+      ]
+    },
+    {
+      "role": "fx_short",
+      "anchor_priority": 55,
+      "default_position": {
+        "pan": "follows_source",
+        "depth": "mid",
+        "width": "medium"
+      },
+      "analysis_focus_bands_hz": [
+        600,
+        2000,
+        6000
+      ],
+      "default_mix_goals": [
+        "space",
+        "rhythm",
+        "interest"
+      ],
+      "common_conflicts": [
+        "lead_vocal",
+        "snare"
+      ]
+    },
+    {
+      "role": "fx_long",
+      "anchor_priority": 50,
+      "default_position": {
+        "pan": "stereo",
+        "depth": "back",
+        "width": "wide"
+      },
+      "analysis_focus_bands_hz": [
+        300,
+        1500,
+        5000
+      ],
+      "default_mix_goals": [
+        "depth",
+        "tail",
+        "atmosphere"
+      ],
+      "common_conflicts": [
+        "lead_vocal",
+        "mix_bus"
+      ]
+    },
+    {
+      "role": "mix_bus",
+      "anchor_priority": 99,
+      "default_position": {
+        "pan": "center",
+        "depth": "global",
+        "width": "global"
+      },
+      "analysis_focus_bands_hz": [
+        40,
+        200,
+        3000,
+        10000
+      ],
+      "default_mix_goals": [
+        "translation",
+        "cohesion",
+        "delivery_control"
+      ],
+      "common_conflicts": [
+        "overprocessing",
+        "phase_instability",
+        "collapsed_crest_factor"
+      ]
+    }
+  ]
+}

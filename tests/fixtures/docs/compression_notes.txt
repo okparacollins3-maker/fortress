@@ -1,0 +1,4 @@
+Compression Notes
+
+Threshold and ratio determine how firmly a vocal or drum is controlled.
+Attack shapes the transient, and release affects movement after gain reduction.
