@@ -6,7 +6,7 @@ from pathlib import Path
 from src.mix.plugin_dna import PluginDNALayer
 
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_plugin_dna_file_covers_runtime_inventory() -> None:

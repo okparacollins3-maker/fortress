@@ -7,6 +7,7 @@ import pytest
 
 
 FIXTURE_DOCS = Path(__file__).parent / "fixtures" / "docs"
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_main_brain_status(tmp_path: Path, capsys) -> None:
@@ -158,6 +159,15 @@ def test_main_defaults_to_interactive_mode(monkeypatch, capsys) -> None:
     assert exit_code == 0
     assert "FORTRESS CLI" in captured.out
     assert "Goodbye!" in captured.out
+
+
+def test_main_top_level_help_exits_zero(capsys) -> None:
+    exit_code = main.main(["--help"])
+    captured = capsys.readouterr()
+
+    assert exit_code == 0
+    assert "Top-level commands:" in captured.out
+    assert "python main.py brain ..." in captured.out
 
 
 def test_main_autonomy_status(capsys) -> None:

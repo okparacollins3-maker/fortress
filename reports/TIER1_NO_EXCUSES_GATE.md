@@ -11,8 +11,8 @@ This report is the hard gate for the tier-1 plugin set. A plugin passes only if 
 - Inventory controllable: `50/50`
 - Parameter scan success: `50/50`
 - Control map match: `50/50`
-- Live control passed: `48/50`
-- No-excuses ready: `48/50`
+- Live control passed: `50/50`
+- No-excuses ready: `50/50`
 
 ## Checklist
 
@@ -22,8 +22,8 @@ This report is the hard gate for the tier-1 plugin set. A plugin passes only if 
 | API-550 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | API-560 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | Abbey Road Chambers | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
-| Abbey Road RS124 | yes | yes (3) | yes | yes | yes | yes | no | no | live_control_passed |
-| Abbey Road Saturator | yes | yes (3) | yes | yes | yes | yes | no | no | live_control_passed |
+| Abbey Road RS124 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
+| Abbey Road Saturator | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | AudioTrack | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | C1 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | C4 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
@@ -71,4 +71,3 @@ This report is the hard gate for the tier-1 plugin set. A plugin passes only if 
 
 ## Blockers
 
-- `live_control_passed`: `Abbey Road RS124`, `Abbey Road Saturator`

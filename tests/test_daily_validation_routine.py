@@ -3,7 +3,7 @@ from pathlib import Path
 from src.mix.daily_validation_routine import DailyValidationRoutine
 
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_build_plan_counts_manual_dossiers_as_complete() -> None:

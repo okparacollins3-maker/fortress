@@ -4,16 +4,37 @@ __pycache__/
 *.pyo
 *.pyd
 venv/
+venv311fixed/
 .env
 .DS_Store
 node_modules/
 generated/
 runtime/
 logs/
+.claude/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+debug_*.log
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
 
 # Local GUI/runtime state
 reports/overnight_report.json
 reports/overnight_report.md
+reports/MORNING_REFINERY_REPORT.json
+reports/MORNING_REFINERY_REPORT.md
+reports/codex_to_daemon.md
+reports/daemon_to_codex.md
+reports/overnight_runs/
 
 # Raw third-party source docs stay local; derived maps and summaries are tracked
 reports/waves_manuals_finder/
@@ -21,5 +42,7 @@ research/waves_manual_text/
 research/side_brain/books/
 
 # Accidental local key dumps should never enter git
-eval "$(ssh-agent -s)"
-eval "$(ssh-agent -s)".pub
+*.pem
+*.pub
+id_ed25519
+id_rsa

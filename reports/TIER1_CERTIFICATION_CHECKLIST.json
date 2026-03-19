@@ -11,15 +11,12 @@
       "parameter_scan_success": 50,
       "control_map_match": 50,
       "live_sweep_seen": 50,
-      "live_sweep_passed_conservative": 48,
+      "live_sweep_passed_conservative": 50,
       "ear_verified": 1,
       "complete": 1
     },
     "trust_gap_plugins": [],
-    "live_gap_plugins": [
-      "Abbey Road RS124",
-      "Abbey Road Saturator"
-    ],
+    "live_gap_plugins": [],
     "ear_gap_plugins": [
       "Abbey Road Chambers",
       "Abbey Road RS124",
@@ -106,12 +103,12 @@
       "parameter_scan_success": true,
       "control_map_match": true,
       "live_sweep_seen": true,
-      "live_sweep_passed_conservative": false,
+      "live_sweep_passed_conservative": true,
       "ear_verified": false,
       "complete": false,
       "trusted_source_status": "manual_text",
-      "live_progress_status": "skip",
-      "live_progress_failures": null
+      "live_progress_status": "complete",
+      "live_progress_failures": 0
     },
     {
       "plugin": "Abbey Road Saturator",
@@ -126,12 +123,12 @@
       "parameter_scan_success": true,
       "control_map_match": true,
       "live_sweep_seen": true,
-      "live_sweep_passed_conservative": false,
+      "live_sweep_passed_conservative": true,
       "ear_verified": false,
       "complete": false,
       "trusted_source_status": "manual_text",
-      "live_progress_status": "skip",
-      "live_progress_failures": null
+      "live_progress_status": "complete",
+      "live_progress_failures": 0
     },
     {
       "plugin": "API-2500",

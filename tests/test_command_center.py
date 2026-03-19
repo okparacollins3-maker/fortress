@@ -5,7 +5,7 @@ from pathlib import Path
 from src.brain.command_center import AutonomousCommandCenter
 
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_command_center_status_reports_active_profile_and_research_counts() -> None:

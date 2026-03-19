@@ -228,6 +228,29 @@ if (!process || !process.exists()) {{
         return False
 
 
+def _show_mixer_window_shortcut() -> bool:
+    script = f"""
+const se = Application('System Events');
+const matchingProcesses = se.applicationProcesses.whose({{bundleIdentifier: '{LOGIC_BUNDLE_ID}'}});
+const process = matchingProcesses.length > 0 ? matchingProcesses[0] : null;
+if (!process || !process.exists()) {{
+  JSON.stringify(false);
+}} else {{
+  process.frontmost = true;
+  try {{
+    se.keystroke('x');
+    JSON.stringify(true);
+  }} catch (e) {{
+    JSON.stringify(false);
+  }}
+}}
+"""
+    try:
+        return bool(json.loads(run_jxa(script, timeout=8)))
+    except Exception:
+        return False
+
+
 def _create_default_project_window() -> bool:
     script = f"""
 const se = Application('System Events');
@@ -403,11 +426,23 @@ def _ensure_mixer_visible() -> None:
     if any("Mixer" in title for title in titles):
         _focus_mixer_window()
         return
+    if _show_mixer_window_shortcut():
+        time.sleep(1.0)
+    titles = _logic_window_titles()
+    if any("Mixer" in title for title in titles):
+        _focus_mixer_window()
+        return
     _click_logic_menu_item("Window", "Open Main Window")
     time.sleep(0.8)
     _focus_tracks_window()
     time.sleep(0.2)
     if _click_logic_menu_item("Window", "Open Mixer"):
+        time.sleep(1.0)
+    titles = _logic_window_titles()
+    if any("Mixer" in title for title in titles):
+        _focus_mixer_window()
+        return
+    if _show_mixer_window_shortcut():
         time.sleep(1.0)
     _focus_mixer_window()
 

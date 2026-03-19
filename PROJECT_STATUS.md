@@ -27,7 +27,7 @@ Open this first when you want to know what is finished, what is being worked on,
   - blocks bad tier filtering bugs
 - Added debug documentation and run artifacts for the overnight failure path
 - Verified the current runner/tier1 test slice:
-  - `21 passed`
+  - current full suite should be checked with `python3.11 -m pytest -q tests`
 - **Fixed Logic Pro 11 host creation failures** in `logic_insert_robust.py`:
   - Root cause 1: `_ensure_mixer_visible()` was called inside the polling loop taking 4–5 s per iteration in LP11, exhausting the 20 s deadline with only 2–3 checks. Fix: call it once before the loop, recheck every 10 s only.
   - Root cause 2: `_sheet_select_audio_output_mode("stereo")` opened a fragile popup that consumed wall time. Fix: removed entirely — stereo is the LP11 default and Logic remembers last setting.
@@ -53,13 +53,12 @@ Open this first when you want to know what is finished, what is being worked on,
 
 - Waves runtime target set: `252` controllable plugins
 - Logic Pro version: `11.0.1`
-- All 21 unit tests still passing after today's fix
+- Full `python3.11 -m pytest -q tests` suite should stay green after today's fix
 - Pre_host_probe was already working (standard_audio_track_created:0 in logs)
 - Cold_insert was failing with `standard_audio_track_not_detected` — now fixed
 
 ## Next Command
 
 ```bash
-cd /Users/dxxb/trap-machine/fortress
 python3.11 tools/overnight_runner.py --plugin "Abbey Road RS124" --max-plugins 1
 ```

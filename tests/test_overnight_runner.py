@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import tools.overnight_runner as overnight
+from src.logic.plugin_control import ParameterSpec
 from tools.overnight_runner import (
     BOUNDARY_VALUES,
     CircuitBreaker,
@@ -341,3 +342,104 @@ def test_insert_surface_health_requires_mixer_snapshot(tmp_path: Path, monkeypat
 
     assert ok is False
     assert detail == "insert_surface_error:no_mixer"
+
+
+def test_parameter_triplets_use_filtered_actionable_specs(tmp_path: Path, monkeypatch) -> None:
+    root = _base_repo(tmp_path)
+    runner = OvernightRunner(root, dry_run=False)
+
+    monkeypatch.setattr(
+        runner,
+        "actionable_specs",
+        lambda _plugin: [
+            ParameterSpec("thresh", 10.0, 11.0, ui_rect=(10, 10, 80, 80), ui_control_kind="knob"),
+            ParameterSpec("thresh_r", 0.0, 1.0, ui_rect=(10, 10, 80, 80), ui_control_kind="knob"),
+            ParameterSpec("vu_meter", 0.0, 1.0, ui_rect=(10, 10, 80, 80), ui_control_kind="knob"),
+            ParameterSpec("param_thresh", 10.0, 11.0, ui_rect=(10, 10, 80, 80), ui_control_kind="knob"),
+            ParameterSpec("huge_surface", 0.0, 1.0, ui_rect=(0, 0, 900, 220), ui_control_kind="knob"),
+            ParameterSpec("auto_makeup", 0.0, 1.0, ui_rect=(10, 10, 20, 20), ui_control_kind="button"),
+        ],
+    )
+
+    triplets = runner._parameter_triplets("API-2500")
+
+    assert triplets == [("thresh", 10.0, 10.5, 11.0)]
+
+
+def test_parameter_triplets_fall_back_to_buttons_when_no_continuous_specs_exist(tmp_path: Path, monkeypatch) -> None:
+    root = _base_repo(tmp_path)
+    runner = OvernightRunner(root, dry_run=False)
+
+    monkeypatch.setattr(
+        runner,
+        "actionable_specs",
+        lambda _plugin: [
+            ParameterSpec("mode", 0.0, 1.0, unit="trigger", ui_rect=(10, 10, 20, 20), ui_control_kind="button"),
+            ParameterSpec("mode_on", 0.0, 1.0, unit="trigger", ui_rect=(10, 10, 20, 20), ui_control_kind="button"),
+            ParameterSpec("clip_indicator", 0.0, 1.0, ui_rect=(10, 10, 20, 20), ui_control_kind="button"),
+        ],
+    )
+
+    triplets = runner._parameter_triplets("API-2500")
+
+    assert triplets == [("mode", 0.0, 0.5, 1.0)]
+
+
+def test_wait_for_visible_insert_slot_recovers_after_transient_out_of_range(tmp_path: Path, monkeypatch) -> None:
+    root = _base_repo(tmp_path)
+    runner = OvernightRunner(root, dry_run=False)
+    calls = {"count": 0}
+
+    class Loader:
+        def _find_insert_slot_element(self, _track_index, _slot):
+            calls["count"] += 1
+            if calls["count"] < 3:
+                raise RuntimeError("slot_index_out_of_range:1")
+            return object()
+
+        def _prepare_logic(self):
+            return None
+
+    monkeypatch.setattr(runner, "loader", lambda: Loader())
+
+    assert runner.wait_for_visible_insert_slot(0, 1, timeout_seconds=2.0) is True
+    assert calls["count"] == 3
+
+
+def test_step_slot_change_becomes_unsupported_when_slot_one_never_appears(tmp_path: Path, monkeypatch) -> None:
+    root = _base_repo(tmp_path)
+    runner = OvernightRunner(root, dry_run=False)
+    plugin = {"plugin": "API-2500", "host_kind": "standard_fx", "priority_tier": "tier_1_critical"}
+
+    monkeypatch.setattr(runner, "prepare_host", lambda _plugin: overnight.HostBinding(loader_track_index=0, bridge_track_index=1, slot_kind="audio_fx"))
+    monkeypatch.setattr(runner, "wait_for_visible_insert_slot", lambda _track_index, _slot, timeout_seconds=3.0: False)
+
+    result = runner.step_slot_change(plugin)
+
+    assert result.status == "unsupported"
+    assert result.detail == "slot_1_not_visible_in_mixer"
+
+
+def test_ensure_preflight_requests_clean_start_when_strip_count_is_high(tmp_path: Path, monkeypatch) -> None:
+    root = _base_repo(tmp_path)
+    runner = OvernightRunner(root, dry_run=False)
+    report = RunReport(run_id="preflight", started="2026-03-19T00:00:00+00:00")
+    calls = {"restart": 0}
+
+    monkeypatch.setattr(runner, "insert_surface_health", lambda: (True, "alive=True windows=2 tracks=ok mixer=ok"))
+    monkeypatch.setattr(runner, "pre_host_probe", lambda: (True, "standard_audio_track_created:1"))
+
+    class Loader:
+        def _fast_strip_count(self):
+            return overnight.PERIODIC_RESTART_INTERVAL
+
+    monkeypatch.setattr(runner, "loader", lambda: Loader())
+
+    def fake_restart(_report):
+        calls["restart"] += 1
+        return True
+
+    monkeypatch.setattr(runner, "scheduled_restart", fake_restart)
+
+    assert runner.ensure_preflight(report) is True
+    assert calls["restart"] == 1

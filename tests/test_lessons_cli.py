@@ -5,6 +5,8 @@ from pathlib import Path
 
 import main
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
 
 def _add_lesson(registry_path: Path, export_root: Path, capsys, *, title: str, problem: str) -> dict:
     exit_code = main.main(
@@ -34,7 +36,7 @@ def _add_lesson(registry_path: Path, export_root: Path, capsys, *, title: str, p
             "--plugin",
             "S1",
             "--file",
-            "/Users/dxxb/trap-machine/fortress/src/mix/supervision_layer.py",
+            str(REPO_ROOT / "src" / "mix" / "supervision_layer.py"),
         ]
     )
     captured = capsys.readouterr()

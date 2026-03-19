@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 
-REPO_ROOT = Path("/Users/dxxb/trap-machine/fortress")
+REPO_ROOT = Path(__file__).resolve().parent.parent
 REVIEW_PATH = REPO_ROOT / "research/waves_manual_semantic_review.json"
 
 

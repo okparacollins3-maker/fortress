@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import signal
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -11,7 +13,7 @@ from pathlib import Path
 from typing import Any, Callable, Sequence
 
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -137,6 +139,7 @@ class Tier1Agent:
         self.promotion_records_path = self.data_dir / "waves_manual_promotion_records.json"
         self.ear_records_path = self.data_dir / "waves_ear_verification_records.json"
         self.ear_sessions_path = self.research_dir / "tier1_ear_validation_sessions.jsonl"
+        self.live_batch_report_path = self.reports_dir / "TIER1_LIVE_BATCH.json"
         self.lessons = LessonsLedger(
             registry_path=self.research_dir / "team_lessons.json",
             export_root=self.research_dir / "side_brain" / "books" / "team_lessons",
@@ -159,6 +162,32 @@ class Tier1Agent:
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(payload) + "\n")
+
+    def load_live_batch_report(self) -> dict[str, Any]:
+        payload = self.load_json(
+            self.live_batch_report_path,
+            {
+                "version": 1,
+                "description": "Tier-1 live batch report written by tier1_agent using overnight_runner proofs.",
+                "updated_at": utc_now(),
+                "summary": {"runs": 0, "passed": 0, "partial": 0, "failed": 0},
+                "runs": [],
+            },
+        )
+        payload.setdefault("runs", [])
+        return payload
+
+    def save_live_batch_report(self, payload: dict[str, Any]) -> None:
+        runs = payload.get("runs", [])
+        payload["updated_at"] = utc_now()
+        payload["summary"] = {
+            "runs": len(runs),
+            "passed": sum(1 for row in runs if row.get("status") == "passed"),
+            "partial": sum(1 for row in runs if row.get("status") == "partial"),
+            "failed": sum(1 for row in runs if row.get("status") == "failed"),
+            "crashed": sum(1 for row in runs if row.get("status") == "crashed"),
+        }
+        self.save_json(self.live_batch_report_path, payload)
 
     def gate_payload(self) -> dict[str, Any]:
         return self.load_json(self.reports_dir / "TIER1_NO_EXCUSES_GATE.json", {"summary": {}, "plugins": []})
@@ -262,9 +291,186 @@ class Tier1Agent:
         failures = payload.get("plugin_control_failures", payload.get("control_failures", 0))
         return int(failures or 0) == 0
 
+    def tier1_live_batch_targets(self, batch_size: int, plugin: str | None = None) -> list[str]:
+        rows = [row for row in self.gate_rows() if row.get("host_kind")]
+        if plugin is not None:
+            return [plugin]
+        live_blockers = [row["plugin"] for row in rows if not row.get("live_control_passed")]
+        proven = [row["plugin"] for row in rows if row.get("live_control_passed")]
+        ordered = sorted(live_blockers, key=self.tier1_ear_order_key) + sorted(proven, key=self.tier1_ear_order_key)
+        return ordered[:batch_size]
+
+    def latest_overnight_report(self, previous: set[str]) -> dict[str, Any] | None:
+        run_dir = self.reports_dir / "overnight_runs"
+        if not run_dir.exists():
+            return None
+        current = {path.name: path for path in run_dir.glob("overnight_*.json")}
+        new_paths = [path for name, path in current.items() if name not in previous]
+        target: Path | None
+        if new_paths:
+            target = max(new_paths, key=lambda path: path.stat().st_mtime)
+        elif current:
+            target = max(current.values(), key=lambda path: path.stat().st_mtime)
+        else:
+            return None
+        return self.load_json(target, {})
+
+    @staticmethod
+    def _process_alive(pid: int) -> bool:
+        try:
+            os.kill(pid, 0)
+            return True
+        except OSError:
+            return False
+
+    def _run_overnight_subprocess(
+        self,
+        command: list[str],
+        *,
+        timeout_seconds: float,
+    ) -> tuple[int, bool]:
+        """Run overnight_runner as a child process with a hard wall-clock timeout.
+
+        Returns (returncode, was_killed).
+        Always cleans up the stale lock file after the child exits.
+
+        If a non-default command_runner has been injected (e.g. in tests), delegate to it
+        and return (returncode, False) — the injected runner controls the side effects.
+        """
+        if self.command_runner is not default_command_runner:
+            result = self.command_runner(command, self.root)
+            return result.returncode, False
+
+        lock_path = self.root / "logs" / "overnight_runner.lock"
+        proc = subprocess.Popen(
+            command,
+            cwd=str(self.root),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        was_killed = False
+        try:
+            proc.wait(timeout=timeout_seconds)
+        except subprocess.TimeoutExpired:
+            was_killed = True
+            try:
+                proc.send_signal(signal.SIGTERM)
+            except OSError:
+                pass
+            try:
+                proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                try:
+                    proc.kill()
+                except OSError:
+                    pass
+                proc.wait()
+
+        # Clean up stale lock file left by the child (or a previously orphaned run).
+        if lock_path.exists():
+            try:
+                payload = json.loads(lock_path.read_text(encoding="utf-8"))
+                pid = int(payload.get("pid", 0) or 0)
+                if pid == proc.pid or not self._process_alive(pid):
+                    lock_path.unlink(missing_ok=True)
+            except Exception:
+                lock_path.unlink(missing_ok=True)
+
+        return (proc.returncode or 0), was_killed
+
+    def run_live_batch_phase(self, *, batch_size: int, plugin: str | None, max_minutes: float) -> int:
+        targets = self.tier1_live_batch_targets(batch_size=batch_size, plugin=plugin)
+        if not targets:
+            print("Live batch phase: no targets.")
+            return 0
+
+        payload = self.load_live_batch_report()
+        historical = {entry["plugin"]: entry for entry in payload.get("runs", [])}
+        failures = 0
+
+        for plugin_name in targets:
+            # Idempotency: skip plugins that already have a recorded result.
+            if plugin_name in historical:
+                prior = historical[plugin_name]
+                print(f"[live-batch] {plugin_name}  SKIP (already {prior.get('status', '?')} on {prior.get('updated_at', '?')})")
+                if prior.get("status") not in {"passed", "partial"}:
+                    failures += 1
+                continue
+
+            command = [
+                sys.executable,
+                str(self.root / "tools" / "overnight_runner.py"),
+                "--plugin",
+                plugin_name,
+                "--max-plugins",
+                "1",
+                "--max-minutes",
+                str(max_minutes),
+            ]
+            print(f"[live-batch] {plugin_name}")
+            if self.dry_run:
+                print("  DRY RUN " + " ".join(command))
+                continue
+
+            before_reports = {
+                path.name
+                for path in (self.reports_dir / "overnight_runs").glob("overnight_*.json")
+            }
+            # Hard wall-clock timeout = max_minutes * 1.5, plus a 60-second buffer for Logic launch.
+            timeout_sec = max_minutes * 60.0 * 1.5 + 60.0
+            returncode, was_killed = self._run_overnight_subprocess(command, timeout_seconds=timeout_sec)
+
+            run_report = self.latest_overnight_report(before_reports) or {}
+            unsupported_steps = sorted(
+                step["step"]
+                for plugin_row in run_report.get("plugin_results", [])
+                if plugin_row.get("plugin_name") == plugin_name
+                for step in plugin_row.get("steps", [])
+                if step.get("status") in {"unsupported", "skipped"}
+            )
+
+            if was_killed:
+                status = "crashed"
+            elif returncode != 0 and not run_report:
+                status = "crashed"
+            elif int(run_report.get("plugins_passed", 0) or 0) >= 1 and int(run_report.get("plugins_failed", 0) or 0) == 0 and int(run_report.get("plugins_partial", 0) or 0) == 0:
+                status = "passed"
+            elif int(run_report.get("plugins_partial", 0) or 0) > 0:
+                status = "partial"
+            else:
+                status = "failed"
+
+            entry = {
+                "plugin": plugin_name,
+                "status": status,
+                "command": command,
+                "returncode": returncode,
+                "was_killed": was_killed,
+                "run_id": run_report.get("run_id"),
+                "stop_reason": run_report.get("stop_reason"),
+                "logic_crashes": int(run_report.get("logic_crashes", 0) or 0),
+                "unsupported_steps": unsupported_steps,
+                "updated_at": utc_now(),
+            }
+            historical[plugin_name] = entry
+            payload["runs"] = sorted(historical.values(), key=lambda item: self.tier1_ear_order_key(item["plugin"]))
+            self.save_live_batch_report(payload)
+
+            if status == "passed":
+                print(f"  PASS run={entry['run_id']} unsupported={', '.join(unsupported_steps) if unsupported_steps else 'none'}")
+                continue
+
+            failures += 1
+            if status == "crashed":
+                print(f"  CRASHED killed={was_killed} rc={returncode} run={entry['run_id']}")
+            else:
+                print(f"  {status.upper()} run={entry['run_id']} stop={entry['stop_reason']}")
+        return 1 if failures else 0
+
     def render_status(self) -> str:
         gate = self.gate_payload()
         cert = self.certification_payload()
+        live_batch = self.load_live_batch_report()
         rows = gate.get("plugins", [])
         summary = gate.get("summary", {})
         total = int(summary.get("total_plugins", len(rows)))
@@ -278,6 +484,7 @@ class Tier1Agent:
         ear_gap = [row["plugin"] for row in cert_rows if not row.get("ear_verified") and row["plugin"] in self.gate_lookup()]
         promoted = self.load_promotion_records().get("summary", {}).get("approved", 0)
         ear_records = self.load_ear_records().get("summary", {})
+        live_batch_summary = live_batch.get("summary", {})
         next_ear = self.ear_targets(session_size=5)
         return "\n".join(
             [
@@ -290,6 +497,7 @@ class Tier1Agent:
                 "",
                 f"Promotion records: {promoted}",
                 f"Ear records      : approved={ear_records.get('approved', 0)} rejected={ear_records.get('rejected', 0)}",
+                f"Live batch runs  : passed={live_batch_summary.get('passed', 0)} partial={live_batch_summary.get('partial', 0)} failed={live_batch_summary.get('failed', 0)} crashed={live_batch_summary.get('crashed', 0)}",
                 "",
                 f"Trust blockers   : {', '.join(trust_gap) if trust_gap else 'none'}",
                 f"Live blockers    : {', '.join(live_gap) if live_gap else 'none'}",
@@ -641,9 +849,12 @@ class Tier1Agent:
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Autonomous tier-1 certification agent for Fortress.")
-    parser.add_argument("--phase", choices=["all", "live", "trust", "ear"], default="all")
+    parser.add_argument("--phase", choices=["all", "live", "live_batch", "trust", "ear"], default="all")
     parser.add_argument("--status", action="store_true", help="Print current tier-1 state and exit.")
     parser.add_argument("--dry-run", action="store_true", help="Preview actions without writing files or touching Logic.")
+    parser.add_argument("--batch-size", type=int, default=3, help="Maximum plugins to include in a tier-1 live batch.")
+    parser.add_argument("--live-plugin", help="Run the tier-1 live batch path for one specific plugin.")
+    parser.add_argument("--live-max-minutes", type=float, default=10.0, help="Per-plugin max minutes for tier-1 live batch runs.")
     parser.add_argument("--session-size", type=int, default=5, help="Maximum ear-verification items to run this session.")
     parser.add_argument("--ear-plugin", help="Run ear verification for one specific plugin.")
     parser.add_argument("--audio-track-index", type=int, default=0, help="Visible mixer strip index used for standard FX loading.")
@@ -654,7 +865,11 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
-    selected_phase = "ear" if args.ear_plugin and args.phase == "all" else args.phase
+    selected_phase = args.phase
+    if args.ear_plugin and selected_phase == "all":
+        selected_phase = "ear"
+    if args.live_plugin and selected_phase == "all":
+        selected_phase = "live_batch"
     agent = Tier1Agent(root=args.root, dry_run=args.dry_run)
 
     if args.status:
@@ -667,6 +882,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     exit_codes: list[int] = []
     if selected_phase in {"all", "live"}:
         exit_codes.append(agent.run_live_phase())
+        print("")
+    if selected_phase in {"all", "live_batch"}:
+        exit_codes.append(
+            agent.run_live_batch_phase(
+                batch_size=args.batch_size,
+                plugin=args.live_plugin,
+                max_minutes=args.live_max_minutes,
+            )
+        )
         print("")
     if selected_phase in {"all", "trust"}:
         exit_codes.append(agent.run_trust_phase())

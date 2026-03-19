@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parent.parent
 EAR_RECORDS_PATH = ROOT / "data/waves_ear_verification_records.json"
 
 

@@ -6,7 +6,7 @@ from pathlib import Path
 from tools.build_waves_research_checklist import build_rows, build_summary
 
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_research_checklist_covers_all_plugins() -> None:

@@ -10,7 +10,7 @@ from .plugin_dna import PluginDNALayer
 from .strategy_layer import StrategyLayer
 
 
-DEFAULT_ROOT = Path("/Users/dxxb/trap-machine/fortress")
+DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 EXPLICIT_MAP_PATH = DEFAULT_ROOT / "data/waves_explicit_theory_map.json"
 MANUAL_DOSSIERS_PATH = DEFAULT_ROOT / "data/waves_manual_validated_dossiers.json"
 QUESTIONS_PATH = DEFAULT_ROOT / "data/daily_plugin_validation_questions.json"

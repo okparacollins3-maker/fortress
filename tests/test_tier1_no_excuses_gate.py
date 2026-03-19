@@ -20,13 +20,7 @@ def test_tier1_no_excuses_gate_surfaces_exact_blockers() -> None:
     summary = build_summary(rows)
 
     blockers = set(summary["not_ready_plugins"])
-    assert blockers == {
-        "Abbey Road RS124",
-        "Abbey Road Saturator",
-    }
-    assert summary["check_totals"]["no_excuses_ready"] == 48
+    assert blockers == set()
+    assert summary["check_totals"]["no_excuses_ready"] == 50
     assert summary["blocker_buckets"].get("manual_trusted", []) == []
-    assert set(summary["blocker_buckets"]["live_control_passed"]) == {
-        "Abbey Road RS124",
-        "Abbey Road Saturator",
-    }
+    assert summary["blocker_buckets"].get("live_control_passed", []) == []

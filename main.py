@@ -26,6 +26,22 @@ HELP_TEXT = (
     "'run macro emergency_stop', 'quit'"
 )
 
+MAIN_HELP_TEXT = """FORTRESS
+
+Usage:
+  python main.py
+  python main.py brain ...
+  python main.py lessons ...
+  python main.py autonomy ...
+
+Top-level commands:
+  brain      Side-brain ingest/query/context tools
+  lessons    Team lessons memory tools
+  autonomy   Autonomous planning and execution tools
+
+Run `python main.py <command> --help` for command-specific help.
+"""
+
 
 def build_executor() -> CommandExecutor:
     mode = os.environ.get("FORTRESS_MODE", "live").strip().lower()
@@ -92,6 +108,9 @@ def run_interactive() -> int:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] in {"-h", "--help", "help"}:
+        print(MAIN_HELP_TEXT)
+        return 0
     if args and args[0] == "brain":
         return run_side_brain_cli(args[1:])
     if args and args[0] == "lessons":

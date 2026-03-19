@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "description": "Tier-1 live batch report written by tier1_agent using overnight_runner proofs.",
+  "updated_at": "2026-03-19T23:01:17+00:00",
+  "summary": {
+    "runs": 2,
+    "passed": 0,
+    "partial": 0,
+    "failed": 2,
+    "crashed": 0
+  },
+  "runs": [
+    {
+      "plugin": "Abbey Road RS124",
+      "status": "failed",
+      "command": [
+        "/Users/dxxb/trap-machine/fortress/venv311fixed/bin/python3.11",
+        "/Users/dxxb/trap-machine/fortress/tools/overnight_runner.py",
+        "--plugin",
+        "Abbey Road RS124",
+        "--max-plugins",
+        "1",
+        "--max-minutes",
+        "10.0"
+      ],
+      "returncode": 1,
+      "was_killed": false,
+      "run_id": "overnight_20260319_234811",
+      "stop_reason": "preflight_failed",
+      "logic_crashes": 0,
+      "unsupported_steps": [],
+      "updated_at": "2026-03-19T22:53:29+00:00"
+    },
+    {
+      "plugin": "Abbey Road Saturator",
+      "status": "failed",
+      "command": [
+        "/Users/dxxb/trap-machine/fortress/venv311fixed/bin/python3.11",
+        "/Users/dxxb/trap-machine/fortress/tools/overnight_runner.py",
+        "--plugin",
+        "Abbey Road Saturator",
+        "--max-plugins",
+        "1",
+        "--max-minutes",
+        "10.0"
+      ],
+      "returncode": 1,
+      "was_killed": false,
+      "run_id": "overnight_20260319_235329",
+      "stop_reason": "preflight_failed",
+      "logic_crashes": 1,
+      "unsupported_steps": [],
+      "updated_at": "2026-03-19T23:01:17+00:00"
+    }
+  ]
+}

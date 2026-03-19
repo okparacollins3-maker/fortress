@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 
-BASE = Path("/Users/dxxb/trap-machine/fortress")
+BASE = Path(__file__).resolve().parent.parent
 TRACKER_PATH = BASE / "research/daily_plugin_validation_tracker.json"
 PLAN_PATH = BASE / "research/daily_plugin_validation_plan.json"
 TRUSTED_PATH = BASE / "data/waves_manual_brain_trusted.json"
@@ -99,7 +99,7 @@ def build_markdown() -> str:
             "## Command",
             "",
             "```bash",
-            "cd ~/trap-machine/fortress",
+            f"cd {ROOT}",
             "python3.11 tools/build_daily_anchor.py",
             "```",
             "",

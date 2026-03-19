@@ -14,7 +14,7 @@ This checklist tracks whether Tier-1 plugins are research-ready, book-anchored, 
 - Parameter scan success: `50/50`
 - Control map match: `50/50`
 - Live sweep seen: `50/50`
-- Live sweep passed (conservative): `48/50`
+- Live sweep passed (conservative): `50/50`
 - Ear verified: `1/50`
 - Complete: `1/50`
 
@@ -34,8 +34,8 @@ This checklist tracks whether Tier-1 plugins are research-ready, book-anchored, 
 | Plugin | Source | Research | Book | Book Exact | Trusted | Installed | Controllable | Param Scan | Control Match | Live Seen | Live Pass | Ear | Complete |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Abbey Road Chambers | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
-| Abbey Road RS124 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · |
-| Abbey Road Saturator | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · |
+| Abbey Road RS124 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| Abbey Road Saturator | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | API-2500 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | API-550 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | API-560 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
@@ -91,8 +91,6 @@ Trust gap plugins:
 
 Live-sweep gap plugins:
 
-- `Abbey Road RS124`
-- `Abbey Road Saturator`
 
 Ear-verification gap plugins:
 

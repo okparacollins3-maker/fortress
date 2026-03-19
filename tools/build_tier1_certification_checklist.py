@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parent.parent
 EXPLICIT_PATH = ROOT / "data" / "waves_explicit_theory_map.json"
 DOSSIERS_PATH = ROOT / "data" / "waves_manual_validated_dossiers.json"
 CHECKLIST_PATH = ROOT / "reports" / "WAVES_DEEP_RESEARCH_CHECKLIST.json"

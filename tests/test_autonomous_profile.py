@@ -6,7 +6,7 @@ from pathlib import Path
 from src.brain.autonomous_profile import AutonomousConfig
 
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_autonomous_config_loads_active_profile() -> None:

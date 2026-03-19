@@ -107,7 +107,7 @@ class LogicInsertLoader:
                 if slot_kind == "instrument":
                     slot_handle = self._find_instrument_slot_element(track_index)
                 else:
-                    slot_handle = self._find_insert_slot_element(track_index, slot)
+                    slot_handle = self._find_insert_slot_element_with_wait(track_index, slot)
                 self._open_menu(slot_handle, slot_kind=slot_kind)
                 nav = self._navigate_to_plugin(
                     plugin_name,
@@ -136,7 +136,7 @@ class LogicInsertLoader:
                         self._dismiss_menu()
                         time.sleep(0.4)
                         continue
-                    slot_after = self._find_insert_slot_element(track_index, slot)
+                    slot_after = self._find_insert_slot_element_with_wait(track_index, slot)
                 opened = False
                 window_rect: tuple[int, int, int, int] | None = None
                 should_open = self.open_window_after_load or slot_kind == "instrument"
@@ -468,7 +468,8 @@ if (!process || !process.exists()) {{
                 mixer_recheck_at = time.time() + 10.0
         if new_index is None:
             raise RuntimeError("standard_audio_track_not_detected")
-        target = {"layout_index": new_index, "name": "", "output_kind": "stereo",
+        target = {"layout_index": new_index, "track_index": new_index,
+                  "name": "", "output_kind": "stereo",
                   "channel_mode": "Stereo", "has_instrument_slot": False,
                   "instrument_label": ""}
         return {"success": True, "host_kind": "standard_fx", "track": target}
@@ -516,7 +517,7 @@ if (!process || !process.exists()) {{
         if slot_kind == "instrument":
             handle = self._find_instrument_slot_element(track_index)
         else:
-            handle = self._find_insert_slot_element(track_index, slot)
+            handle = self._find_insert_slot_element_with_wait(track_index, slot)
         self._press_slot_action(track_index, slot, "open", slot_kind=slot_kind)
         time.sleep(1.3)
         window_rect = _locate_plugin_window_rect(plugin_name or handle.label or handle.track_name)
@@ -544,7 +545,7 @@ if (!process || !process.exists()) {{
         if slot_kind == "instrument":
             slot_handle = self._find_instrument_slot_element(track_index)
         else:
-            slot_handle = self._find_insert_slot_element(track_index, slot)
+            slot_handle = self._find_insert_slot_element_with_wait(track_index, slot)
         self._open_menu(slot_handle, slot_kind=slot_kind)
         try:
             return self._navigate_to_plugin(
@@ -570,12 +571,13 @@ if (!process || !process.exists()) {{
   let dismissed = 0;
   const cancelTitles = new Set(['Cancel', 'Close', 'OK']);
   const discardTitles = new Set(["Don\u2019t Save", "Don't Save", 'Discard', 'Delete']);
+  const recoveryTitles = new Set(['Saved', 'Auto-saved']);
   function tryDismiss(container) {{
     for (const el of container.uiElements()) {{
       try {{
         if (String(el.role()) === 'AXButton') {{
           const title = String(el.title ? el.title() : '');
-          if (discardTitles.has(title) || cancelTitles.has(title)) {{
+          if (recoveryTitles.has(title) || discardTitles.has(title) || cancelTitles.has(title)) {{
             try {{ el.actions.byName('AXFocus').perform(); }} catch (e) {{}}
             el.actions.byName('AXPress').perform();
             dismissed++;
@@ -1022,6 +1024,22 @@ if (!process || !process.exists()) {{
             list_x=int(row["list_x"]) if row.get("list_x") is not None else None,
             list_y=int(row["list_y"]) if row.get("list_y") is not None else None,
         )
+
+    def _find_insert_slot_element_with_wait(self, track_index: int, slot: int, *, timeout_seconds: float = 2.5) -> SlotHandle:
+        deadline = time.time() + timeout_seconds
+        last_error: RuntimeError | None = None
+        while time.time() < deadline:
+            try:
+                return self._find_insert_slot_element(track_index, slot)
+            except RuntimeError as exc:
+                last_error = exc
+                if "slot_index_out_of_range" not in str(exc):
+                    raise
+                self._prepare_logic()
+                time.sleep(0.35)
+        if last_error is not None:
+            raise last_error
+        return self._find_insert_slot_element(track_index, slot)
 
     def _find_instrument_slot_element(self, track_index: int) -> SlotHandle:
         payload = self._read_strip_snapshot(track_index)
@@ -1980,7 +1998,7 @@ if (!process || !process.exists()) {{
         if slot_kind == "instrument":
             slot_after = self._find_instrument_slot_element(track_index)
         else:
-            slot_after = self._find_insert_slot_element(track_index, slot)
+            slot_after = self._find_insert_slot_element_with_wait(track_index, slot)
         label = slot_after.label.strip()
         if not label:
             return False

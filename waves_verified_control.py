@@ -14,8 +14,7 @@ from typing import Any, Dict, List, Optional
 for _candidate in [
     Path(__file__).resolve().parent,
     Path.cwd(),
-    Path("~/trap-machine/fortress").expanduser(),
-    Path("/Users/dxxb/trap-machine/fortress"),
+    Path.cwd().parent,
 ]:
     if (_candidate / "src" / "logic" / "waves" / "controller.py").exists():
         candidate_str = str(_candidate)

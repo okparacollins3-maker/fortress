@@ -81,8 +81,6 @@ def main() -> None:
         runtime_dir,
         Path.cwd() / "runtime" / "waves",
         Path(__file__).resolve().parent / "runtime" / "waves",
-        Path("~/trap-machine/fortress/runtime/waves").expanduser(),
-        Path("/Users/dxxb/trap-machine/fortress/runtime/waves"),
     ]
     for candidate in runtime_candidates:
         if (candidate / "waves_all_plugins_status.json").exists():
@@ -98,8 +96,6 @@ def main() -> None:
         data_dir,
         Path.cwd() / "data",
         Path(__file__).resolve().parent / "data",
-        Path("~/trap-machine/fortress/data").expanduser(),
-        Path("/Users/dxxb/trap-machine/fortress/data"),
     ]
     for candidate in data_candidates:
         if (candidate / "waves_midi_mappings.json").exists():

@@ -77,7 +77,21 @@ Run the full stable suite:
 python3.11 -m pytest -q tests
 ```
 
-Current status: `35 passed`.
+Current status: run `python3.11 -m pytest -q tests` for the latest count; the suite is expected to stay green as it grows.
+
+Quick local hardening commands:
+
+```bash
+make ci
+make smoke
+python3.11 main.py --help
+python3.11 autonomy.py status
+python3.11 -m pytest -q tests
+python3.11 tools/clean_env_smoke.py --skip-tests
+```
+
+`tools/clean_env_smoke.py` creates a temporary virtualenv, installs `requirements.txt`,
+and runs a small smoke pass so environment drift shows up early.
 
 ## Plugin Macro Mapping
 

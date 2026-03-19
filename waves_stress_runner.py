@@ -262,59 +262,18 @@ if (!process || !process.exists()) {{
 
 def _ensure_tracks_window() -> str:
     _activate_logic()
-    script = f"""
-try {{
-const se = Application('System Events');
-const matchingProcesses = se.applicationProcesses.whose({{bundleIdentifier: '{LOGIC_BUNDLE_ID}'}});
-const process = matchingProcesses.length > 0 ? matchingProcesses[0] : null;
-if (!process || !process.exists()) {{
-  'no_process';
-}} else {{
-  process.frontmost = true;
-  let hasTracks = false;
-  for (const win of process.windows()) {{
-    try {{
-      if (String(win.name()).includes(' - Tracks')) {{
-        hasTracks = true;
-        break;
-      }}
-    }} catch (e) {{}}
-  }}
-  if (hasTracks) {{
-    'ok';
-  }} else {{
-    try {{
-      se.keystroke('n', {{using: ['command down']}});
-      delay(0.8);
-      se.keyCode(36);
-      delay(0.8);
-    }} catch (e) {{}}
-    let created = false;
-    for (const win of process.windows()) {{
-      try {{
-        if (String(win.name()).includes(' - Tracks')) {{
-          created = true;
-          break;
-        }}
-      }} catch (e) {{}}
-    }}
-    created ? 'created' : 'no_tracks_window';
-  }}
-}}
-}} catch (e) {{
-  JSON.stringify({{
-    status: 'exception',
-    message: String(e),
-    trigger: '',
-    inserted_hint: false,
-    open_pressed: false,
-    slot: [0, 0],
-    windows: [],
-  }});
-}}
-"""
     try:
-        return run_jxa(script, timeout=20).strip()
+        from logic_insert_plugin import _focus_tracks_window, _logic_window_snapshot
+
+        before = _logic_window_snapshot()
+        had_tracks = any(" - Tracks" in str(item.get("title", "")) for item in before.get("windows", []))
+        if not _focus_tracks_window():
+            return "no_tracks_window"
+        after = _logic_window_snapshot()
+        has_tracks = any(" - Tracks" in str(item.get("title", "")) for item in after.get("windows", []))
+        if not has_tracks:
+            return "no_tracks_window"
+        return "ok" if had_tracks else "created"
     except Exception as exc:
         return f"error:{exc}"
 

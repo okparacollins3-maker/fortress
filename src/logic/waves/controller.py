@@ -165,7 +165,7 @@ class WavesController:
             self._au_host = None
 
     def _load_fortress_bridge(self):
-        fortress_root = Path("~/trap-machine/fortress").expanduser()
+        fortress_root = self.module_root
         if not fortress_root.exists():
             return None
         if str(fortress_root) not in sys.path:

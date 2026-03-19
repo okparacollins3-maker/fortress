@@ -191,6 +191,51 @@ def test_live_phase_stubs_lesson_on_failure(tmp_path: Path) -> None:
     assert lessons["lessons"][0]["source"] == "tier1_agent"
 
 
+def test_live_batch_phase_records_successful_overnight_proof(tmp_path: Path) -> None:
+    root = _base_repo(tmp_path, source_count=2)
+
+    def batch_runner(command, cwd):
+        reports_dir = root / "reports" / "overnight_runs"
+        reports_dir.mkdir(parents=True, exist_ok=True)
+        (reports_dir / "overnight_20260319_230000.json").write_text(
+            json.dumps(
+                {
+                    "run_id": "overnight_20260319_230000",
+                    "stop_reason": "completed",
+                    "plugins_attempted": 1,
+                    "plugins_passed": 1,
+                    "plugins_partial": 0,
+                    "plugins_failed": 0,
+                    "logic_crashes": 0,
+                    "plugin_results": [
+                        {
+                            "plugin_name": "API-550",
+                            "steps": [
+                                {"step": "cold_insert", "status": "passed"},
+                                {"step": "slot_change", "status": "unsupported"},
+                                {"step": "bypass_toggle", "status": "unsupported"},
+                            ],
+                        }
+                    ],
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        return CommandResult(returncode=0, stdout="", stderr="")
+
+    agent = Tier1Agent(root=root, dry_run=False, command_runner=batch_runner)
+
+    result = agent.run_live_batch_phase(batch_size=1, plugin="API-550", max_minutes=6.0)
+
+    assert result == 0
+    payload = json.loads((root / "reports" / "TIER1_LIVE_BATCH.json").read_text())
+    assert payload["summary"]["passed"] == 1
+    assert payload["runs"][0]["plugin"] == "API-550"
+    assert payload["runs"][0]["status"] == "passed"
+    assert payload["runs"][0]["unsupported_steps"] == ["bypass_toggle", "slot_change"]
+
+
 def test_ear_phase_approved_writes_record(tmp_path: Path) -> None:
     root = _base_repo(tmp_path, source_count=2)
     rebuilds: list[str] = []

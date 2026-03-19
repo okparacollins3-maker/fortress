@@ -12,11 +12,11 @@ import zipfile
 from pypdf import PdfReader
 
 
-REPO_ROOT = Path("/Users/dxxb/trap-machine/fortress")
+REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-DOWNLOADS_DIR = Path("/Users/dxxb/Downloads")
+DOWNLOADS_DIR = Path.home() / "Downloads"
 OUTPUT_DIR = REPO_ROOT / "research" / "side_brain" / "books"
 INDEX_PATH = REPO_ROOT / "research" / "book_library_index.json"
 

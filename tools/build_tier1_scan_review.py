@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parent.parent
 CHECKLIST_PATH = ROOT / "reports" / "WAVES_DEEP_RESEARCH_CHECKLIST.json"
 TRUSTED_PATH = ROOT / "data" / "waves_manual_brain_trusted.json"
 STATUS_PATH = ROOT / "runtime" / "waves" / "waves_all_plugins_status.json"

@@ -8,8 +8,8 @@
       "inventory_controllable": 50,
       "parameter_scan_success": 50,
       "control_map_match": 50,
-      "live_control_passed": 48,
-      "no_excuses_ready": 48
+      "live_control_passed": 50,
+      "no_excuses_ready": 50
     },
     "blocker_buckets": {
       "research_ready": [],
@@ -18,15 +18,9 @@
       "inventory_controllable": [],
       "parameter_scan_success": [],
       "control_map_match": [],
-      "live_control_passed": [
-        "Abbey Road RS124",
-        "Abbey Road Saturator"
-      ]
+      "live_control_passed": []
     },
-    "not_ready_plugins": [
-      "Abbey Road RS124",
-      "Abbey Road Saturator"
-    ]
+    "not_ready_plugins": []
   },
   "plugins": [
     {
@@ -109,12 +103,10 @@
       "inventory_controllable": true,
       "parameter_scan_success": true,
       "control_map_match": true,
-      "live_control_passed": false,
+      "live_control_passed": true,
       "next_action": "ear_validation",
-      "blocker_reasons": [
-        "live_control_passed"
-      ],
-      "no_excuses_ready": false
+      "blocker_reasons": [],
+      "no_excuses_ready": true
     },
     {
       "plugin": "Abbey Road Saturator",
@@ -128,12 +120,10 @@
       "inventory_controllable": true,
       "parameter_scan_success": true,
       "control_map_match": true,
-      "live_control_passed": false,
+      "live_control_passed": true,
       "next_action": "ear_validation",
-      "blocker_reasons": [
-        "live_control_passed"
-      ],
-      "no_excuses_ready": false
+      "blocker_reasons": [],
+      "no_excuses_ready": true
     },
     {
       "plugin": "AudioTrack",

@@ -6,7 +6,7 @@ from pathlib import Path
 from src.mix.waves_reverse_engineering import build_reverse_engineering_map, build_reverse_engineering_report
 
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load(path: str) -> dict:

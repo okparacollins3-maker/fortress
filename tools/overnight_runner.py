@@ -5,6 +5,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import signal
 import sys
 import time
@@ -14,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
-ROOT = Path("/Users/dxxb/trap-machine/fortress")
+ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -42,7 +43,7 @@ RUN_LOGS_DIR = LOGS / "overnight_runs"
 LOCK_PATH = LOGS / "overnight_runner.lock"
 
 MAX_LOGIC_CRASHES = 8
-CRASH_RECOVERY_SLEEP = 20.0
+CRASH_RECOVERY_SLEEP = 30.0
 INTER_PLUGIN_SLEEP = 1.5
 INTER_STEP_SLEEP = 0.4
 PARAMETER_SWEEP_COOLDOWN = 0.2
@@ -58,7 +59,7 @@ BYPASS_TOGGLE_COUNT = 10
 CHECKPOINT_INTERVAL = 10
 PERIODIC_RESTART_INTERVAL = 12  # Restart Logic every N plugins to prevent track accumulation
 HEALTH_POLL_INTERVAL = 2.0
-HEALTH_POLL_LIMIT_SECONDS = 120.0
+HEALTH_POLL_LIMIT_SECONDS = 300.0
 MAX_STEP_RETRIES = 2
 
 HARNESS_FAILURE_PATTERNS = (
@@ -85,6 +86,23 @@ RETRYABLE_HARNESS_PATTERNS = (
     "logic_window_missing",
     "tracks_window_error",
     "audio_track_create_failed",
+)
+
+CERTIFIABLE_BLOCKED_TOKENS = (
+    "meter",
+    "vu",
+    "clip",
+    "display",
+    "label",
+    "graph",
+    "preset",
+    "load",
+    "save",
+    "import",
+    "export",
+    "bypass",
+    "patch",
+    "indicator",
 )
 
 BLOCKED_PLUGIN_NAMES = {
@@ -750,6 +768,57 @@ class OvernightRunner:
             return []
         return self.stress_helpers()._live_candidate_specs(profile)
 
+    def _rect_is_oversized(self, rect: tuple[int, int, int, int] | None) -> bool:
+        if rect is None:
+            return False
+        _left, _top, width, height = rect
+        if width <= 0 or height <= 0:
+            return True
+        return width >= 300 or height >= 180 or (width * height) >= 30_000
+
+    def _is_derivative_parameter_name(self, key: str, available: set[str]) -> bool:
+        if key.startswith("param_") and key[6:] in available:
+            return True
+        for suffix in ("_r", "_l", "_b", "_on", "_off", "_toggle", "_disabled", "_light"):
+            if key.endswith(suffix) and key[: -len(suffix)] in available:
+                return True
+        numeric_base = re.sub(r"_\d+(?:_\d+)?$", "", key)
+        if numeric_base != key and numeric_base in available:
+            return True
+        return False
+
+    def certifiable_actionable_specs(self, plugin_name: str) -> list[Any]:
+        specs = self.actionable_specs(plugin_name)
+        if not specs:
+            return []
+
+        available = {canonical(getattr(spec, "name", "")) for spec in specs if getattr(spec, "name", "")}
+        preferred: list[Any] = []
+        fallback: list[Any] = []
+
+        for spec in specs:
+            name = str(getattr(spec, "name", "") or "")
+            if not name:
+                continue
+            key = canonical(name)
+            if not key:
+                continue
+            if any(token in key for token in CERTIFIABLE_BLOCKED_TOKENS):
+                continue
+            if self._rect_is_oversized(getattr(spec, "ui_rect", None)):
+                continue
+            if self._is_derivative_parameter_name(key, available):
+                continue
+
+            kind = str(getattr(spec, "ui_control_kind", "") or "").lower()
+            if kind in {"knob", "slider", "continuous"}:
+                preferred.append(spec)
+                continue
+            if kind in {"button", "toggle", "menu"}:
+                fallback.append(spec)
+
+        return preferred or fallback
+
     def theory_context(self, plugin_name: str) -> dict[str, Any]:
         explicit = self.explicit_lookup.get(plugin_name, {})
         dna = self.dna_lookup.get(plugin_name, {})
@@ -856,12 +925,13 @@ return 0'''
         # - "Don't Recover" (crash recovery dialog)
         # - "Discard" / "Don't Save" (unsaved changes)
         # - "Empty Project" (choose template dialog)
+        # - "Saved" / "Auto-saved" (project recovery chooser)
         dismiss_script = f"""
 const se = Application('System Events');
 const procs = se.applicationProcesses.whose({{bundleIdentifier: '{LOGIC_BUNDLE_ID}'}});
 if (procs.length === 0) {{ 'no_process'; }} else {{
   const logic = procs[0];
-  const TARGETS = ["Don't Recover", "Don't Save", "Discard", "Empty Project"];
+  const TARGETS = ["Saved", "Auto-saved", "Don't Recover", "Don't Save", "Discard", "Empty Project"];
   let clicked = [];
   for (const win of logic.windows()) {{
     try {{
@@ -1087,19 +1157,34 @@ if (procs.length === 0) {{ 'no_process'; }} else {{
         return None
 
     def _parameter_triplets(self, plugin_name: str) -> list[tuple[str, float, float, float]]:
-        records = self.parameter_records(plugin_name)
-        control_info = self.control_lookup.get(plugin_name, {}).get("parameters", {})
         triplets: list[tuple[str, float, float, float]] = []
-        for meta in records:
-            name = str(meta.get("name", ""))
+        for spec in self.certifiable_actionable_specs(plugin_name):
+            name = str(getattr(spec, "name", "") or "")
             if not name:
                 continue
-            control_meta = control_info.get(name, {}) if isinstance(control_info, dict) else {}
-            minimum = float(meta.get("min", control_meta.get("range", [0.0, 0.0])[0] if control_meta else 0.0))
-            maximum = float(meta.get("max", control_meta.get("range", [minimum, minimum])[1] if control_meta else minimum))
+            minimum = float(getattr(spec, "minimum", 0.0))
+            maximum = float(getattr(spec, "maximum", minimum))
             midpoint = minimum + ((maximum - minimum) / 2.0)
             triplets.append((name, minimum, midpoint, maximum))
         return triplets
+
+    def wait_for_visible_insert_slot(self, track_index: int, slot: int, *, timeout_seconds: float = 3.0) -> bool:
+        deadline = time.time() + timeout_seconds
+        last_error = ""
+        while time.time() < deadline:
+            try:
+                self.loader()._find_insert_slot_element(track_index, slot)
+                return True
+            except Exception as exc:
+                last_error = str(exc)
+                if "slot_index_out_of_range" not in last_error:
+                    return False
+                try:
+                    self.loader()._prepare_logic()
+                except Exception:
+                    return False
+                time.sleep(0.35)
+        return False
 
     def _remove_plugin_from_audio_slot(self, plugin: dict[str, Any], *, slot: int = 0) -> tuple[bool, str]:
         if plugin["host_kind"] != "standard_fx":
@@ -1434,6 +1519,14 @@ if (procs.length === 0) {{ 'no_process'; }} else {{
         if plugin["host_kind"] != "standard_fx":
             return StepResult("slot_change", "unsupported", 0, detail="slot change only applies to standard FX hosts")
         try:
+            binding = self.prepare_host(plugin)
+            if not self.wait_for_visible_insert_slot(binding.loader_track_index, 1):
+                return StepResult(
+                    "slot_change",
+                    "unsupported",
+                    int((time.time() - started) * 1000),
+                    detail="slot_1_not_visible_in_mixer",
+                )
             load_result = self.load_plugin(plugin, secondary=False, slot=1)
             if not load_result.get("success"):
                 return StepResult("slot_change", "failed", int((time.time() - started) * 1000), error=str(load_result.get("error", "slot1_insert_failed")))
@@ -1504,6 +1597,19 @@ if (procs.length === 0) {{ 'no_process'; }} else {{
             return True
         ok, detail = self.insert_surface_health()
         if ok:
+            strip_count = 0
+            try:
+                strip_count = int(self.loader()._fast_strip_count())
+            except Exception:
+                strip_count = 0
+            if strip_count >= PERIODIC_RESTART_INTERVAL:
+                log("PRE-CHECK", f"clean_start_required: visible_strips={strip_count}", Ctx.amber)
+                if not self.scheduled_restart(report):
+                    return False
+                ok, detail = self.insert_surface_health()
+                if not ok:
+                    log("PRE-CHECK", detail, Ctx.red)
+                    return False
             log("PRE-CHECK", detail, Ctx.green)
             host_ok, host_detail = self.pre_host_probe()
             if host_ok:

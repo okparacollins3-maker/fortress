@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 
-REPO_ROOT = Path("/Users/dxxb/trap-machine/fortress")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 CORPUS_INDEX_PATH = REPO_ROOT / "research/waves_manual_corpus_index.json"
 EXPLICIT_MAP_PATH = REPO_ROOT / "data/waves_explicit_theory_map.json"
 STRATEGY_MAP_PATH = REPO_ROOT / "data/waves_strategy_map.json"
