@@ -346,12 +346,7 @@ if (!process || !process.exists()) {{
           }}
         }} catch (e) {{}}
       }}
-      if (!closeButton) {{
-        const buttons = win.buttons();
-        if (buttons.length > 0) {{
-          closeButton = buttons[0];
-        }}
-      }}
+      // Do NOT fall back to buttons[0] — could click Save/OK/Cancel on a dialog.
       if (closeButton) {{
         closeButton.actions.byName('AXPress').perform();
         closed += 1;
@@ -436,9 +431,13 @@ def _focus_tracks_window() -> bool:
     tracks_titles = [item["title"] for item in snapshot.get("windows", []) if " - Tracks" in item.get("title", "")]
     if not tracks_titles:
         _click_logic_menu_item("Window", "Open Main Window")
-        time.sleep(0.8)
-        snapshot = _logic_window_snapshot()
-        tracks_titles = [item["title"] for item in snapshot.get("windows", []) if " - Tracks" in item.get("title", "")]
+        deadline_open = time.time() + 3.5
+        while time.time() < deadline_open:
+            time.sleep(0.3)
+            snapshot = _logic_window_snapshot()
+            tracks_titles = [item["title"] for item in snapshot.get("windows", []) if " - Tracks" in item.get("title", "")]
+            if tracks_titles:
+                break
     if not tracks_titles:
         _show_tracks_window_shortcut()
         time.sleep(1.0)
@@ -540,7 +539,26 @@ if (!process || !process.exists()) {{
 
 
 def _capture_screen(path: Path) -> None:
-    subprocess.run(["screencapture", "-x", str(path)], check=True, timeout=10)
+    """Capture the screen to path. Retries up to 3x on transient failures."""
+    last_error: Exception | None = None
+    for attempt in range(3):
+        if attempt > 0:
+            time.sleep(0.5)
+        try:
+            subprocess.run(["screencapture", "-x", str(path)], check=True, timeout=10)
+            return
+        except Exception as exc:
+            last_error = exc
+    raise last_error or RuntimeError("screencapture failed after retries")
+
+
+def _capture_screen_region(path: Path, x: int, y: int, w: int, h: int) -> None:
+    """Capture a screen region (logical/point coordinates) to path."""
+    subprocess.run(
+        ["screencapture", "-x", f"-R{x},{y},{w},{h}", str(path)],
+        check=True,
+        timeout=10,
+    )
 
 
 def _click_logic_menu_item(menu_name: str, item_name: str) -> bool:

@@ -42,7 +42,7 @@ RUN_LOGS_DIR = LOGS / "overnight_runs"
 LOCK_PATH = LOGS / "overnight_runner.lock"
 
 MAX_LOGIC_CRASHES = 8
-CRASH_RECOVERY_SLEEP = 12.0
+CRASH_RECOVERY_SLEEP = 20.0
 INTER_PLUGIN_SLEEP = 1.5
 INTER_STEP_SLEEP = 0.4
 PARAMETER_SWEEP_COOLDOWN = 0.2
@@ -56,8 +56,9 @@ RAPID_FIRE_INTERVAL = 0.05
 REOPEN_COUNT = 3
 BYPASS_TOGGLE_COUNT = 10
 CHECKPOINT_INTERVAL = 10
+PERIODIC_RESTART_INTERVAL = 12  # Restart Logic every N plugins to prevent track accumulation
 HEALTH_POLL_INTERVAL = 2.0
-HEALTH_POLL_LIMIT_SECONDS = 60.0
+HEALTH_POLL_LIMIT_SECONDS = 120.0
 MAX_STEP_RETRIES = 2
 
 HARNESS_FAILURE_PATTERNS = (
@@ -94,6 +95,8 @@ BLOCKED_PLUGIN_NAMES = {
     "WaveShell1-VST3 16.7",
     "WaveShell1-VST3-ARA 16.7",
     "Waves StudioRack for OBS",
+    # Crashes Logic Pro on cold_insert (Logic-native reverb room, incompatible insert path)
+    "Abbey Road Chambers",
 }
 
 TIER_ORDER = {
@@ -814,11 +817,19 @@ return 0'''
 
     def logic_health(self) -> tuple[bool, str]:
         alive = self.is_logic_alive()
-        windows = self.logic_window_count() if alive else 0
         if not alive:
             return False, "logic_process_missing"
+        windows = self.logic_window_count()
         if windows <= 0:
-            return False, "logic_window_missing"
+            # Logic just launched or is loading a project — wait up to 20s for windows
+            deadline = time.time() + 20.0
+            while time.time() < deadline:
+                time.sleep(1.5)
+                windows = self.logic_window_count()
+                if windows > 0:
+                    break
+            if windows <= 0:
+                return False, "logic_window_missing"
         try:
             state = self.stress_helpers()._ensure_tracks_window()
         except Exception as exc:
@@ -839,13 +850,75 @@ return 0'''
             return False, f"insert_surface_error:{exc}"
         return True, f"{detail} mixer=ok"
 
+    def _dismiss_logic_startup_dialogs(self) -> None:
+        """Click through Logic's crash-recovery / choose-template blocking dialogs."""
+        # Buttons Logic shows on startup that block all other automation:
+        # - "Don't Recover" (crash recovery dialog)
+        # - "Discard" / "Don't Save" (unsaved changes)
+        # - "Empty Project" (choose template dialog)
+        dismiss_script = f"""
+const se = Application('System Events');
+const procs = se.applicationProcesses.whose({{bundleIdentifier: '{LOGIC_BUNDLE_ID}'}});
+if (procs.length === 0) {{ 'no_process'; }} else {{
+  const logic = procs[0];
+  const TARGETS = ["Don't Recover", "Don't Save", "Discard", "Empty Project"];
+  let clicked = [];
+  for (const win of logic.windows()) {{
+    try {{
+      for (const btn of win.buttons()) {{
+        try {{
+          const nm = String(btn.name());
+          if (TARGETS.includes(nm)) {{
+            btn.click();
+            clicked.push(nm);
+          }}
+        }} catch(e) {{}}
+      }}
+    }} catch(e) {{}}
+    try {{
+      for (const sheet of win.sheets()) {{
+        for (const btn of sheet.buttons()) {{
+          try {{
+            const nm = String(btn.name());
+            if (TARGETS.includes(nm)) {{
+              btn.click();
+              clicked.push(nm);
+            }}
+          }} catch(e) {{}}
+        }}
+      }}
+    }} catch(e) {{}}
+  }}
+  JSON.stringify(clicked);
+}}
+"""
+        self.run_command(["osascript", "-l", "JavaScript", "-e", dismiss_script], timeout=15.0)
+
     def launch_logic(self) -> bool:
-        result = self.run_command(["open", "-b", LOGIC_BUNDLE_ID], timeout=SUBPROCESS_TIMEOUT)
-        if result.returncode != 0:
-            self.run_command(["open", str(LOGIC_APP_PATH)], timeout=SUBPROCESS_TIMEOUT)
+        # Open Logic with a specific project file to bypass the template chooser / recovery dialog.
+        # The template chooser uses a custom NSCollectionView that is not reachable via AX buttons,
+        # so opening a file directly is the only reliable way to skip it.
+        anchor_project = Path.home() / "Music" / "Logic" / "Untitled 1.logicx"
+        if anchor_project.exists():
+            self.run_command(["open", str(anchor_project)], timeout=SUBPROCESS_TIMEOUT)
+        else:
+            result = self.run_command(["open", "-b", LOGIC_BUNDLE_ID], timeout=SUBPROCESS_TIMEOUT)
+            if result.returncode != 0:
+                self.run_command(["open", str(LOGIC_APP_PATH)], timeout=SUBPROCESS_TIMEOUT)
+        # Give Logic a moment to load the project, then dismiss any residual dialogs
+        time.sleep(10.0)
+        self._dismiss_logic_startup_dialogs()
+        time.sleep(2.0)
         deadline = time.time() + HEALTH_POLL_LIMIT_SECONDS
         while time.time() < deadline:
+            self._dismiss_logic_startup_dialogs()
             time.sleep(HEALTH_POLL_INTERVAL)
+            # Ensure the Mixer is visible (Logic may open without it after crash)
+            try:
+                from logic_insert_plugin import _ensure_mixer_visible
+                _ensure_mixer_visible()
+            except Exception:
+                pass
             ok, _detail = self.insert_surface_health()
             if ok:
                 return True
@@ -877,6 +950,20 @@ return 0'''
         report.recovery_events.append(event)
         self.log_event({"type": "logic_recovery", **event})
         return recovered
+
+    def scheduled_restart(self, report: RunReport) -> bool:
+        """Periodic Logic restart to clear accumulated tracks. Does not count as a crash."""
+        log("RESTART", "Periodic track-cleanup restart (Logic relaunch).", Ctx.dim)
+        self.run_command(["osascript", "-e", f'tell application id "{LOGIC_BUNDLE_ID}" to quit'], timeout=SUBPROCESS_TIMEOUT)
+        time.sleep(3.0)
+        if self.is_logic_alive():
+            self.run_command(["pkill", "-9", "-f", self.logic_process_name], timeout=SUBPROCESS_TIMEOUT)
+        time.sleep(CRASH_RECOVERY_SLEEP)
+        self._host_cache.clear()
+        self._loader = None
+        ok = self.launch_logic()
+        self.log_event({"type": "scheduled_restart", "outcome": "ok" if ok else "failed"})
+        return ok
 
     def rebuild_artifacts(self) -> None:
         if self.dry_run or self.no_rebuild:
@@ -1432,6 +1519,30 @@ return 0'''
             log("PRE-HOST", host_detail, Ctx.red)
             return False
         log("PRE-CHECK", detail, Ctx.amber)
+        # If Logic is alive but just missing the Mixer window, open it before full recovery
+        if self.is_logic_alive() and "no_mixer" in detail:
+            try:
+                from logic_insert_plugin import _ensure_mixer_visible
+                _ensure_mixer_visible()
+                time.sleep(1.5)
+            except Exception:
+                pass
+            ok2, detail2 = self.insert_surface_health()
+            if ok2:
+                log("PRE-CHECK", f"mixer_recovered: {detail2}", Ctx.green)
+                host_ok, host_detail = self.pre_host_probe()
+                if host_ok:
+                    log("PRE-HOST", host_detail, Ctx.green)
+                    return True
+                log("PRE-HOST", host_detail, Ctx.amber)
+                if not self.recover_logic(report):
+                    return False
+                host_ok, host_detail = self.pre_host_probe()
+                if host_ok:
+                    log("PRE-HOST", host_detail, Ctx.green)
+                    return True
+                log("PRE-HOST", host_detail, Ctx.red)
+                return False
         recovered = self.recover_logic(report) if self.is_logic_alive() else self.launch_logic()
         if not recovered:
             return False
@@ -1750,6 +1861,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 report.plugin_results.append(asdict(plugin_result))
                 if report.plugins_attempted % CHECKPOINT_INTERVAL == 0:
                     runner.checkpoint(report)
+                # Restart Logic every N plugins to prevent JXA slowdown from accumulated tracks
+                if report.plugins_attempted % PERIODIC_RESTART_INTERVAL == 0:
+                    runner.scheduled_restart(report)
             if _INTERRUPTED or report.stop_reason.startswith("max_minutes_reached"):
                 break
     finally:

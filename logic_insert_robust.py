@@ -13,6 +13,7 @@ from typing import Any
 from logic_insert_plugin import (
     _activate_logic,
     _capture_screen,
+    _capture_screen_region,
     _center_from_row,
     _click_logic_menu_item,
     _close_logic_floating_windows,
@@ -38,6 +39,11 @@ try:
     import pyautogui
 except Exception:  # pragma: no cover - depends on local GUI runtime
     pyautogui = None
+
+try:
+    from PIL import Image
+except Exception:  # pragma: no cover
+    Image = None
 
 
 @dataclass(frozen=True)
@@ -120,6 +126,10 @@ class LogicInsertLoader:
                 if slot_kind == "instrument":
                     slot_after = self._find_instrument_slot_element(track_index)
                 else:
+                    # LP11 updates the slot AX label asynchronously after the
+                    # plugin click. Wait 2 s before reading the slot so the
+                    # label is populated before _verify_loaded queries it.
+                    time.sleep(2.0)
                     verified = self._verify_loaded(plugin_name, slot, track_index, slot_kind=slot_kind)
                     if not verified:
                         error = "verification_failed"
@@ -172,7 +182,58 @@ class LogicInsertLoader:
 
     def inspect_tracks(self) -> list[dict[str, Any]]:
         snapshot = self._mixer_snapshot()
+        err = snapshot.get("error")
+        if err:
+            raise RuntimeError(f"mixer_snapshot_error:{err}")
         return snapshot["tracks"]
+
+    def _fast_strip_count(self) -> int:
+        """Return the number of non-master mixer strips (fast — no deep traversal)."""
+        script = f"""
+const se = Application('System Events');
+const matching = se.applicationProcesses.whose({{bundleIdentifier: '{LOGIC_BUNDLE_ID}'}});
+const process = matching.length > 0 ? matching[0] : null;
+if (!process || !process.exists()) {{
+  '0';
+}} else {{
+  let mixer = null;
+  for (const win of process.windows()) {{
+    try {{
+      if (String(win.name()).includes('Mixer')) {{ mixer = win; break; }}
+    }} catch (e) {{}}
+  }}
+  if (!mixer) {{
+    '0';
+  }} else {{
+    let root = null;
+    for (const child of mixer.uiElements()) {{
+      try {{
+        if (String(child.role()) === 'AXGroup' && child.uiElements().length > 1) {{
+          root = child;
+        }}
+      }} catch (e) {{}}
+    }}
+    const layout = root && root.uiElements().length > 1 ? root.uiElements()[1] : null;
+    if (!layout) {{
+      '0';
+    }} else {{
+      let count = 0;
+      for (const strip of layout.uiElements()) {{
+        try {{
+          const d = String(strip.description ? strip.description() : '');
+          if (d !== 'Master' && d !== 'Stereo Out') {{ count++; }}
+        }} catch (e) {{ count++; }}
+      }}
+      String(count);
+    }}
+  }}
+}}
+"""
+        try:
+            raw = run_jxa(script, timeout=10).strip()
+            return int(raw)
+        except Exception:
+            return 0
 
     def inspect_track_hosts(self) -> list[dict[str, Any]]:
         script = f"""
@@ -377,19 +438,39 @@ if (!process || !process.exists()) {{
         return {"success": True, "host_kind": "surround", "track": target}
 
     def create_standard_audio_track(self) -> dict[str, Any]:
-        before = self.inspect_track_hosts()
-        self._open_new_tracks_sheet()
-        self._sheet_select_audio_output_mode("stereo")
-        self._sheet_press_create()
-        time.sleep(2.0)
+        self._prepare_logic()
+        # Use fast strip count — avoids the 30-60s full mixer traversal.
+        before_count = self._fast_strip_count()
+        # Use "New Audio Track" directly — creates a stereo audio track with no
+        # dialog, bypassing the fragile sheet interaction entirely (LP11).
+        if not _click_logic_menu_item("Track", "New Audio Track"):
+            # Fallback: open the sheet and press Create
+            self._open_new_tracks_sheet()
+            self._sheet_press_create()
+        # Give Logic time to process the new track before we start polling.
+        time.sleep(2.5)
+        # Ensure the Mixer is open once before the polling loop starts.
         _ensure_mixer_visible()
-        time.sleep(0.6)
-        after = self.inspect_track_hosts()
-        target = self._new_host_candidate(before, after, output_kind="stereo")
-        if target is None:
-            target = self._new_host_candidate(before, after)
-        if target is None:
+        time.sleep(0.5)
+        # Poll using fast strip count — no deep mixer traversal in the hot loop.
+        deadline = time.time() + 35.0
+        new_index: int | None = None
+        mixer_recheck_at = time.time() + 10.0
+        while time.time() < deadline:
+            time.sleep(0.8)
+            after_count = self._fast_strip_count()
+            if after_count > before_count:
+                new_index = after_count - 1  # last strip is the new track
+                break
+            if time.time() >= mixer_recheck_at:
+                _ensure_mixer_visible()
+                time.sleep(0.5)
+                mixer_recheck_at = time.time() + 10.0
+        if new_index is None:
             raise RuntimeError("standard_audio_track_not_detected")
+        target = {"layout_index": new_index, "name": "", "output_kind": "stereo",
+                  "channel_mode": "Stereo", "has_instrument_slot": False,
+                  "instrument_label": ""}
         return {"success": True, "host_kind": "standard_fx", "track": target}
 
     def prepare_immersive_host_strip(self, probe_plugin: str = "Spherix Immersive Compressor") -> dict[str, Any]:
@@ -477,13 +558,74 @@ if (!process || !process.exists()) {{
         finally:
             self._dismiss_menu()
 
+    def _dismiss_blocking_dialogs(self) -> None:
+        """Dismiss any modal dialogs (Save, alert sheets) that block Logic interaction."""
+        script = f"""
+const se = Application('System Events');
+const matching = se.applicationProcesses.whose({{bundleIdentifier: '{LOGIC_BUNDLE_ID}'}});
+const process = matching.length > 0 ? matching[0] : null;
+if (!process || !process.exists()) {{
+  JSON.stringify({{dismissed: 0}});
+}} else {{
+  let dismissed = 0;
+  const cancelTitles = new Set(['Cancel', 'Close', 'OK']);
+  const discardTitles = new Set(["Don\u2019t Save", "Don't Save", 'Discard', 'Delete']);
+  function tryDismiss(container) {{
+    for (const el of container.uiElements()) {{
+      try {{
+        if (String(el.role()) === 'AXButton') {{
+          const title = String(el.title ? el.title() : '');
+          if (discardTitles.has(title) || cancelTitles.has(title)) {{
+            try {{ el.actions.byName('AXFocus').perform(); }} catch (e) {{}}
+            el.actions.byName('AXPress').perform();
+            dismissed++;
+            return true;
+          }}
+        }}
+      }} catch (e) {{}}
+    }}
+    return false;
+  }}
+  for (const win of process.windows()) {{
+    try {{
+      const subrole = String(win.subrole());
+      const name = String(win.name());
+      if (subrole === 'AXDialog' || name === 'Save' || name === 'Alert') {{
+        // Try buttons directly in the dialog
+        if (tryDismiss(win)) {{ continue; }}
+        // Try one level deeper (some dialogs nest buttons in groups)
+        for (const child of win.uiElements()) {{
+          try {{
+            if (tryDismiss(child)) {{ break; }}
+          }} catch (e) {{}}
+        }}
+      }}
+    }} catch (e) {{}}
+  }}
+  JSON.stringify({{dismissed: dismissed}});
+}}
+"""
+        try:
+            result = json.loads(run_jxa(script, timeout=10))
+            if result.get("dismissed", 0) == 0:
+                # JXA button click failed — try keyboard fallback after focusing Logic
+                _activate_logic()
+                time.sleep(0.4)
+                pyautogui.press("escape")
+                time.sleep(0.5)
+        except Exception:
+            pass
+
     def _prepare_logic(self) -> None:
         _activate_logic()
+        time.sleep(0.2)
+        self._dismiss_blocking_dialogs()
         time.sleep(0.2)
         if self._sheet_is_visible():
             pyautogui.press("esc")
             time.sleep(0.4)
-        _focus_tracks_window()
+        if not _focus_tracks_window():
+            raise RuntimeError("tracks_window_focus_failed")
         time.sleep(0.2)
         _ensure_mixer_visible()
         time.sleep(0.3)
@@ -1055,16 +1197,7 @@ if (!process || !process.exists()) {{
             JSON.stringify({{status: 'no_action_target', track: stripName}});
           }} else {{
             try {{
-              if ({json.dumps(action)} === 'menu') {{
-                const actions = target.actions();
-                if (actions.length > 1) {{
-                  actions[1].perform();
-                }} else {{
-                  target.actions.byName('AXPress').perform();
-                }}
-              }} else {{
-                target.actions.byName('AXPress').perform();
-              }}
+              target.actions.byName('AXPress').perform();
               JSON.stringify({{status: 'ok', track: stripName, label: row.label}});
             }} catch (e) {{
               JSON.stringify({{status: 'press_failed', message: String(e)}});
@@ -1205,16 +1338,7 @@ if (!process || !process.exists()) {{
             JSON.stringify({{status: 'no_action_target', track: stripName}});
           }} else {{
             try {{
-              if ({json.dumps(action)} === 'menu' && targetRow.state === 'empty') {{
-                const actions = target.actions();
-                if (actions.length > 1) {{
-                  actions[1].perform();
-                }} else {{
-                  target.actions.byName('AXPress').perform();
-                }}
-              }} else {{
-                target.actions.byName('AXPress').perform();
-              }}
+              target.actions.byName('AXPress').perform();
               JSON.stringify({{
                 status: 'ok',
                 track: stripName,
@@ -1240,72 +1364,91 @@ if (!process || !process.exists()) {{
 
     def _open_menu(self, slot_handle: SlotHandle, *, slot_kind: str = "audio_fx") -> None:
         if slot_kind == "instrument":
+            # Same logic as audio_fx: skip AX/OCR detection, trust the press.
+            _ensure_mixer_visible()
+            time.sleep(0.2)
+            _focus_mixer_window()
+            time.sleep(0.3)
             self._press_slot_action(slot_handle.track_index, slot_handle.slot_index, "menu", slot_kind=slot_kind)
-            time.sleep(0.7)
-            if self._menu_is_visible(anchor_x=slot_handle.list_x or slot_handle.press_x, anchor_y=slot_handle.row_y):
-                return
-            _activate_logic()
-            time.sleep(0.15)
-            pyautogui.click(slot_handle.list_x or slot_handle.press_x, slot_handle.list_y or slot_handle.press_y)
-            time.sleep(0.7)
-            if self._menu_is_visible(anchor_x=slot_handle.list_x or slot_handle.press_x, anchor_y=slot_handle.row_y):
-                return
-            raise RuntimeError("menu_not_open")
+            time.sleep(0.9)
+            return
         self._open_insert_menu(slot_handle)
 
     def _open_insert_menu(self, slot_handle: SlotHandle) -> None:
+        # JXA AXPress opens the popup without moving the physical mouse. The popup
+        # closes if the physical cursor is outside it. Fix: move the mouse TO the
+        # slot position BEFORE the JXA press, so the cursor is inside the popup
+        # the moment it appears. AXPress is still used (it reliably hits the correct
+        # AX element regardless of window z-order, unlike a raw pyautogui click).
         _ensure_mixer_visible()
         time.sleep(0.2)
         _focus_mixer_window()
-        time.sleep(0.15)
-        self._press_slot_action(slot_handle.track_index, slot_handle.slot_index, "menu")
-        _focus_mixer_window()
-        time.sleep(0.15)
-        if self._menu_is_visible(anchor_x=slot_handle.list_x or slot_handle.press_x, anchor_y=slot_handle.row_y):
-            return
-        refreshed = self._find_insert_slot_element(slot_handle.track_index, slot_handle.slot_index)
-        _focus_mixer_window()
-        time.sleep(0.15)
+        time.sleep(0.3)
         _activate_logic()
         time.sleep(0.15)
-        pyautogui.click(refreshed.list_x or refreshed.press_x, refreshed.list_y or refreshed.press_y)
-        time.sleep(0.6)
-        _focus_mixer_window()
+        # Pre-position the cursor at the slot so popup opens with cursor inside it.
+        print(f"[DBG] pre-moving to slot ({slot_handle.press_x},{slot_handle.press_y}) then AXPress")
+        pyautogui.moveTo(slot_handle.press_x, slot_handle.press_y, duration=0.1)
         time.sleep(0.15)
-        if self._menu_is_visible(anchor_x=refreshed.list_x or refreshed.press_x, anchor_y=refreshed.row_y):
-            return
-        self._debug_capture_state(
-            stage="insert_menu_not_open",
-            plugin_name=slot_handle.label or slot_handle.track_name or "unknown_plugin",
-            extra={
-                "track_index": slot_handle.track_index,
-                "track_name": slot_handle.track_name,
-                "slot_index": slot_handle.slot_index,
-                "slot_state": slot_handle.state,
-                "slot_label": slot_handle.label,
-            },
-        )
-        raise RuntimeError("menu_not_open")
+        self._press_slot_action(slot_handle.track_index, slot_handle.slot_index, "menu")
+        time.sleep(0.7)
+        # No JXA or screencapture after the press — either dismisses the popup.
 
     def _menu_is_visible(self, *, anchor_x: int | None = None, anchor_y: int | None = None) -> bool:
-        with tempfile.TemporaryDirectory(prefix="fortress-insert-menu-") as tmpdir:
-            path = Path(tmpdir) / "menu.png"
-            _capture_screen(path)
-            rows = _ocr_rows(path)
-            candidates = [
-                row for row in rows
-                if "audio units" in str(row.get("text", "")).lower()
-                or "au instruments" in str(row.get("text", "")).lower()
-            ]
-            if not candidates:
-                return False
-            if anchor_x is None or anchor_y is None:
+        """Check if the plugin picker popup menu is open using AX API (fast, reliable)."""
+        script = f"""
+const se = Application('System Events');
+const matching = se.applicationProcesses.whose({{bundleIdentifier: '{LOGIC_BUNDLE_ID}'}});
+const process = matching.length > 0 ? matching[0] : null;
+if (!process || !process.exists()) {{
+  JSON.stringify({{visible: false}});
+}} else {{
+  // Native macOS popup menus appear as AXMenu elements at the process level
+  let found = false;
+  try {{
+    const menus = process.menus();
+    if (menus && menus.length > 0) {{
+      found = true;
+    }}
+  }} catch (e) {{}}
+  if (!found) {{
+    // Also check windows for any floating menu or plugin-picker sheet
+    for (const win of process.windows()) {{
+      try {{
+        const role = String(win.role());
+        const subrole = String(win.subrole());
+        if (role === 'AXWindow' && (subrole === 'AXFloatingWindow' || subrole === 'AXSheet')) {{
+          found = true;
+          break;
+        }}
+        for (const el of win.uiElements()) {{
+          try {{
+            if (String(el.role()) === 'AXMenu') {{
+              found = true;
+              break;
+            }}
+          }} catch (e) {{}}
+        }}
+      }} catch (e) {{}}
+      if (found) break;
+    }}
+  }}
+  JSON.stringify({{visible: found}});
+}}
+"""
+        try:
+            result = json.loads(run_jxa(script, timeout=8))
+            return bool(result.get("visible", False))
+        except Exception:
+            pass
+        # OCR fallback if AX check errors
+        try:
+            with tempfile.TemporaryDirectory(prefix="fortress-insert-menu-") as tmpdir:
+                path = Path(tmpdir) / "menu.png"
+                _capture_screen(path)
+                rows = _ocr_rows(path)
                 return _menu_visible(rows)
-            for row in candidates:
-                row_x = float(row.get("x", 0.0))
-                row_y = float(row.get("y", 0.0))
-                if abs(row_x - float(anchor_x)) <= 900.0 and abs(row_y - float(anchor_y)) <= 420.0:
-                    return True
+        except Exception:
             return False
 
     def _dismiss_menu(self) -> None:
@@ -1324,7 +1467,7 @@ if (!process || !process.exists()) {{
         extra: dict[str, Any] | None = None,
         source_image: Path | None = None,
     ) -> dict[str, Any]:
-        base = Path("/Users/dxxb/trap-machine/fortress/logs/debug_insert")
+        base = Path(__file__).resolve().parent / "logs" / "debug_insert"
         base.mkdir(parents=True, exist_ok=True)
         stamp = time.strftime("%Y%m%d_%H%M%S")
         slug = "".join(ch if ch.isalnum() else "_" for ch in plugin_name).strip("_") or "plugin"
@@ -1520,32 +1663,46 @@ if (!process || !process.exists()) {{
                     time.sleep(0.4)
                 return {"success": False, "error": "missing_target"}
 
-            _capture_screen(menu_path)
-            rows = _ocr_rows(menu_path)
+            # Popup was opened with cursor pre-positioned inside it (via moveTo before
+            # AXPress), so it stays open during OCR. Use region screenshot for speed.
+            # Do NOT use JXA — any JXA call dismisses the popup.
+            if anchor_x is not None and anchor_y is not None and Image is not None and pyautogui is not None:
+                screen_w, screen_h = pyautogui.size()
+                region_x = 0
+                region_y = max(0, anchor_y - 80)
+                region_w = min(screen_w, anchor_x + 350)
+                region_h = min(screen_h - region_y, 720)
+                _capture_screen_region(menu_path, region_x, region_y, region_w, region_h)
+                img = Image.open(menu_path)
+                img_w, img_h = img.size
+                log_scale_x = region_w / img_w if img_w else 1.0
+                log_scale_y = region_h / img_h if img_h else 1.0
+                rows = _ocr_rows(menu_path)
+                for row in rows:
+                    row["x"] = float(row.get("x", 0)) * log_scale_x + region_x
+                    row["y"] = float(row.get("y", 0)) * log_scale_y + region_y
+                    row["width"] = float(row.get("width", 0)) * log_scale_x
+                    row["height"] = float(row.get("height", 0)) * log_scale_y
+                scale_x, scale_y = 1.0, 1.0
+            else:
+                _capture_screen(menu_path)
+                rows = _ocr_rows(menu_path)
+                scale_x, scale_y = _screen_scale_for_image(menu_path)
+
             menu_root_rows = [
                 row for row in rows
                 if "audio units" in str(row.get("text", "")).lower()
                 or "au instruments" in str(row.get("text", "")).lower()
             ]
-            if anchor_x is not None and anchor_y is not None:
-                menu_root_rows = [
-                    row for row in menu_root_rows
-                    if abs(float(row.get("x", 0.0)) - float(anchor_x)) <= 900.0
-                    and abs(float(row.get("y", 0.0)) - float(anchor_y)) <= 420.0
-                ]
             if not menu_root_rows:
                 diagnostic = self._debug_capture_state(
                     stage="menu_not_visible",
                     plugin_name=plugin_name,
                     menu_rows=rows,
                     source_image=menu_path,
-                    extra={
-                        "root_menu_label": root_menu_label,
-                        "display_names": display_names,
-                    },
+                    extra={"root_menu_label": root_menu_label, "anchor_x": anchor_x, "anchor_y": anchor_y},
                 )
                 return {"success": False, "error": "menu_not_visible", "diagnostic": diagnostic}
-            scale_x, scale_y = _screen_scale_for_image(menu_path)
 
             root_row = _find_text_row(rows, root_menu_label)
             if root_row is None:
@@ -1554,92 +1711,65 @@ if (!process || !process.exists()) {{
                     plugin_name=plugin_name,
                     menu_rows=rows,
                     source_image=menu_path,
-                    extra={
-                        "root_menu_label": root_menu_label,
-                        "display_names": display_names,
-                    },
+                    extra={"root_menu_label": root_menu_label, "display_names": display_names},
                 )
-                return {
-                    "success": False,
-                    "error": f"missing_root_menu:{root_menu_label}",
-                    "diagnostic": diagnostic,
-                }
+                return {"success": False, "error": f"missing_root_menu:{root_menu_label}", "diagnostic": diagnostic}
+
             root_center = (
-                (float(root_row["x"]) + (float(root_row["width"]) / 2.0)) * scale_x,
-                (float(root_row["y"]) + (float(root_row["height"]) / 2.0)) * scale_y,
+                float(root_row["x"]) + float(root_row["width"]) / 2.0,
+                float(root_row["y"]) + float(root_row["height"]) / 2.0,
             )
-            direct_root_press = self._press_visible_menu_item(root_menu_label)
-            if not direct_root_press:
-                pyautogui.moveTo(*root_center, duration=0.08)
-                time.sleep(0.8)
-                _activate_logic()
-                time.sleep(0.1)
-                pyautogui.click(*root_center)
-                time.sleep(0.15)
+            print(f"[DBG] root_center={root_center} anchor=({anchor_x},{anchor_y})")
+            # Hover over "Audio Units" — macOS NSMenu submenus expand on hover.
+            # No keyboard events (go to Logic's focused window, dismiss popup).
+            # No JXA calls (dismiss popup). Full-screen capture via screencapture -x
+            # is safe — does NOT dismiss the popup.
+            pyautogui.moveTo(*root_center, duration=0.08)
+            time.sleep(0.45)
             vendor_rows: list[dict[str, Any]] = []
             waves_row: dict[str, Any] | None = None
             direct_waves_press = False
             for _attempt in range(3):
-                if self._press_visible_menu_item("Waves"):
-                    direct_waves_press = True
-                    time.sleep(0.35)
-                    break
-                _activate_logic()
-                time.sleep(0.1)
-                pyautogui.press("right")
-                time.sleep(0.45)
+                # Capture full screen — screencapture -x is safe, doesn't dismiss popup.
+                # "Waves" will appear either in the same panel (flat nav) or in a
+                # submenu to the right (hierarchical nav).
                 _capture_screen(vendor_path)
                 vendor_rows = _ocr_rows(vendor_path)
                 scale_x, scale_y = _screen_scale_for_image(vendor_path)
-                waves_row = _find_text_row(vendor_rows, "Waves")
+                # In Logic Pro 11 the vendor list appears in a hierarchical submenu to
+                # the right of "Audio Units" (x + 200+). But LP11 also supports a flat
+                # panel mode where clicking "Audio Units" shows vendors at the SAME x.
+                # Strategy: first try the strict right-side filter; if that fails, search
+                # the full OCR results for any "Waves" row. This covers both layouts.
+                _waves_min_x = root_center[0] + 200.0
+                _waves_candidates = [
+                    r for r in vendor_rows
+                    if float(r.get("x", 0)) > _waves_min_x
+                ]
+                waves_row = _find_text_row(_waves_candidates, "Waves")
+                if waves_row is None:
+                    # Flat-panel fallback: look for Waves anywhere in the current screen
+                    # (exclude rows that are clearly mixer slot labels below root_center.y)
+                    _flat_candidates = [
+                        r for r in vendor_rows
+                        if float(r.get("x", 0)) > root_center[0] - 50.0
+                    ]
+                    waves_row = _find_text_row(_flat_candidates, "Waves")
                 if waves_row is not None:
+                    print(f"[DBG] found Waves at attempt {_attempt}: {waves_row}")
                     break
-                pyautogui.moveTo(*root_center, duration=0.08)
-                _activate_logic()
-                time.sleep(0.1)
+                # Not visible yet — click "Audio Units" (flat-panel navigation) and retry.
+                pyautogui.moveTo(*root_center, duration=0.05)
                 pyautogui.click(*root_center)
-                time.sleep(0.15)
-                if direct_root_press:
-                    self._press_visible_menu_item(root_menu_label)
-                    time.sleep(0.2)
-            vendor_rows_ordered = _sorted_menu_rows(vendor_rows, ["Apple", "Waves", "Xfer Records"])
-            if waves_row is None and vendor_rows_ordered:
-                top_vendor = vendor_rows_ordered[0]
-                top_vendor_center = _center_from_row(top_vendor, scale_x, scale_y)
-                down_presses = 0
-                for index, row in enumerate(vendor_rows_ordered):
-                    text = str(row.get("text", "")).strip().lower()
-                    if "waves" in text:
-                        down_presses = index
-                        break
-                _activate_logic()
-                time.sleep(0.1)
-                pyautogui.moveTo(*top_vendor_center, duration=0.08)
-                pyautogui.click(*top_vendor_center)
-                time.sleep(0.1)
-                _activate_logic()
-                time.sleep(0.1)
-                pyautogui.press("home")
-                time.sleep(0.1)
-                for _ in range(down_presses):
-                    _activate_logic()
-                    time.sleep(0.08)
-                    pyautogui.press("down")
-                    time.sleep(0.05)
-                _capture_screen(vendor_path)
-                vendor_rows = _ocr_rows(vendor_path)
-                scale_x, scale_y = _screen_scale_for_image(vendor_path)
-                waves_row = _find_text_row(vendor_rows, "Waves")
+                time.sleep(0.55)
             if waves_row is None and not direct_waves_press:
                 diagnostic = self._debug_capture_state(
                     stage="missing_waves",
                     plugin_name=plugin_name,
-                    menu_rows=rows,
                     vendor_rows=vendor_rows,
                     source_image=vendor_path,
                     extra={
                         "root_menu_label": root_menu_label,
-                        "root_center": {"x": root_center[0], "y": root_center[1]},
                         "display_names": display_names,
                         "visible_menu_items": self._visible_menu_item_titles(),
                     },
@@ -1647,71 +1777,90 @@ if (!process || !process.exists()) {{
                 return {"success": False, "error": "missing_waves", "diagnostic": diagnostic}
 
             plugin_rows: list[dict[str, Any]] = []
-            min_x = float(root_row.get("x", 0.0)) + 180.0
+            min_x = 0.0  # updated to waves_row x + offset once waves_row is found
             for _attempt in range(3):
                 direct_plugin_row = None
-                for candidate in display_names:
-                    if self._press_visible_menu_item(candidate):
-                        direct_plugin_row = candidate
-                        time.sleep(0.8)
-                        if click_target:
-                            verify_path = tmp / "verify.png"
-                            _capture_screen(verify_path)
-                            verify_rows = _ocr_rows(verify_path)
-                            if _menu_visible(verify_rows):
-                                verify_scale_x, verify_scale_y = _screen_scale_for_image(verify_path)
-                                if not _click_format_row(verify_rows, verify_scale_x, verify_scale_y):
-                                    _activate_logic()
-                                    time.sleep(0.1)
-                                    pyautogui.press("enter")
-                            return {"success": True, "error": None, "selected_via": "ax_menu_item", "target_text": candidate}
-                        return {
-                            "success": True,
-                            "error": None,
-                            "visible": True,
-                            "visible_plugins": [candidate],
-                            "target_text": candidate,
-                            "selected_via": "ax_menu_item",
-                        }
+                # Skip _press_visible_menu_item for "Audio Units" path — the native
+                # plugin picker has no AX tree, so JXA calls always fail AND dismiss
+                # the popup. For AU Instruments the popup IS represented in AX, so
+                # the direct-press path still applies there.
+                if root_menu_label != "Audio Units":
+                    for candidate in display_names:
+                        if self._press_visible_menu_item(candidate):
+                            direct_plugin_row = candidate
+                            time.sleep(0.8)
+                            if click_target:
+                                verify_path = tmp / "verify.png"
+                                _capture_screen(verify_path)
+                                verify_rows = _ocr_rows(verify_path)
+                                if _menu_visible(verify_rows):
+                                    verify_scale_x, verify_scale_y = _screen_scale_for_image(verify_path)
+                                    if not _click_format_row(verify_rows, verify_scale_x, verify_scale_y):
+                                        _activate_logic()
+                                        time.sleep(0.1)
+                                        pyautogui.press("enter")
+                                return {"success": True, "error": None, "selected_via": "ax_menu_item", "target_text": candidate}
+                            return {
+                                "success": True,
+                                "error": None,
+                                "visible": True,
+                                "visible_plugins": [candidate],
+                                "target_text": candidate,
+                                "selected_via": "ax_menu_item",
+                            }
                 if direct_plugin_row is not None:
                     break
                 if not direct_waves_press and waves_row is not None:
                     waves_center = _center_from_row(waves_row, scale_x, scale_y)
+                    # Move to Waves row. In LP11 NSMenu hierarchical mode, hover expands
+                    # the submenu. In flat-panel mode, a click is needed. Try hover first;
+                    # if the plugin list is empty after, click on attempt 1+.
                     pyautogui.moveTo(*waves_center, duration=0.08)
-                    _activate_logic()
-                    time.sleep(0.1)
-                    pyautogui.click(*waves_center)
-                    time.sleep(0.12)
-                    _activate_logic()
-                    time.sleep(0.1)
-                    pyautogui.press("right")
-                    time.sleep(0.45)
+                    time.sleep(0.55)
+                    if _attempt > 0:
+                        pyautogui.click(*waves_center)
+                        time.sleep(0.45)
                 _capture_screen(plugin_path)
                 plugin_rows = _ocr_rows(plugin_path)
                 scale_x, scale_y = _screen_scale_for_image(plugin_path)
                 if waves_row is not None:
                     min_x = float(waves_row.get("x", 0.0)) + 80.0
                 visible_plugins = tuple(_visible_plugin_rows(plugin_rows, min_x))
+                if not visible_plugins:
+                    # Submenu may have flipped left (right-edge of screen). Try
+                    # with no x filter to catch items that opened to the left.
+                    visible_plugins = tuple(_visible_plugin_rows(plugin_rows, 0.0))
                 if visible_plugins:
                     break
+                # Rescan for Waves in case the popup panel changed.
                 _capture_screen(vendor_path)
                 vendor_rows = _ocr_rows(vendor_path)
                 scale_x, scale_y = _screen_scale_for_image(vendor_path)
-                waves_row = _find_text_row(vendor_rows, "Waves") or waves_row
+                _flat_candidates = [r for r in vendor_rows if float(r.get("x", 0)) > root_center[0] - 50.0]
+                waves_row = _find_text_row(_flat_candidates, "Waves") or waves_row
                 time.sleep(0.2)
+
+            # Compute the hover point inside the Waves plugin submenu.
+            # The submenu normally opens to the RIGHT of the Waves row but
+            # macOS flips it LEFT when the popup is near the screen's right
+            # edge.  Detect which side has space and use that side; also keep
+            # min_x consistent so the OCR filter matches the actual position.
             if waves_row is not None:
-                plugin_hover = (
-                    int(
-                        round(
-                            (_center_from_row(waves_row, scale_x, scale_y)[0])
-                            + max(
-                                180.0,
-                                min(360.0, float(waves_row.get("width", 0.0)) * scale_x * 1.8),
-                            )
-                        )
-                    ),
-                    int(round((_center_from_row(waves_row, scale_x, scale_y)[1]) + 10.0)),
-                )
+                _screen_w = pyautogui.size().width if pyautogui is not None else 1440
+                _wc = _center_from_row(waves_row, scale_x, scale_y)
+                _waves_cx = _wc[0]
+                _waves_cy = _wc[1]
+                _x_offset = max(180.0, min(360.0, float(waves_row.get("width", 0.0)) * scale_x * 1.8))
+                _right_x = _waves_cx + _x_offset
+                _left_x  = _waves_cx - _x_offset
+                if _right_x < _screen_w - 30:
+                    # Submenu will open to the right — standard case.
+                    plugin_hover = (int(round(_right_x)), int(round(_waves_cy + 10.0)))
+                    min_x = _waves_cx + 80.0
+                else:
+                    # Popup is near right edge; macOS flips submenu to the left.
+                    plugin_hover = (int(round(max(0.0, _left_x))), int(round(_waves_cy + 10.0)))
+                    min_x = 0.0  # items appear to the left of waves_center
             else:
                 plugin_hover = (
                     int((anchor_x or pyautogui.size().width * 0.6) + 220),
@@ -1720,12 +1869,8 @@ if (!process || !process.exists()) {{
             last_visible_plugins: tuple[str, ...] | None = None
             repeated_visible_count = 0
             stalled_advance_mode = 0
-            # Logic often reopens the Waves submenu at the last scrolled position.
-            # Reset to the top so plugin search starts from a deterministic state.
-            _activate_logic()
-            time.sleep(0.1)
-            pyautogui.press("home")
-            time.sleep(0.25)
+            # No pyautogui.press("home") here — keyboard events go to Logic's focused
+            # window (not the popup), which would dismiss the popup.
 
             for _ in range(30):
                 _capture_screen(plugin_path)
@@ -1735,13 +1880,12 @@ if (!process || !process.exists()) {{
                 visible_plugins = tuple(_visible_plugin_rows(plugin_rows, min_x))
                 if target_row is not None:
                     if click_target:
+                        # Click directly — popup is still open so no _activate_logic()
+                        # (JXA calls dismiss the native popup before the click lands).
+                        # After the click the popup closes and JXA is safe again.
                         if menu_click_mode == "center":
-                            _activate_logic()
-                            time.sleep(0.1)
                             pyautogui.click(*_center_from_row(target_row, scale_x, scale_y))
                         else:
-                            _activate_logic()
-                            time.sleep(0.1)
                             pyautogui.click(*_text_click_point(target_row, scale_x, scale_y))
                         time.sleep(0.8)
                     else:
@@ -1794,19 +1938,15 @@ if (!process || !process.exists()) {{
                 last_visible_plugins = visible_plugins
 
                 if repeated_visible_count >= 2:
+                    # Scroll via mouse wheel — cursor stays in plugin submenu area.
+                    # No _activate_logic() (JXA dismisses popup) or keyboard pagedown.
                     pyautogui.moveTo(*plugin_hover, duration=0.05)
                     if stalled_advance_mode == 0:
-                        _activate_logic()
-                        time.sleep(0.1)
                         pyautogui.scroll(-80)
                     elif stalled_advance_mode == 1:
-                        _activate_logic()
-                        time.sleep(0.1)
                         pyautogui.scroll(-140)
                     elif stalled_advance_mode == 2:
-                        _activate_logic()
-                        time.sleep(0.1)
-                        pyautogui.press("pagedown")
+                        pyautogui.scroll(-200)
                     else:
                         break
                     stalled_advance_mode += 1
@@ -1816,8 +1956,6 @@ if (!process || !process.exists()) {{
                     continue
 
                 pyautogui.moveTo(*plugin_hover, duration=0.05)
-                _activate_logic()
-                time.sleep(0.1)
                 pyautogui.scroll(-35)
                 time.sleep(0.45)
 
@@ -1837,17 +1975,30 @@ if (!process || !process.exists()) {{
         return {"success": False, "error": "missing_target", "diagnostic": diagnostic}
 
     def _verify_loaded(self, plugin_name: str, slot: int, track_index: int, *, slot_kind: str = "audio_fx") -> bool:
+        import re as _re
         display_names = _preferred_plugin_display_names(plugin_name)
         if slot_kind == "instrument":
             slot_after = self._find_instrument_slot_element(track_index)
         else:
             slot_after = self._find_insert_slot_element(track_index, slot)
-        label = slot_after.label.lower().strip()
+        label = slot_after.label.strip()
         if not label:
             return False
+
+        def _norm(s: str) -> str:
+            return _re.sub(r"[^a-z0-9]", "", s.lower())
+
+        label_norm = _norm(label)
         for candidate in display_names:
-            lowered = candidate.lower().strip()
-            if label == lowered or label in lowered or lowered in label:
+            cand_norm = _norm(candidate)
+            if not cand_norm:
+                continue
+            # Exact normalized match, or one fully contains the other with at least
+            # 6 chars overlap to avoid "Comp" matching "Compressor A".
+            if label_norm == cand_norm:
+                return True
+            overlap = min(len(label_norm), len(cand_norm))
+            if overlap >= 6 and (label_norm in cand_norm or cand_norm in label_norm):
                 return True
         return False
 
@@ -1886,8 +2037,32 @@ if (!process || !process.exists()) {{
                 raise RuntimeError("track_menu_not_accessible")
         if not _click_logic_menu_item("Track", "New Tracks…"):
             raise RuntimeError("failed_to_open_new_tracks_sheet")
-        deadline = time.time() + 3.0
+        deadline = time.time() + 6.0
         while time.time() < deadline:
+            if self._sheet_is_visible():
+                return
+            time.sleep(0.2)
+        # Fallback: send Option+Cmd+N directly to the Logic process via JXA so
+        # we don't rely on pyautogui global focus.
+        _focus_tracks_window()
+        time.sleep(0.3)
+        try:
+            run_jxa(
+                f"""
+const se = Application('System Events');
+const procs = se.applicationProcesses.whose({{bundleIdentifier: '{LOGIC_BUNDLE_ID}'}});
+if (procs.length > 0) {{
+  procs[0].frontmost = true;
+  se.keystroke('n', {{using: ['command down', 'option down']}});
+}}
+'ok';
+""",
+                timeout=8,
+            )
+        except Exception:
+            pass
+        deadline2 = time.time() + 6.0
+        while time.time() < deadline2:
             if self._sheet_is_visible():
                 return
             time.sleep(0.2)
@@ -1993,7 +2168,9 @@ if (!process || !process.exists()) {{
         time.sleep(0.3)
 
     def _sheet_select_tile(self, tile_kind: str) -> None:
-        tile_index = 3 if tile_kind == "audio" else 0
+        # Target text for each tile type in Logic Pro's "Create New Tracks" sheet.
+        tile_text = {"audio": "Audio", "instrument": "Software Instrument", "drummer": "Drummer"}.get(tile_kind, tile_kind.title())
+        fallback_index = {"audio": 3, "instrument": 1, "drummer": 2}.get(tile_kind, 0)
         script = f"""
 const se = Application('System Events');
 const matching = se.applicationProcesses.whose({{bundleIdentifier: '{LOGIC_BUNDLE_ID}'}});
@@ -2019,11 +2196,43 @@ if (!process || !process.exists()) {{
     JSON.stringify({{status: 'no_sheet'}});
   }} else {{
     try {{
-      const group = sheet.uiElements()[0];
-      const tiles = group.uiElements()[1].uiElements();
-      const target = tiles[{tile_index}];
-      target.actions.byName('AXPress').perform();
-      JSON.stringify({{status: 'ok'}});
+      // First try: find tile by text label (robust across Logic versions)
+      const targetText = {json.dumps(tile_text)};
+      let tileTarget = null;
+      for (const el of sheet.entireContents()) {{
+        try {{
+          const role = String(el.role());
+          if (role === 'AXRadioButton' || role === 'AXButton' || role === 'AXCheckBox') {{
+            const desc = String(el.description() || '');
+            const title = String(el.title() || '');
+            if (desc.toLowerCase().includes(targetText.toLowerCase()) ||
+                title.toLowerCase().includes(targetText.toLowerCase())) {{
+              tileTarget = el;
+              break;
+            }}
+          }}
+        }} catch (e) {{}}
+      }}
+      if (tileTarget) {{
+        tileTarget.actions.byName('AXPress').perform();
+        JSON.stringify({{status: 'ok', method: 'text'}});
+      }} else {{
+        // Fallback: use positional index
+        const group = sheet.uiElements()[0];
+        if (!group) {{ JSON.stringify({{status: 'no_group'}}); }} else {{
+          const tilesContainer = group.uiElements().length > 1 ? group.uiElements()[1] : null;
+          if (!tilesContainer) {{ JSON.stringify({{status: 'no_tiles_container'}}); }} else {{
+            const tiles = tilesContainer.uiElements();
+            const idx = {fallback_index};
+            if (!tiles || tiles.length <= idx) {{
+              JSON.stringify({{status: 'tile_index_out_of_range', available: tiles ? tiles.length : 0}});
+            }} else {{
+              tiles[idx].actions.byName('AXPress').perform();
+              JSON.stringify({{status: 'ok', method: 'index'}});
+            }}
+          }}
+        }}
+      }}
     }} catch (e) {{
       JSON.stringify({{status: 'press_failed', message: String(e)}});
     }}
@@ -2138,29 +2347,33 @@ if (!process || !process.exists()) {{
 
     def _sheet_select_audio_output_mode(self, mode: str) -> None:
         self._sheet_press_audio_output_popup()
-        with tempfile.TemporaryDirectory(prefix="fortress-track-output-") as tmpdir:
-            popup_path = Path(tmpdir) / "popup.png"
-            _capture_screen(popup_path)
-            rows = _ocr_rows(popup_path)
-            scale_x, scale_y = _screen_scale_for_image(popup_path)
-            search_targets: list[str]
-            if mode == "surround":
-                search_targets = ["Surround"]
-            elif mode == "immersive":
-                search_targets = ["Immersive", "Atmos", "Object", "Bed", "3D"]
-            elif mode.lower() == "stereo":
-                search_targets = ["Stereo", "St Out", "Output 1-2"]
-            else:
-                search_targets = [mode]
-            row = None
-            for target in search_targets:
-                row = _find_text_row(rows, target)
+        # Try OCR-based selection first; fall through to keyboard shortcuts on any failure.
+        try:
+            with tempfile.TemporaryDirectory(prefix="fortress-track-output-") as tmpdir:
+                popup_path = Path(tmpdir) / "popup.png"
+                _capture_screen(popup_path)
+                rows = _ocr_rows(popup_path)
+                scale_x, scale_y = _screen_scale_for_image(popup_path)
+                search_targets: list[str]
+                if mode == "surround":
+                    search_targets = ["Surround"]
+                elif mode == "immersive":
+                    search_targets = ["Immersive", "Atmos", "Object", "Bed", "3D"]
+                elif mode.lower() == "stereo":
+                    search_targets = ["Stereo", "St Out", "Output 1-2"]
+                else:
+                    search_targets = [mode]
+                row = None
+                for target in search_targets:
+                    row = _find_text_row(rows, target)
+                    if row is not None:
+                        break
                 if row is not None:
-                    break
-            if row is not None:
-                pyautogui.click(*_center_from_row(row, scale_x, scale_y))
-                time.sleep(0.4)
-                return
+                    pyautogui.click(*_center_from_row(row, scale_x, scale_y))
+                    time.sleep(0.4)
+                    return
+        except Exception:
+            pass  # fall through to keyboard fallbacks below
         if mode == "surround":
             pyautogui.press("home")
             time.sleep(0.1)

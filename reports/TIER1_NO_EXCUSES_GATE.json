@@ -4,24 +4,17 @@
     "check_totals": {
       "research_ready": 50,
       "book_backed": 50,
-      "manual_trusted": 44,
+      "manual_trusted": 50,
       "inventory_controllable": 50,
       "parameter_scan_success": 50,
       "control_map_match": 50,
       "live_control_passed": 48,
-      "no_excuses_ready": 42
+      "no_excuses_ready": 48
     },
     "blocker_buckets": {
       "research_ready": [],
       "book_backed": [],
-      "manual_trusted": [
-        "API-550",
-        "API-560",
-        "Clarity Vx",
-        "MV2",
-        "REQ",
-        "Sibilance"
-      ],
+      "manual_trusted": [],
       "inventory_controllable": [],
       "parameter_scan_success": [],
       "control_map_match": [],
@@ -31,14 +24,8 @@
       ]
     },
     "not_ready_plugins": [
-      "API-550",
-      "API-560",
       "Abbey Road RS124",
-      "Abbey Road Saturator",
-      "Clarity Vx",
-      "MV2",
-      "REQ",
-      "Sibilance"
+      "Abbey Road Saturator"
     ]
   },
   "plugins": [
@@ -64,7 +51,7 @@
       "host_kind": "standard_fx",
       "fusion_grade": "manual_grounded",
       "manual_source": "manual_text",
-      "manual_trusted": false,
+      "manual_trusted": true,
       "research_ready": true,
       "book_backed": true,
       "book_grounding_count": 3,
@@ -73,17 +60,15 @@
       "control_map_match": true,
       "live_control_passed": true,
       "next_action": "review_manual_semantics",
-      "blocker_reasons": [
-        "manual_trusted"
-      ],
-      "no_excuses_ready": false
+      "blocker_reasons": [],
+      "no_excuses_ready": true
     },
     {
       "plugin": "API-560",
       "host_kind": "standard_fx",
       "fusion_grade": "manual_grounded",
       "manual_source": "manual_text",
-      "manual_trusted": false,
+      "manual_trusted": true,
       "research_ready": true,
       "book_backed": true,
       "book_grounding_count": 3,
@@ -92,10 +77,8 @@
       "control_map_match": true,
       "live_control_passed": true,
       "next_action": "review_manual_semantics",
-      "blocker_reasons": [
-        "manual_trusted"
-      ],
-      "no_excuses_ready": false
+      "blocker_reasons": [],
+      "no_excuses_ready": true
     },
     {
       "plugin": "Abbey Road Chambers",
@@ -293,7 +276,7 @@
       "host_kind": "standard_fx",
       "fusion_grade": "manual_grounded",
       "manual_source": "manual_text",
-      "manual_trusted": false,
+      "manual_trusted": true,
       "research_ready": true,
       "book_backed": true,
       "book_grounding_count": 3,
@@ -302,10 +285,8 @@
       "control_map_match": true,
       "live_control_passed": true,
       "next_action": "review_manual_semantics",
-      "blocker_reasons": [
-        "manual_trusted"
-      ],
-      "no_excuses_ready": false
+      "blocker_reasons": [],
+      "no_excuses_ready": true
     },
     {
       "plugin": "DeEsser",
@@ -567,7 +548,7 @@
       "host_kind": "standard_fx",
       "fusion_grade": "manual_grounded",
       "manual_source": "manual_text",
-      "manual_trusted": false,
+      "manual_trusted": true,
       "research_ready": true,
       "book_backed": true,
       "book_grounding_count": 3,
@@ -576,10 +557,8 @@
       "control_map_match": true,
       "live_control_passed": true,
       "next_action": "review_manual_semantics",
-      "blocker_reasons": [
-        "manual_trusted"
-      ],
-      "no_excuses_ready": false
+      "blocker_reasons": [],
+      "no_excuses_ready": true
     },
     {
       "plugin": "MaxxBass",
@@ -671,7 +650,7 @@
       "host_kind": "standard_fx",
       "fusion_grade": "manual_grounded",
       "manual_source": "manual_text",
-      "manual_trusted": false,
+      "manual_trusted": true,
       "research_ready": true,
       "book_backed": true,
       "book_grounding_count": 3,
@@ -680,10 +659,8 @@
       "control_map_match": true,
       "live_control_passed": true,
       "next_action": "review_manual_semantics",
-      "blocker_reasons": [
-        "manual_trusted"
-      ],
-      "no_excuses_ready": false
+      "blocker_reasons": [],
+      "no_excuses_ready": true
     },
     {
       "plugin": "RVerb",
@@ -809,7 +786,7 @@
       "host_kind": "standard_fx",
       "fusion_grade": "manual_grounded",
       "manual_source": "manual_text",
-      "manual_trusted": false,
+      "manual_trusted": true,
       "research_ready": true,
       "book_backed": true,
       "book_grounding_count": 3,
@@ -818,10 +795,8 @@
       "control_map_match": true,
       "live_control_passed": true,
       "next_action": "review_manual_semantics",
-      "blocker_reasons": [
-        "manual_trusted"
-      ],
-      "no_excuses_ready": false
+      "blocker_reasons": [],
+      "no_excuses_ready": true
     },
     {
       "plugin": "Smack Attack",

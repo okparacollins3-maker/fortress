@@ -228,6 +228,66 @@
         "clear": true
       },
       "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Start Builder Daemon",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/builder_daemon.py'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Start Phone Bridge",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/phone_bridge_server.py'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Start Telegram Bridge",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/telegram_bridge.py'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Builder Daemon (Repo inbox)",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/builder_daemon.py --github okparacollins3-maker/fortress'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FORTRESS: Builder Status",
+      "type": "shell",
+      "command": "zsh -lc 'cd ~/trap-machine/fortress && if [ -f venv311fixed/bin/activate ]; then source venv311fixed/bin/activate; elif [ -f venv/bin/activate ]; then source venv/bin/activate; fi && python3.11 tools/builder_daemon.py --task status'",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
     }
   ]
 }

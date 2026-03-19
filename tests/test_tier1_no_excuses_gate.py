@@ -23,22 +23,9 @@ def test_tier1_no_excuses_gate_surfaces_exact_blockers() -> None:
     assert blockers == {
         "Abbey Road RS124",
         "Abbey Road Saturator",
-        "API-550",
-        "API-560",
-        "Clarity Vx",
-        "MV2",
-        "REQ",
-        "Sibilance",
     }
-    assert summary["check_totals"]["no_excuses_ready"] == 42
-    assert set(summary["blocker_buckets"]["manual_trusted"]) == {
-        "API-550",
-        "API-560",
-        "Clarity Vx",
-        "MV2",
-        "REQ",
-        "Sibilance",
-    }
+    assert summary["check_totals"]["no_excuses_ready"] == 48
+    assert summary["blocker_buckets"].get("manual_trusted", []) == []
     assert set(summary["blocker_buckets"]["live_control_passed"]) == {
         "Abbey Road RS124",
         "Abbey Road Saturator",

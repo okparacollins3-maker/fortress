@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-03-15T12:57:26+00:00",
+  "generated_at": "2026-03-18T03:42:47+00:00",
   "description": "Structural Waves research harvest derived from the explicit theory map, manual corpus, and deterministic book rule sets.",
   "source_artifacts": {
     "explicit_theory_map": "/Users/dxxb/trap-machine/fortress/data/waves_explicit_theory_map.json",
@@ -278,12 +278,12 @@
       "manual_source_status": "manual_text",
       "manual_text_available": true,
       "gibson_coordinate_map": {
-        "x": 2,
-        "y": -1,
-        "z": -1,
-        "x_label": "neutral",
+        "x": -5,
+        "y": -2,
+        "z": 4,
+        "x_label": "focused",
         "y_label": "neutral",
-        "z_label": "midfield",
+        "z_label": "forward",
         "primary_axis": "x",
         "evidence": {
           "x": {
@@ -291,10 +291,10 @@
               "side",
               "spread",
               "stereo",
-              "wide",
-              "width"
+              "wide"
             ],
             "negative": [
+              "center",
               "collapse",
               "focus",
               "mono",
@@ -303,16 +303,20 @@
           },
           "y": {
             "positive": [
+              "bright",
               "presence"
             ],
             "negative": [
-              "dark"
+              "dark",
+              "darken"
             ]
           },
           "z": {
             "positive": [
               "aggressive",
               "attack",
+              "front",
+              "glue",
               "presence"
             ],
             "negative": [
@@ -332,10 +336,10 @@
       "manual_source_status": "manual_text",
       "manual_text_available": true,
       "gibson_coordinate_map": {
-        "x": 3,
+        "x": -1,
         "y": -2,
         "z": -10,
-        "x_label": "wide",
+        "x_label": "neutral",
         "y_label": "neutral",
         "z_label": "deep_back",
         "primary_axis": "z",
@@ -345,7 +349,6 @@
               "side",
               "stereo",
               "wide",
-              "widen",
               "width"
             ],
             "negative": [
@@ -371,6 +374,7 @@
             "negative": [
               "back",
               "depth",
+              "distant",
               "hall",
               "plate",
               "reverb",
@@ -10372,7 +10376,8 @@
           },
           "z": {
             "positive": [
-              "forward"
+              "forward",
+              "front"
             ],
             "negative": [
               "ambient",
@@ -10690,7 +10695,7 @@
       "gibson_coordinate_map": {
         "x": 2,
         "y": 9,
-        "z": 1,
+        "z": 2,
         "x_label": "neutral",
         "y_label": "bright_high",
         "z_label": "midfield",
@@ -10721,11 +10726,13 @@
           },
           "z": {
             "positive": [
+              "forward",
               "front",
               "presence"
             ],
             "negative": [
-              "back"
+              "back",
+              "depth"
             ]
           }
         }
@@ -11252,7 +11259,7 @@
       "manual_text_available": true,
       "gibson_coordinate_map": {
         "x": 8,
-        "y": -5,
+        "y": -8,
         "z": 10,
         "x_label": "wide",
         "y_label": "dark_low",
@@ -11274,6 +11281,7 @@
             "positive": [],
             "negative": [
               "bass",
+              "low end",
               "low-mid"
             ]
           },
@@ -12202,12 +12210,12 @@
       "manual_text_available": true,
       "gibson_coordinate_map": {
         "x": 4,
-        "y": 0,
-        "z": 4,
+        "y": 1,
+        "z": 8,
         "x_label": "wide",
         "y_label": "neutral",
         "z_label": "forward",
-        "primary_axis": "x",
+        "primary_axis": "z",
         "evidence": {
           "x": {
             "positive": [
@@ -12226,15 +12234,18 @@
           },
           "y": {
             "positive": [
-              "presence"
+              "presence",
+              "sparkle"
             ],
             "negative": [
-              "low-mid"
+              "low-mid",
+              "weight"
             ]
           },
           "z": {
             "positive": [
               "forward",
+              "front",
               "presence",
               "punch"
             ],
@@ -12305,10 +12316,10 @@
       "gibson_coordinate_map": {
         "x": 3,
         "y": 6,
-        "z": 5,
+        "z": 1,
         "x_label": "wide",
         "y_label": "bright_high",
-        "z_label": "forward",
+        "z_label": "midfield",
         "primary_axis": "y",
         "evidence": {
           "x": {
@@ -12332,7 +12343,6 @@
           "z": {
             "positive": [
               "attack",
-              "forward",
               "front",
               "presence"
             ],
@@ -12883,7 +12893,7 @@
       "manual_source_status": "manual_text",
       "manual_text_available": true,
       "gibson_coordinate_map": {
-        "x": 9,
+        "x": 5,
         "y": -2,
         "z": -3,
         "x_label": "wide",
@@ -12896,8 +12906,7 @@
               "side",
               "spread",
               "stereo",
-              "wide",
-              "width"
+              "wide"
             ],
             "negative": [
               "focus",

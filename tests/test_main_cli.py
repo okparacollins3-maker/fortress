@@ -167,7 +167,7 @@ def test_main_autonomy_status(capsys) -> None:
     assert exit_code == 0
     assert '"active_profile": "Underground_Trap"' in captured.out
     assert '"logic_laws"' in captured.out
-    assert '"trusted_plugins": 199' in captured.out
+    assert '"trusted_plugins": 205' in captured.out
 
 
 def test_main_autonomy_plan(capsys) -> None:

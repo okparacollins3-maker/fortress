@@ -4,21 +4,14 @@
   "summary": {
     "total_tier1_plugins": 50,
     "research_gate_ready": 50,
-    "manual_trusted": 44,
+    "manual_trusted": 50,
     "ear_verified": 1,
     "complete": 1,
     "installed": 50,
     "inventory_controllable": 50,
     "parameter_scan_success": 50,
     "control_map_match": 50,
-    "manual_trust_gap_plugins": [
-      "API-550",
-      "API-560",
-      "Clarity Vx",
-      "MV2",
-      "REQ",
-      "Sibilance"
-    ]
+    "manual_trust_gap_plugins": []
   },
   "meanings": {
     "profile_written": "A plugin entry exists with an explicit theory profile.",
@@ -231,9 +224,31 @@
         "complete": false
       },
       "trust": {
-        "manual_trusted": false,
-        "source_status": null,
-        "review_status": null
+        "manual_trusted": true,
+        "source_status": "manual_text_promotion_record",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is limited; use review-first behavior.",
+            "Control domains extracted from source text.",
+            "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case musical tone shape, midrange presence, punch, Gibson coordinates (5, 6, 8), and no unresolved lessons are blocking promotion."
+          ],
+          "trust_level": "HIGH",
+          "promotion_date": "2026-03-18T03:20:51+00:00",
+          "promoted_by": "tier1_agent",
+          "promotion_criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          }
+        }
       },
       "control": {
         "installed": true,
@@ -261,9 +276,31 @@
         "complete": false
       },
       "trust": {
-        "manual_trusted": false,
-        "source_status": null,
-        "review_status": null
+        "manual_trusted": true,
+        "source_status": "manual_text_promotion_record",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is limited; use review-first behavior.",
+            "Control domains extracted from source text.",
+            "2 authoritative sources, manual_confirmed=True, mixing role Foundation, owsinski_use_case broad curve shaping, attitude, punch, Gibson coordinates (5, -3, 0), and no unresolved lessons are blocking promotion."
+          ],
+          "trust_level": "HIGH",
+          "promotion_date": "2026-03-18T03:20:52+00:00",
+          "promoted_by": "tier1_agent",
+          "promotion_criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          }
+        }
       },
       "control": {
         "installed": true,
@@ -622,9 +659,31 @@
         "complete": false
       },
       "trust": {
-        "manual_trusted": false,
-        "source_status": null,
-        "review_status": null
+        "manual_trusted": true,
+        "source_status": "manual_text_promotion_record",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is limited; use review-first behavior.",
+            "Control domains extracted from source text.",
+            "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case noise reduction, vocal cleanup, room control, Gibson coordinates (3, 3, -1), and no unresolved lessons are blocking promotion."
+          ],
+          "trust_level": "HIGH",
+          "promotion_date": "2026-03-18T03:20:53+00:00",
+          "promoted_by": "tier1_agent",
+          "promotion_criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          }
+        }
       },
       "control": {
         "installed": true,
@@ -1349,9 +1408,31 @@
         "complete": false
       },
       "trust": {
-        "manual_trusted": false,
-        "source_status": null,
-        "review_status": null
+        "manual_trusted": true,
+        "source_status": "manual_text_promotion_record",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is limited; use review-first behavior.",
+            "Control domains extracted from source text.",
+            "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case bring up detail, low level presence, density without heavy ratios, Gibson coordinates (2, 1, 2), and no unresolved lessons are blocking promotion."
+          ],
+          "trust_level": "HIGH",
+          "promotion_date": "2026-03-18T03:20:54+00:00",
+          "promoted_by": "tier1_agent",
+          "promotion_criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          }
+        }
       },
       "control": {
         "installed": true,
@@ -1543,9 +1624,31 @@
         "complete": false
       },
       "trust": {
-        "manual_trusted": false,
-        "source_status": null,
-        "review_status": null
+        "manual_trusted": true,
+        "source_status": "manual_text_promotion_record",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is limited; use review-first behavior.",
+            "Control domains extracted from source text.",
+            "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case broad tone shaping, clean correction, musical eq moves, Gibson coordinates (4, -4, -1), and no unresolved lessons are blocking promotion."
+          ],
+          "trust_level": "HIGH",
+          "promotion_date": "2026-03-18T03:20:55+00:00",
+          "promoted_by": "tier1_agent",
+          "promotion_criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          }
+        }
       },
       "control": {
         "installed": true,
@@ -1737,9 +1840,31 @@
         "complete": false
       },
       "trust": {
-        "manual_trusted": false,
-        "source_status": null,
-        "review_status": null
+        "manual_trusted": true,
+        "source_status": "manual_text_promotion_record",
+        "review_status": {
+          "semantic_review_generated": true,
+          "human_line_by_line_reviewed": false,
+          "confidence": "high",
+          "manual_ready_for_autonomy": true,
+          "confidence_reasons": [
+            "Primary source is extracted manual text.",
+            "Overview summary extracted from source.",
+            "Capability coverage is limited; use review-first behavior.",
+            "Control domains extracted from source text.",
+            "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case sibilance cleanup, transparent top end control, vocal comfort, Gibson coordinates (0, -6, -1), and no unresolved lessons are blocking promotion."
+          ],
+          "trust_level": "HIGH",
+          "promotion_date": "2026-03-18T03:20:56+00:00",
+          "promoted_by": "tier1_agent",
+          "promotion_criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          }
+        }
       },
       "control": {
         "installed": true,

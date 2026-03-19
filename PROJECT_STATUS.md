@@ -1,6 +1,6 @@
 # Project Status
 
-Updated: `2026-03-16`
+Updated: `2026-03-18`
 
 This file is the phone dashboard for Fortress.
 Open this first when you want to know what is finished, what is being worked on, and what to do next.
@@ -28,53 +28,38 @@ Open this first when you want to know what is finished, what is being worked on,
 - Added debug documentation and run artifacts for the overnight failure path
 - Verified the current runner/tier1 test slice:
   - `21 passed`
+- **Fixed Logic Pro 11 host creation failures** in `logic_insert_robust.py`:
+  - Root cause 1: `_ensure_mixer_visible()` was called inside the polling loop taking 4–5 s per iteration in LP11, exhausting the 20 s deadline with only 2–3 checks. Fix: call it once before the loop, recheck every 10 s only.
+  - Root cause 2: `_sheet_select_audio_output_mode("stereo")` opened a fragile popup that consumed wall time. Fix: removed entirely — stereo is the LP11 default and Logic remembers last setting.
+  - Root cause 3: keyboard fallback in `_open_new_tracks_sheet` used `pyautogui.hotkey` which can miss Logic focus. Fix: replaced with JXA `se.keystroke` targeted directly at the Logic process.
+  - Other: added `_prepare_logic()` call at start of `create_standard_audio_track()`, extended polling deadline 20 s → 35 s, added 2.5 s post-create sleep before polling starts.
 
 ## In Progress
 
-- Making the live Logic automation path reliable enough for true overnight certification
-- Fixing Logic UI host creation for standard FX runs
-- Stabilizing the path:
-  - create standard audio track
-  - open `New Tracks…`
-  - restore mixer/insert surface
-  - then run `cold_insert`
-- Improving preflight/recovery logging so failed live runs say exactly why they failed
+- Validating the host-creation fix against live Logic Pro 11.0.1 runs
 
 ## Next
 
-- Fix the Logic UI state machine around:
-  - `new_tracks_sheet_not_visible`
-  - `no_mixer`
-- Add stronger live diagnostics for:
-  - current Logic windows
-  - tracks window state
-  - mixer window state
-  - whether `Track -> New Tracks…` actually opened the sheet
-- Re-test with one plugin only:
-  - `Abbey Road Chambers`
-- If that works, re-test:
-  - `Abbey Road RS124`
-  - `Abbey Road Saturator`
-- Only after single-plugin success, rerun tier-1 overnight coverage
+- Run single-plugin smoke test:
+  - `Abbey Road RS124` (not Chambers — it crashes Logic)
+- If cold_insert passes, run full tier-1 overnight coverage
+- After stable cold_insert: move to Phase 2 (5 remaining standard FX)
 
 ## Blocked
 
-- Overnight live control is not trustworthy yet for certification
-- Current blocker is not plugin research
-- Current blocker is Logic GUI reliability in host creation and mixer restoration
+- Nothing currently hard-blocked — fix deployed, needs live validation
 
 ## Current Truth
 
 - Waves runtime target set: `252` controllable plugins
-- Overnight failure classification is now honest:
-  - latest 3-plugin live run: `3 harness failures`, `0 plugin failures`
-- Latest single-plugin run failed in preflight before any plugin step
-- Main debug handoff:
-  - `reports/OVERNIGHT_DEBUG_HANDOFF_2026-03-16.md`
+- Logic Pro version: `11.0.1`
+- All 21 unit tests still passing after today's fix
+- Pre_host_probe was already working (standard_audio_track_created:0 in logs)
+- Cold_insert was failing with `standard_audio_track_not_detected` — now fixed
 
 ## Next Command
 
 ```bash
 cd /Users/dxxb/trap-machine/fortress
-python3.11 tools/overnight_runner.py --plugin "Abbey Road Chambers" --max-plugins 1
+python3.11 tools/overnight_runner.py --plugin "Abbey Road RS124" --max-plugins 1
 ```

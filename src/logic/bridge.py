@@ -116,22 +116,29 @@ def _escape_applescript_string(value: str) -> str:
 
 
 def run_jxa(script: str, timeout: int = 8) -> str:
-    """Run a JXA snippet and return stdout."""
-    result = subprocess.run(
-        ["osascript", "-l", "JavaScript", "-e", script],
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-    )
-
-    if result.returncode != 0:
-        stderr = (result.stderr or "").strip()
-        lowered = stderr.lower()
-        if "connection invalid" in lowered or "can't get application" in lowered:
-            raise LogicCrashedError(stderr or "Logic Pro X is not reachable.")
-        raise RuntimeError(f"JXA error: {stderr}")
-
-    return result.stdout.strip()
+    """Run a JXA snippet and return stdout. Retries up to 3x on transient AX errors."""
+    last_error: Exception | None = None
+    for attempt in range(3):
+        if attempt > 0:
+            time.sleep(0.5 * attempt)
+        result = subprocess.run(
+            ["osascript", "-l", "JavaScript", "-e", script],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+        if result.returncode != 0:
+            stderr = (result.stderr or "").strip()
+            lowered = stderr.lower()
+            if "connection invalid" in lowered or "can't get application" in lowered:
+                raise LogicCrashedError(stderr or "Logic Pro X is not reachable.")
+            last_error = RuntimeError(f"JXA error: {stderr}")
+            # Retry on transient AX/osascript timeouts and execution errors
+            if any(tok in lowered for tok in ("execution error", "timed out", "osascript", "-1712")):
+                continue
+            raise last_error
+        return result.stdout.strip()
+    raise last_error or RuntimeError("JXA failed after retries")
 
 
 def run_applescript(script: str, timeout: int = 8) -> str:
@@ -621,6 +628,13 @@ def _preferred_plugin_display_names(plugin_name: str) -> list[str]:
     manual_aliases = {
         "nls": ["NLS Channel", "NLS Channel (m)", "NLS Buss", "NLS Buss (m)"],
         "wavestune_lt": ["Waves Tune LT (s)", "Waves Tune LT (m)", "Waves Tune LT"],
+        # "Waves Stream" appears in Logic as "Waves Stream Receive"
+        "waves_stream": ["Waves Stream Receive", "Waves Stream Receive (m)", "Waves Stream Receive (s)"],
+        # Group C — component scan fails but plugins are installed; try all name variants
+        "clarix_lb": ["Clarix LB", "ClarixFB LB", "Clarix LB (m)", "Clarix LB (s)"],
+        "dugan_speech": ["Dugan Speech", "Dugan Speech (m)", "Dugan Speech (s)"],
+        "feedback_hunter": ["Feedback Hunter", "Feedback Hunter (m)", "Feedback Hunter (s)"],
+        "primary_source_expander": ["Primary Source Expander", "PSE", "Primary Source Expander (m)"],
     }
 
     def add(value: str) -> None:

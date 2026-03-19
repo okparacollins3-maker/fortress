@@ -6,7 +6,7 @@ Generated: 2026-03-15
 
 - Tier-1 plugins: `50`
 - Research-gate ready: `50/50`
-- Trusted-manual brain coverage: `44/50`
+- Trusted-manual brain coverage: `50/50`
 - Ear verified: `1/50`
 - Complete: `1/50`
 - Installed: `50/50`
@@ -49,12 +49,6 @@ Generated: 2026-03-15
 
 These Tier-1 plugins are research-gate ready but not yet present in the trusted-manual brain set:
 
-- `API-550`
-- `API-560`
-- `Clarity Vx`
-- `MV2`
-- `REQ`
-- `Sibilance`
 
 ## Plugin Matrix
 
@@ -64,8 +58,8 @@ These Tier-1 plugins are research-gate ready but not yet present in the trusted-
 | Abbey Road RS124 | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | Abbey Road Saturator | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | API-2500 | explicit_map | yes | yes | no | no | yes | yes | success | yes |
-| API-550 | explicit_map | yes | no | no | no | yes | yes | success | yes |
-| API-560 | explicit_map | yes | no | no | no | yes | yes | success | yes |
+| API-550 | explicit_map | yes | yes | no | no | yes | yes | success | yes |
+| API-560 | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | AudioTrack | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | C1 | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | C4 | explicit_map | yes | yes | no | no | yes | yes | success | yes |
@@ -74,7 +68,7 @@ These Tier-1 plugins are research-gate ready but not yet present in the trusted-
 | CLA Vocals | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | CLA-2A | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | CLA-76 | manual_dossier | yes | yes | yes | yes | yes | yes | success | yes |
-| Clarity Vx | explicit_map | yes | no | no | no | yes | yes | success | yes |
+| Clarity Vx | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | dbx-160 | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | DeEsser | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | F6 | explicit_map | yes | yes | no | no | yes | yes | success | yes |
@@ -92,17 +86,17 @@ These Tier-1 plugins are research-gate ready but not yet present in the trusted-
 | LinEQ | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | LinMB | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | MaxxBass | explicit_map | yes | yes | no | no | yes | yes | success | yes |
-| MV2 | explicit_map | yes | no | no | no | yes | yes | success | yes |
+| MV2 | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | RBass | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | RChannel | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | RComp | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | RDeEsser | explicit_map | yes | yes | no | no | yes | yes | success | yes |
-| REQ | explicit_map | yes | no | no | no | yes | yes | success | yes |
+| REQ | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | RVerb | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | RVox | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | S1 | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | Scheps Omni Channel | explicit_map | yes | yes | no | no | yes | yes | success | yes |
-| Sibilance | explicit_map | yes | no | no | no | yes | yes | success | yes |
+| Sibilance | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | Smack Attack | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | SSL E-Channel | explicit_map | yes | yes | no | no | yes | yes | success | yes |
 | SSL EV2 Channel | explicit_map | yes | yes | no | no | yes | yes | success | yes |

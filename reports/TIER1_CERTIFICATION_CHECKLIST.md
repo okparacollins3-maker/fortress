@@ -8,7 +8,7 @@ This checklist tracks whether Tier-1 plugins are research-ready, book-anchored, 
 - Research ready: `50/50`
 - Book anchor present: `50/50`
 - Book anchor exact: `1/50`
-- Manual trusted: `44/50`
+- Manual trusted: `50/50`
 - Installed: `50/50`
 - Inventory controllable: `50/50`
 - Parameter scan success: `50/50`
@@ -37,8 +37,8 @@ This checklist tracks whether Tier-1 plugins are research-ready, book-anchored, 
 | Abbey Road RS124 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · |
 | Abbey Road Saturator | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · |
 | API-2500 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
-| API-550 | explicit_map | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
-| API-560 | explicit_map | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| API-550 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| API-560 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | AudioTrack | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | C1 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | C4 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
@@ -47,7 +47,7 @@ This checklist tracks whether Tier-1 plugins are research-ready, book-anchored, 
 | CLA Vocals | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | CLA-2A | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | CLA-76 | manual_dossier | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Clarity Vx | explicit_map | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| Clarity Vx | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | dbx-160 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | DeEsser | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | F6 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
@@ -65,17 +65,17 @@ This checklist tracks whether Tier-1 plugins are research-ready, book-anchored, 
 | LinEQ | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | LinMB | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | MaxxBass | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
-| MV2 | explicit_map | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| MV2 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | RBass | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | RChannel | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | RComp | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | RDeEsser | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
-| REQ | explicit_map | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| REQ | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | RVerb | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | RVox | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | S1 | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | Scheps Omni Channel | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
-| Sibilance | explicit_map | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| Sibilance | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | Smack Attack | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | SSL E-Channel | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | SSL EV2 Channel | explicit_map | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
@@ -88,12 +88,6 @@ This checklist tracks whether Tier-1 plugins are research-ready, book-anchored, 
 
 Trust gap plugins:
 
-- `API-550`
-- `API-560`
-- `Clarity Vx`
-- `MV2`
-- `REQ`
-- `Sibilance`
 
 Live-sweep gap plugins:
 

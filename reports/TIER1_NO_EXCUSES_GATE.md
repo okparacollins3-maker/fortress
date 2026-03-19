@@ -7,20 +7,20 @@ This report is the hard gate for the tier-1 plugin set. A plugin passes only if 
 - Total tier-1 plugins: `50`
 - Research ready: `50/50`
 - Book backed: `50/50`
-- Manual trusted: `44/50`
+- Manual trusted: `50/50`
 - Inventory controllable: `50/50`
 - Parameter scan success: `50/50`
 - Control map match: `50/50`
 - Live control passed: `48/50`
-- No-excuses ready: `42/50`
+- No-excuses ready: `48/50`
 
 ## Checklist
 
 | Plugin | Research | Books | Trusted | Controllable | Param Scan | Control Match | Live Pass | Ready | Blockers |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | API-2500 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
-| API-550 | yes | yes (3) | no | yes | yes | yes | yes | no | manual_trusted |
-| API-560 | yes | yes (3) | no | yes | yes | yes | yes | no | manual_trusted |
+| API-550 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
+| API-560 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | Abbey Road Chambers | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | Abbey Road RS124 | yes | yes (3) | yes | yes | yes | yes | no | no | live_control_passed |
 | Abbey Road Saturator | yes | yes (3) | yes | yes | yes | yes | no | no | live_control_passed |
@@ -32,7 +32,7 @@ This report is the hard gate for the tier-1 plugin set. A plugin passes only if 
 | CLA Vocals | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | CLA-2A | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | CLA-76 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
-| Clarity Vx | yes | yes (3) | no | yes | yes | yes | yes | no | manual_trusted |
+| Clarity Vx | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | DeEsser | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | F6 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | H-Comp | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
@@ -48,13 +48,13 @@ This report is the hard gate for the tier-1 plugin set. A plugin passes only if 
 | L3-16 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | LinEQ | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | LinMB | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
-| MV2 | yes | yes (3) | no | yes | yes | yes | yes | no | manual_trusted |
+| MV2 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | MaxxBass | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | RBass | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | RChannel | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | RComp | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | RDeEsser | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
-| REQ | yes | yes (3) | no | yes | yes | yes | yes | no | manual_trusted |
+| REQ | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | RVerb | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | RVox | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | S1 | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
@@ -62,7 +62,7 @@ This report is the hard gate for the tier-1 plugin set. A plugin passes only if 
 | SSL EV2 Channel | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | SSLComp | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | Scheps Omni Channel | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
-| Sibilance | yes | yes (3) | no | yes | yes | yes | yes | no | manual_trusted |
+| Sibilance | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | Smack Attack | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | Vitamin | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
 | Vocal Rider | yes | yes (3) | yes | yes | yes | yes | yes | yes | none |
@@ -71,5 +71,4 @@ This report is the hard gate for the tier-1 plugin set. A plugin passes only if 
 
 ## Blockers
 
-- `manual_trusted`: `API-550`, `API-560`, `Clarity Vx`, `MV2`, `REQ`, `Sibilance`
 - `live_control_passed`: `Abbey Road RS124`, `Abbey Road Saturator`

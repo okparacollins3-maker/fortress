@@ -5,11 +5,11 @@
   "manual_dossiers": "/Users/dxxb/trap-machine/fortress/data/waves_manual_validated_dossiers.json",
   "manual_promotions": "/Users/dxxb/trap-machine/fortress/data/waves_manual_promotion_records.json",
   "summary": {
-    "trusted_plugins": 199,
+    "trusted_plugins": 205,
     "semantic_review_high_confidence": 198,
     "manual_validated_overrides": 1,
-    "manual_promotion_overrides": 0,
-    "excluded_plugins": 53
+    "manual_promotion_overrides": 6,
+    "excluded_plugins": 47
   },
   "plugins": [
     {
@@ -237,6 +237,352 @@
             "snippet": "The API 2500 is a versatile dynamics processor that lets you shape the punch and tone of mixes with absolute accuracy. Its dual channel design lets the 2500 also function as two..."
           }
         ]
+      },
+      "gaps": []
+    },
+    {
+      "plugin": "API-550",
+      "source_status": "manual_text_promotion_record",
+      "source_path": "/Users/dxxb/trap-machine/fortress/research/waves_manual_text/api_550.txt",
+      "review_status": {
+        "semantic_review_generated": true,
+        "human_line_by_line_reviewed": false,
+        "confidence": "high",
+        "manual_ready_for_autonomy": true,
+        "confidence_reasons": [
+          "Primary source is extracted manual text.",
+          "Overview summary extracted from source.",
+          "Capability coverage is limited; use review-first behavior.",
+          "Control domains extracted from source text.",
+          "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case musical tone shape, midrange presence, punch, Gibson coordinates (5, 6, 8), and no unresolved lessons are blocking promotion."
+        ],
+        "trust_level": "HIGH",
+        "promotion_date": "2026-03-18T03:20:51+00:00",
+        "promoted_by": "tier1_agent",
+        "promotion_criteria": {
+          "sources_gte_2": true,
+          "gibson_coordinates_present": true,
+          "owsinski_or_role_present": true,
+          "manual_confirmed": true,
+          "no_open_lessons": true
+        }
+      },
+      "text_metrics": {
+        "page_count": 14,
+        "char_count": 9128,
+        "word_count": 1229,
+        "line_count": 187
+      },
+      "manual_structure": {
+        "heading_count": 12,
+        "headings": [
+          "Waves API 550",
+          "User",
+          "Manual",
+          "TABLE OF",
+          "CONTENTS",
+          "Waves API 550 User Manual",
+          "Chapter 1 \u2013 Introduction",
+          "company contact information and Waves Support news.",
+          "end studios for decades. It provides reciproca",
+          "components. Having a choice of co",
+          "The API 550 has four component processors:",
+          "API 550A Stereo \u2013 A 3-Band stereo equalizer"
+        ]
+      },
+      "manual_semantics": {
+        "overview": "The Waves API 550 consists of the API 550A, a 3-Band parametric equalizer with 5 fixed cutoff points per band and the API 550B, a 4-Band parametric equalizer with 7 fixed cutoff points p er band. Modeled on the late 1960\u2019s legend, the API 550A EQ delivers a sound that has been a hallmark of high end studios for decades. It provides reciproca l equalization at 15 points in 5 steps of boost divided into three overlapping ranges.",
+        "processor_classes": [
+          "equalization",
+          "saturation"
+        ],
+        "core_capabilities": [
+          "equalization",
+          "saturation"
+        ],
+        "control_domains": [
+          "API 550A",
+          "Gain",
+          "Frequency",
+          "Output",
+          "Analog",
+          "On/Off",
+          "Phase"
+        ],
+        "component_variants": [],
+        "routing_and_host_notes": [
+          "The API 550 has four component processors: API 550A Stereo \u2013 A 3-Band stereo equalizer API 550A Mono \u2013 A 3-Band mono equalizer API 550B Stereo \u2013 A 4-Band stereo equalizer API 550B Mono \u2013 A 4-Band mono equalizer Waves API 550 User Manual - 5 - Chapter 2 \u2013 Quickstart Guide Approach the Waves API 550 as you would any conventional EQ."
+        ]
+      },
+      "project_context": {
+        "explicit_category": "Eq",
+        "explicit_subcategory": "EQ - Api Proportional Q Eq",
+        "strategy_primary_role": "surgeon",
+        "strategy_secondary_roles": [],
+        "validation_status": "curated_seed",
+        "manual_promotion_override": true
+      },
+      "evidence": {
+        "capabilities": [
+          {
+            "heading": "Product Overview",
+            "snippet": "The Waves API 550 consists of the API 550A, a 3-Band parametric equalizer with 5 fixed cutoff points per band and the API 550B, a 4-Band parametric equalizer with 7 fixed cutoff..."
+          },
+          {
+            "heading": "API 550B Controls Low Band Gain Range -12dB to +12dB (2-3dB steps) Default 0dB Low Band Frequency Range 30Hz, 40Hz, 50Hz, 100Hz, 200Hz, 300Hz, 400Hz Default 30Hz Filter types Shelf, Bell Cutoff points 30Hz, 40Hz, 50Hz, 100Hz, 200Hz, 300Hz, 400Hz Low Mid Band Gain Range -12dB to +12dB (2-3dB steps) Default 0dB Low Mid Band Frequency Range 75Hz, 150Hz, 180Hz, 240Hz, 500Hz, 700Hz, 1kHz Default 75Hz Filter types Bell Cutoff points 75Hz, 150Hz, 180Hz, 240Hz, 500Hz, 700Hz, 1kHz High Mid Band Gain Range -12dB to +12dB (2-3dB steps) Default 0dB",
+            "snippet": "Waves API 550 User Manual - 11 High Mid Band Frequency Range 0.8kHz, 1.5kHz, 3kHz, 5kHz, 8kHz, 10kHz, 12.5kHz Default 1.5kHz Filter types Bell Cutoff points 0.8kHz, 1.5kHz, 3kHz..."
+          }
+        ],
+        "controls": [
+          {
+            "heading": "Controls",
+            "snippet": "API 550A"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Gain"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Frequency"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Output"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Analog"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "On/Off"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Phase"
+          }
+        ],
+        "components": [],
+        "routing": [
+          {
+            "heading": "Routing",
+            "snippet": "The API 550 has four component processors: API 550A Stereo \u2013 A 3-Band stereo equalizer API 550A Mono \u2013 A 3-Band mono equalizer API 550B Stereo \u2013 A 4-Band stereo equalizer API 55..."
+          }
+        ],
+        "overview": [
+          {
+            "heading": "Product Overview",
+            "snippet": "The Waves API 550 consists of the API 550A, a 3-Band parametric equalizer with 5 fixed cutoff points per band and the API 550B, a 4-Band parametric equalizer with 7 fixed cutoff..."
+          }
+        ],
+        "promotion_record": {
+          "plugin": "API-550",
+          "status": "approved",
+          "trust_level": "HIGH",
+          "promoted_by": "tier1_agent",
+          "promotion_date": "2026-03-18T03:20:51+00:00",
+          "reason": "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case musical tone shape, midrange presence, punch, Gibson coordinates (5, 6, 8), and no unresolved lessons are blocking promotion.",
+          "criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          },
+          "failed_criteria": [],
+          "evidence_summary": {
+            "authoritative_source_count": 2,
+            "authoritative_sources": [
+              "Waves API 550 User Manual (Product Overview; Proportional Q explanation; 550A/550B controls; Output section)",
+              "Bobby Owsinski - The Mixing Engineer's Handbook (EQ methods for definition, size, and presence placement)"
+            ],
+            "mixing_role": "Lead",
+            "owsinski_use_case": "musical tone shape, midrange presence, punch",
+            "gibson_coordinate_map": {
+              "x": 5,
+              "y": 6,
+              "z": 8
+            },
+            "open_lesson_ids": []
+          }
+        }
+      },
+      "gaps": []
+    },
+    {
+      "plugin": "API-560",
+      "source_status": "manual_text_promotion_record",
+      "source_path": "/Users/dxxb/trap-machine/fortress/research/waves_manual_text/api_560.txt",
+      "review_status": {
+        "semantic_review_generated": true,
+        "human_line_by_line_reviewed": false,
+        "confidence": "high",
+        "manual_ready_for_autonomy": true,
+        "confidence_reasons": [
+          "Primary source is extracted manual text.",
+          "Overview summary extracted from source.",
+          "Capability coverage is limited; use review-first behavior.",
+          "Control domains extracted from source text.",
+          "2 authoritative sources, manual_confirmed=True, mixing role Foundation, owsinski_use_case broad curve shaping, attitude, punch, Gibson coordinates (5, -3, 0), and no unresolved lessons are blocking promotion."
+        ],
+        "trust_level": "HIGH",
+        "promotion_date": "2026-03-18T03:20:52+00:00",
+        "promoted_by": "tier1_agent",
+        "promotion_criteria": {
+          "sources_gte_2": true,
+          "gibson_coordinates_present": true,
+          "owsinski_or_role_present": true,
+          "manual_confirmed": true,
+          "no_open_lessons": true
+        }
+      },
+      "text_metrics": {
+        "page_count": 11,
+        "char_count": 5513,
+        "word_count": 721,
+        "line_count": 147
+      },
+      "manual_structure": {
+        "heading_count": 12,
+        "headings": [
+          "Waves API 560",
+          "User Manual",
+          "Waves API 560 User Manual",
+          "TABLE OF CONTENTS",
+          "Waves API 560 User Man",
+          "Chapter 1 \u2013 Introduction",
+          "company contact information and Waves Support news.",
+          "Waves API 560 User",
+          "Manual",
+          "Modeled on the API classic from 1967, the API 560 is",
+          "a 10-Band equalizer which is divided into intuitive",
+          "Waves API 560 Use"
+        ]
+      },
+      "manual_semantics": {
+        "overview": "Modeled on the API classic from 1967, the API 560 is a 10-Band equalizer which is divided into intuitive one-octave increments. It features precision filtering and high headroom, ideal for signal enhancement and room tuning. The 560\u2019s curve shaping potential is unmatched, while API's unique \"Proportional Q\" design intuitively widens the filter bandwidth at lower boost/cut levels and narrows it at higher settings.",
+        "processor_classes": [
+          "equalization",
+          "reverb",
+          "saturation"
+        ],
+        "core_capabilities": [
+          "equalization",
+          "reverb",
+          "saturation"
+        ],
+        "control_domains": [
+          "Hz",
+          "KHz",
+          "Output",
+          "Analog",
+          "On/Off",
+          "Phase",
+          "API"
+        ],
+        "component_variants": [],
+        "routing_and_host_notes": [
+          "The API 560 has two component processor s: API 560 Ster eo - A stereo graphic equalizer API 560 Mono \u2013 A mon o graphic equalizer Waves API 560 Use r Manual - 5 - Chapter 2 \u2013 Quickstart Guide Approach the Waves API 560 as you would any conventional graphic EQ."
+        ]
+      },
+      "project_context": {
+        "explicit_category": "Eq",
+        "explicit_subcategory": "EQ - Graphic Eq",
+        "strategy_primary_role": "surgeon",
+        "strategy_secondary_roles": [],
+        "validation_status": "curated_seed",
+        "manual_promotion_override": true
+      },
+      "evidence": {
+        "capabilities": [
+          {
+            "heading": "Product Overview",
+            "snippet": "Modeled on the API classic from 1967, the API 560 is a 10-Band equalizer which is divided into intuitive"
+          },
+          {
+            "heading": "one-octave increments. It features precision filtering and high headroom, ideal for signal enhancement",
+            "snippet": "and room tuning. The 560\u2019s curve shaping potential is unmatched, while API's unique \"Proportional Q\" design intuitively widens the filter bandwidth at lower boost/cut levels and..."
+          },
+          {
+            "heading": "Range",
+            "snippet": "+/-12dB per band In/Out Switches EQ on and off while retaining Analog modeling."
+          }
+        ],
+        "controls": [
+          {
+            "heading": "Controls",
+            "snippet": "Hz"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "KHz"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Output"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Analog"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "On/Off"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Phase"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "API"
+          }
+        ],
+        "components": [],
+        "routing": [
+          {
+            "heading": "Routing",
+            "snippet": "The API 560 has two component processor s: API 560 Ster eo - A stereo graphic equalizer API 560 Mono \u2013 A mon o graphic equalizer Waves API 560 Use r Manual - 5 - Chapter 2 \u2013 Qui..."
+          }
+        ],
+        "overview": [
+          {
+            "heading": "Product Overview",
+            "snippet": "Modeled on the API classic from 1967, the API 560 is a 10-Band equalizer which is divided into intuitive one-octave increments. It features precision filtering and high headroom..."
+          }
+        ],
+        "promotion_record": {
+          "plugin": "API-560",
+          "status": "approved",
+          "trust_level": "HIGH",
+          "promoted_by": "tier1_agent",
+          "promotion_date": "2026-03-18T03:20:52+00:00",
+          "reason": "2 authoritative sources, manual_confirmed=True, mixing role Foundation, owsinski_use_case broad curve shaping, attitude, punch, Gibson coordinates (5, -3, 0), and no unresolved lessons are blocking promotion.",
+          "criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          },
+          "failed_criteria": [],
+          "evidence_summary": {
+            "authoritative_source_count": 2,
+            "authoritative_sources": [
+              "Waves API 560 User Manual (Product Overview; Quickstart Guide; Controls)",
+              "Bobby Owsinski - The Mixing Engineer's Handbook (EQ methods for broad definition, size, and presence shaping)"
+            ],
+            "mixing_role": "Foundation",
+            "owsinski_use_case": "broad curve shaping, attitude, punch",
+            "gibson_coordinate_map": {
+              "x": 5,
+              "y": -3,
+              "z": 0
+            },
+            "open_lesson_ids": []
+          }
+        }
       },
       "gaps": []
     },
@@ -8005,6 +8351,208 @@
             "snippet": "CR8 Creative Sampler / User Guide 23 Modulating the"
           }
         ]
+      },
+      "gaps": []
+    },
+    {
+      "plugin": "Clarity Vx",
+      "source_status": "manual_text_promotion_record",
+      "source_path": "/Users/dxxb/trap-machine/fortress/research/waves_manual_text/clarity_vx.txt",
+      "review_status": {
+        "semantic_review_generated": true,
+        "human_line_by_line_reviewed": false,
+        "confidence": "high",
+        "manual_ready_for_autonomy": true,
+        "confidence_reasons": [
+          "Primary source is extracted manual text.",
+          "Overview summary extracted from source.",
+          "Capability coverage is limited; use review-first behavior.",
+          "Control domains extracted from source text.",
+          "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case noise reduction, vocal cleanup, room control, Gibson coordinates (3, 3, -1), and no unresolved lessons are blocking promotion."
+        ],
+        "trust_level": "HIGH",
+        "promotion_date": "2026-03-18T03:20:53+00:00",
+        "promoted_by": "tier1_agent",
+        "promotion_criteria": {
+          "sources_gte_2": true,
+          "gibson_coordinates_present": true,
+          "owsinski_or_role_present": true,
+          "manual_confirmed": true,
+          "no_open_lessons": true
+        }
+      },
+      "text_metrics": {
+        "page_count": 6,
+        "char_count": 6621,
+        "word_count": 1074,
+        "line_count": 109
+      },
+      "manual_structure": {
+        "heading_count": 12,
+        "headings": [
+          "Clarity Vx",
+          "User Guide",
+          "Powered by Waves Neural Networks\u00ae",
+          "Clean Vocals. Fast. No Compromise.",
+          "Clarity Vx / User Guide 2",
+          "Introduction",
+          "Waves Clarity Vx",
+          "Clarity Vx / User Guide 3",
+          "Interface",
+          "Broad ECO mode is selected, a small green leaf appears.",
+          "Neural Network Reset clears the neural network history cache.",
+          "Analysis sets how the neural network analyses the input signal."
+        ]
+      },
+      "manual_semantics": {
+        "overview": "displays and how to use them. Hover over a control to open its tool tip. When using the Broad ECO neural network: If you increase clip gains to the point at which Clarity\u2019s input exceeds 0 dB, your signal may not be processed properly; in such cases, you should use the Broad 1 or Broad 2 neural network.",
+        "processor_classes": [
+          "imaging",
+          "noise reduction"
+        ],
+        "core_capabilities": [
+          "imaging",
+          "noise reduction"
+        ],
+        "control_domains": [
+          "Analysis",
+          "Width"
+        ],
+        "component_variants": [
+          "Clarity Vx has mono and stereo components.",
+          "Width adjusts the size of the stereo output signal.",
+          "Analysis (stereo component only) Analysis controls how a stereo signal is analyzed before neural network processing.",
+          "You may need to use the Width control to further adjust the stereo image.",
+          "Width (stereo component only) Use this control to adjust the size of the stereo image.",
+          "Range: 100 (original stereo width) to 0 (mono) Use the Waveform FFT Display to see how much ambience you are separating from the voice."
+        ],
+        "routing_and_host_notes": [
+          "Clarity Vx has mono and stereo components.",
+          "Width adjusts the size of the stereo output signal.",
+          "Analysis (stereo component only) Analysis controls how a stereo signal is analyzed before neural network processing.",
+          "You may need to use the Width control to further adjust the stereo image.",
+          "Width (stereo component only) Use this control to adjust the size of the stereo image.",
+          "Range: 100 (original stereo width) to 0 (mono) Use the Waveform FFT Display to see how much ambience you are separating from the voice."
+        ]
+      },
+      "project_context": {
+        "explicit_category": "Restoration",
+        "explicit_subcategory": "Restoration / Cleanup",
+        "strategy_primary_role": "surgeon",
+        "strategy_secondary_roles": [],
+        "validation_status": "curated_seed",
+        "manual_promotion_override": true
+      },
+      "evidence": {
+        "capabilities": [
+          {
+            "heading": "Analysis controls how a stereo signal is analyzed before neural network processing.",
+            "snippet": "You may need to use the Width control to further adjust the stereo image."
+          },
+          {
+            "heading": "Waves Clarity Vx",
+            "snippet": "It removes background noise (ambience) from vocal tracks and dialog in a whole new way."
+          }
+        ],
+        "controls": [
+          {
+            "heading": "Controls",
+            "snippet": "Analysis"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Width"
+          }
+        ],
+        "components": [
+          {
+            "heading": "Components",
+            "snippet": "Clarity Vx has mono and stereo components."
+          },
+          {
+            "heading": "Components",
+            "snippet": "Width adjusts the size of the stereo output signal."
+          },
+          {
+            "heading": "Components",
+            "snippet": "Analysis (stereo component only) Analysis controls how a stereo signal is analyzed before neural network processing."
+          },
+          {
+            "heading": "Components",
+            "snippet": "You may need to use the Width control to further adjust the stereo image."
+          },
+          {
+            "heading": "Components",
+            "snippet": "Width (stereo component only) Use this control to adjust the size of the stereo image."
+          },
+          {
+            "heading": "Components",
+            "snippet": "Range: 100 (original stereo width) to 0 (mono) Use the Waveform FFT Display to see how much ambience you are separating from the voice."
+          }
+        ],
+        "routing": [
+          {
+            "heading": "Routing",
+            "snippet": "Clarity Vx has mono and stereo components."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "Width adjusts the size of the stereo output signal."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "Analysis (stereo component only) Analysis controls how a stereo signal is analyzed before neural network processing."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "You may need to use the Width control to further adjust the stereo image."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "Width (stereo component only) Use this control to adjust the size of the stereo image."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "Range: 100 (original stereo width) to 0 (mono) Use the Waveform FFT Display to see how much ambience you are separating from the voice."
+          }
+        ],
+        "overview": [
+          {
+            "heading": "About",
+            "snippet": "displays and how to use them. Hover over a control to open its tool tip. When using the Broad ECO neural network: If you increase clip gains to the point at which Clarity\u2019s inpu..."
+          }
+        ],
+        "promotion_record": {
+          "plugin": "Clarity Vx",
+          "status": "approved",
+          "trust_level": "HIGH",
+          "promoted_by": "tier1_agent",
+          "promotion_date": "2026-03-18T03:20:53+00:00",
+          "reason": "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case noise reduction, vocal cleanup, room control, Gibson coordinates (3, 3, -1), and no unresolved lessons are blocking promotion.",
+          "criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          },
+          "failed_criteria": [],
+          "evidence_summary": {
+            "authoritative_source_count": 2,
+            "authoritative_sources": [
+              "Waves Clarity Vx User Guide (Product Overview; Main Control; Quick Start; Neural Network modes; Analysis; Width)",
+              "Bobby Owsinski - The Mixing Engineer's Handbook (lead-vocal clarity and separation in the mix)"
+            ],
+            "mixing_role": "Lead",
+            "owsinski_use_case": "noise reduction, vocal cleanup, room control",
+            "gibson_coordinate_map": {
+              "x": 3,
+              "y": 3,
+              "z": -1
+            },
+            "open_lesson_ids": []
+          }
+        }
       },
       "gaps": []
     },
@@ -22390,6 +22938,143 @@
       "gaps": []
     },
     {
+      "plugin": "MV2",
+      "source_status": "manual_text_promotion_record",
+      "source_path": "/Users/dxxb/trap-machine/fortress/research/waves_manual_text/mv2.txt",
+      "review_status": {
+        "semantic_review_generated": true,
+        "human_line_by_line_reviewed": false,
+        "confidence": "high",
+        "manual_ready_for_autonomy": true,
+        "confidence_reasons": [
+          "Primary source is extracted manual text.",
+          "Overview summary extracted from source.",
+          "Capability coverage is limited; use review-first behavior.",
+          "Control domains extracted from source text.",
+          "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case bring up detail, low level presence, density without heavy ratios, Gibson coordinates (2, 1, 2), and no unresolved lessons are blocking promotion."
+        ],
+        "trust_level": "HIGH",
+        "promotion_date": "2026-03-18T03:20:54+00:00",
+        "promoted_by": "tier1_agent",
+        "promotion_criteria": {
+          "sources_gte_2": true,
+          "gibson_coordinates_present": true,
+          "owsinski_or_role_present": true,
+          "manual_confirmed": true,
+          "no_open_lessons": true
+        }
+      },
+      "text_metrics": {
+        "page_count": 8,
+        "char_count": 5912,
+        "word_count": 669,
+        "line_count": 120
+      },
+      "manual_structure": {
+        "heading_count": 12,
+        "headings": [
+          "MV2",
+          "User Manual",
+          "MV2 User Manual 1",
+          "Table of Contents",
+          "MV2 User Manual 2",
+          "Chapter 1 \u2013 Introduction",
+          "We suggest that you become familiar with the Waves Support pages:",
+          "www.waves.com/support. There are technical articles about installation,",
+          "and Waves Support news.",
+          "MV2 User Manual 3",
+          "Low Level Compressor",
+          "Low Level Compression can be explained in sim"
+        ]
+      },
+      "manual_semantics": {
+        "overview": "MV2 is a dynamics processor which provides low level and high level compression. MV2 User Manual 3 1.3",
+        "processor_classes": [
+          "compression"
+        ],
+        "core_capabilities": [
+          "compression"
+        ],
+        "control_domains": [
+          "MV2 automatically",
+          "Manual",
+          "Controls"
+        ],
+        "component_variants": [],
+        "routing_and_host_notes": []
+      },
+      "project_context": {
+        "explicit_category": "Dynamics",
+        "explicit_subcategory": "Dynamics",
+        "strategy_primary_role": "anchor",
+        "strategy_secondary_roles": [],
+        "validation_status": "curated_seed",
+        "manual_promotion_override": true
+      },
+      "evidence": {
+        "capabilities": [
+          {
+            "heading": "Product Overview",
+            "snippet": "MV2 is a dynamics processor which provides low level and high level compression."
+          }
+        ],
+        "controls": [
+          {
+            "heading": "Controls",
+            "snippet": "MV2 automatically"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Manual"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Controls"
+          }
+        ],
+        "components": [],
+        "routing": [],
+        "overview": [
+          {
+            "heading": "Product Overview",
+            "snippet": "MV2 is a dynamics processor which provides low level and high level compression. MV2 User Manual 3 1.3"
+          }
+        ],
+        "promotion_record": {
+          "plugin": "MV2",
+          "status": "approved",
+          "trust_level": "HIGH",
+          "promoted_by": "tier1_agent",
+          "promotion_date": "2026-03-18T03:20:54+00:00",
+          "reason": "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case bring up detail, low level presence, density without heavy ratios, Gibson coordinates (2, 1, 2), and no unresolved lessons are blocking promotion.",
+          "criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          },
+          "failed_criteria": [],
+          "evidence_summary": {
+            "authoritative_source_count": 2,
+            "authoritative_sources": [
+              "Waves MV2 User Manual (low-level upward compression; high-level compression; automatic makeup gain; cut/boost metering; dither)",
+              "Bobby Owsinski - The Mixing Engineer's Handbook (bringing details forward, stabilizing levels, and making important parts audible in context)"
+            ],
+            "mixing_role": "Lead",
+            "owsinski_use_case": "bring up detail, low level presence, density without heavy ratios",
+            "gibson_coordinate_map": {
+              "x": 2,
+              "y": 1,
+              "z": 2
+            },
+            "open_lesson_ids": []
+          }
+        }
+      },
+      "gaps": []
+    },
+    {
       "plugin": "Magma StressBox",
       "source_status": "manual_text",
       "source_path": "/Users/dxxb/trap-machine/fortress/research/waves_manual_text/magma_stressbox.txt",
@@ -30489,6 +31174,270 @@
       "gaps": []
     },
     {
+      "plugin": "REQ",
+      "source_status": "manual_text_promotion_record",
+      "source_path": "/Users/dxxb/trap-machine/fortress/research/waves_manual_text/req.txt",
+      "review_status": {
+        "semantic_review_generated": true,
+        "human_line_by_line_reviewed": false,
+        "confidence": "high",
+        "manual_ready_for_autonomy": true,
+        "confidence_reasons": [
+          "Primary source is extracted manual text.",
+          "Overview summary extracted from source.",
+          "Capability coverage is limited; use review-first behavior.",
+          "Control domains extracted from source text.",
+          "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case broad tone shaping, clean correction, musical eq moves, Gibson coordinates (4, -4, -1), and no unresolved lessons are blocking promotion."
+        ],
+        "trust_level": "HIGH",
+        "promotion_date": "2026-03-18T03:20:55+00:00",
+        "promoted_by": "tier1_agent",
+        "promotion_criteria": {
+          "sources_gte_2": true,
+          "gibson_coordinates_present": true,
+          "owsinski_or_role_present": true,
+          "manual_confirmed": true,
+          "no_open_lessons": true
+        }
+      },
+      "text_metrics": {
+        "page_count": 14,
+        "char_count": 14644,
+        "word_count": 2252,
+        "line_count": 250
+      },
+      "manual_structure": {
+        "heading_count": 12,
+        "headings": [
+          "Renaissance EQ",
+          "User Guide",
+          "Renaissance Equalizer / User Guide1",
+          "Contents",
+          "Renaissance Equalizer / User Guide2",
+          "Introduction",
+          "Graphic Controls",
+          "Cursor frequency",
+          "Graphic curve",
+          "Band marker",
+          "Analyzer display",
+          "Analyzer on/off"
+        ]
+      },
+      "manual_semantics": {
+        "overview": "Range Gain: -18 dB to +18 dB Frequency: 16 Hz to 21357 Hz Q: 0.71 to 1.41 dB/octave Renaissance Equalizer / User Guide9 RESONANT SHELF FILTERS A resonant shelf uses a cut and boost simultaneously to increase resonance at the cutoff point. This behavior is found on certain sought-after analog filters (most notably, Pultec).",
+        "processor_classes": [
+          "equalization",
+          "pitch processing"
+        ],
+        "core_capabilities": [
+          "equalization",
+          "pitch processing"
+        ],
+        "control_domains": [
+          "Renaissance EQ",
+          "Graphic",
+          "Parametric",
+          "Channel linking",
+          "Output gain",
+          "GRAPH",
+          "Shelf Q",
+          "Changing Q",
+          "RTA",
+          "Linking"
+        ],
+        "component_variants": [
+          "2 Components ...........................................................................................................................................................",
+          "Graphic Controls Cursor frequency Graphic curve Band marker Analyzer display Analyzer on/off Parametric Controls Parametric view selector (top of graph) Band on/off switch Filter type selector Parametric Gain control Parametric Frequency control Parametric Q control Band select tabs Channel linking controls Output gain controls and meters Trim value indicator Renaissance Equalizer / User Guide3 Components There are two Renaissance EQ components: \u2022 REQ mono (2 -band, 4-band, 6-band) \u2022 REQ stereo (2 -band, 4-band, 6-band) Aside from the number of channels, the components are identical.",
+          "They are organized to provide a musical and common -sense way of interacting with the EQ bands, and to enable scalability between all components.",
+          "The outside bands ( i.e., the highest and lowes t) are common to all components of the REQ .",
+          "If, for example, you select the 2- band component from your plugin menu, then these two bands will have the same filter options as bands 1 and 6 from the 6 -band version.",
+          "This behavior is the same when you move presets between different sized components on different DAW channels.",
+          "There are two ways to select a band: \u2022 Click on a band marker in the graph (the selected marker is surrounded by a yellow box).",
+          "OUTPUT FADER AND METER Output mono or stereo meters are logarithmic displays from -60 dBFS to 0 dBFS, with peak hold values shown at the bottom of each meter."
+        ],
+        "routing_and_host_notes": [
+          "Graphic Controls Cursor frequency Graphic curve Band marker Analyzer display Analyzer on/off Parametric Controls Parametric view selector (top of graph) Band on/off switch Filter type selector Parametric Gain control Parametric Frequency control Parametric Q control Band select tabs Channel linking controls Output gain controls and meters Trim value indicator Renaissance Equalizer / User Guide3 Components There are two Renaissance EQ components: \u2022 REQ mono (2 -band, 4-band, 6-band) \u2022 REQ stereo (2 -band, 4-band, 6-band) Aside from the number of channels, the components are identical.",
+          "There are two ways to select a band: \u2022 Click on a band marker in the graph (the selected marker is surrounded by a yellow box).",
+          "OUTPUT FADER AND METER Output mono or stereo meters are logarithmic displays from -60 dBFS to 0 dBFS, with peak hold values shown at the bottom of each meter.",
+          "To save host computer DSP, turn of f the RTA when you don\u2019t need it.",
+          "Renaissance Equalizer / User Guide12 Link When you\u2019re using the stereo or dual -mono components, you can control the left and right channels together or independently with the Linking selector.",
+          "This allows you to load a setup into only one or the other channel for dual -mono use.",
+          "There is a downside to this functionality: true dual -mono automation is not poss ible within an unlinked stereo REQ.",
+          "If you have complex EQ that requires total -reset automation on each channel (whether dual-mono or L/R mastering), you should use two completely s eparate mono REQ processors and autom ate them independently."
+        ]
+      },
+      "project_context": {
+        "explicit_category": "Eq",
+        "explicit_subcategory": "EQ - Digital Musical Eq",
+        "strategy_primary_role": "surgeon",
+        "strategy_secondary_roles": [
+          "anchor"
+        ],
+        "validation_status": "curated_seed",
+        "manual_promotion_override": true
+      },
+      "evidence": {
+        "capabilities": [
+          {
+            "heading": "Document",
+            "snippet": "Renaissance EQ"
+          },
+          {
+            "heading": "Range",
+            "snippet": "When we use an equalizer to boost (left), it\u2019s nearly always for tonal correction \u2014making it \u201csound better.\u201d W hen cutting a frequency (right) , it\u2019s usually for remov ing noise..."
+          }
+        ],
+        "controls": [
+          {
+            "heading": "Controls",
+            "snippet": "Renaissance EQ"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Graphic"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Parametric"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Channel linking"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Output gain"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "GRAPH"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Shelf Q"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Changing Q"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "RTA"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Linking"
+          }
+        ],
+        "components": [
+          {
+            "heading": "Components",
+            "snippet": "2 Components ..........................................................................................................................................................."
+          },
+          {
+            "heading": "Components",
+            "snippet": "Graphic Controls Cursor frequency Graphic curve Band marker Analyzer display Analyzer on/off Parametric Controls Parametric view selector (top of graph) Band on/off switch Filte..."
+          },
+          {
+            "heading": "Components",
+            "snippet": "They are organized to provide a musical and common -sense way of interacting with the EQ bands, and to enable scalability between all components."
+          },
+          {
+            "heading": "Components",
+            "snippet": "The outside bands ( i.e., the highest and lowes t) are common to all components of the REQ ."
+          },
+          {
+            "heading": "Components",
+            "snippet": "If, for example, you select the 2- band component from your plugin menu, then these two bands will have the same filter options as bands 1 and 6 from the 6 -band version."
+          },
+          {
+            "heading": "Components",
+            "snippet": "This behavior is the same when you move presets between different sized components on different DAW channels."
+          },
+          {
+            "heading": "Components",
+            "snippet": "There are two ways to select a band: \u2022 Click on a band marker in the graph (the selected marker is surrounded by a yellow box)."
+          },
+          {
+            "heading": "Components",
+            "snippet": "OUTPUT FADER AND METER Output mono or stereo meters are logarithmic displays from -60 dBFS to 0 dBFS, with peak hold values shown at the bottom of each meter."
+          }
+        ],
+        "routing": [
+          {
+            "heading": "Routing",
+            "snippet": "Graphic Controls Cursor frequency Graphic curve Band marker Analyzer display Analyzer on/off Parametric Controls Parametric view selector (top of graph) Band on/off switch Filte..."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "There are two ways to select a band: \u2022 Click on a band marker in the graph (the selected marker is surrounded by a yellow box)."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "OUTPUT FADER AND METER Output mono or stereo meters are logarithmic displays from -60 dBFS to 0 dBFS, with peak hold values shown at the bottom of each meter."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "To save host computer DSP, turn of f the RTA when you don\u2019t need it."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "Renaissance Equalizer / User Guide12 Link When you\u2019re using the stereo or dual -mono components, you can control the left and right channels together or independently with the L..."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "This allows you to load a setup into only one or the other channel for dual -mono use."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "There is a downside to this functionality: true dual -mono automation is not poss ible within an unlinked stereo REQ."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "If you have complex EQ that requires total -reset automation on each channel (whether dual-mono or L/R mastering), you should use two completely s eparate mono REQ processors an..."
+          }
+        ],
+        "overview": [
+          {
+            "heading": "About",
+            "snippet": "Range Gain: -18 dB to +18 dB Frequency: 16 Hz to 21357 Hz Q: 0.71 to 1.41 dB/octave Renaissance Equalizer / User Guide9 RESONANT SHELF FILTERS A resonant shelf uses a cut and bo..."
+          }
+        ],
+        "promotion_record": {
+          "plugin": "REQ",
+          "status": "approved",
+          "trust_level": "HIGH",
+          "promoted_by": "tier1_agent",
+          "promotion_date": "2026-03-18T03:20:55+00:00",
+          "reason": "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case broad tone shaping, clean correction, musical eq moves, Gibson coordinates (4, -4, -1), and no unresolved lessons are blocking promotion.",
+          "criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          },
+          "failed_criteria": [],
+          "evidence_summary": {
+            "authoritative_source_count": 2,
+            "authoritative_sources": [
+              "Waves Renaissance EQ User Guide (musical resonant shelves; asymmetric bell behavior; band structure; trim/output management; analyzer; stereo linking)",
+              "Bobby Owsinski - The Mixing Engineer's Handbook (frequency balance, carving space, and musical EQ decisions in context)"
+            ],
+            "mixing_role": "Lead",
+            "owsinski_use_case": "broad tone shaping, clean correction, musical eq moves",
+            "gibson_coordinate_map": {
+              "x": 4,
+              "y": -4,
+              "z": -1
+            },
+            "open_lesson_ids": []
+          }
+        }
+      },
+      "gaps": []
+    },
+    {
       "plugin": "RVerb",
       "source_status": "manual_text",
       "source_path": "/Users/dxxb/trap-machine/fortress/research/waves_manual_text/rverb.txt",
@@ -33237,6 +34186,206 @@
             "snippet": "Waves Scheps Parallel Particles was developed by Waves in collaboration with Grammy\u00ae-winning mixing engineer Andrew Scheps (Adele, Red Hot Chili Peppers, Jay Z, Metallica, Black..."
           }
         ]
+      },
+      "gaps": []
+    },
+    {
+      "plugin": "Sibilance",
+      "source_status": "manual_text_promotion_record",
+      "source_path": "/Users/dxxb/trap-machine/fortress/research/waves_manual_text/sibilance.txt",
+      "review_status": {
+        "semantic_review_generated": true,
+        "human_line_by_line_reviewed": false,
+        "confidence": "high",
+        "manual_ready_for_autonomy": true,
+        "confidence_reasons": [
+          "Primary source is extracted manual text.",
+          "Overview summary extracted from source.",
+          "Capability coverage is limited; use review-first behavior.",
+          "Control domains extracted from source text.",
+          "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case sibilance cleanup, transparent top end control, vocal comfort, Gibson coordinates (0, -6, -1), and no unresolved lessons are blocking promotion."
+        ],
+        "trust_level": "HIGH",
+        "promotion_date": "2026-03-18T03:20:56+00:00",
+        "promoted_by": "tier1_agent",
+        "promotion_criteria": {
+          "sources_gte_2": true,
+          "gibson_coordinates_present": true,
+          "owsinski_or_role_present": true,
+          "manual_confirmed": true,
+          "no_open_lessons": true
+        }
+      },
+      "text_metrics": {
+        "page_count": 7,
+        "char_count": 6940,
+        "word_count": 1095,
+        "line_count": 133
+      },
+      "manual_structure": {
+        "heading_count": 12,
+        "headings": [
+          "Waves Sibilance",
+          "User Guide",
+          "Waves Sibilance / User Guide2",
+          "Introduction",
+          "information and Waves Support news.",
+          "Waves Sibilance / User Guide3",
+          "Quick Start",
+          "displayed by a yellow line on Range scale.",
+          "sounds, while higher values are beneficial for attenuation of S sounds.",
+          "Waves Sibilance / User Guide4",
+          "Components and Interface",
+          "\u2022 Sibilance Mono"
+        ]
+      },
+      "manual_semantics": {
+        "overview": "Waves Sibilance is a sophisticated, easy-to-use DeEsser. A DeEsser is an audio processor designed to attenuate high-frequency sounds generated when certain consonants are voiced. Some vocal sounds create high-energy peaks at certain frequencies; this can result in unwanted distortion or extreme presence in the higher frequencies.",
+        "processor_classes": [
+          "compression",
+          "de-essing",
+          "pitch processing"
+        ],
+        "core_capabilities": [
+          "compression",
+          "de-essing",
+          "pitch processing"
+        ],
+        "control_domains": [
+          "Threshold",
+          "Lookahead",
+          "On/Off"
+        ],
+        "component_variants": [
+          "Waves Sibilance / User Guide4 Components and Interface There are four Sibilance components .",
+          "Two components are intended primarily for studio use : \u2022 Sibilance Mono \u2022 Sibilance Stereo Sibilance Component (Mono & Stereo) Latency for these components is determined by the sample rate and Lookahead setting.",
+          "Lookahead On: 44.1kHz / 48kHz (529 samples ) 88.2kHz / 96kHz (1152 samples ) Lookahead Off: 44.1kHz / 48kHz (0 samples ) 88.2kHz / 96kHz (0 samples ) Sibilance-Live Component (Mono & Stereo) These components have no latency and are ideally suited for live settings.",
+          "\u2022 Sibilance -Live Mono \u2022 Sibilance -Live Stereo The Lookahead feature is not available in Live components.",
+          "Range: Narrow (0) \u2013 Wide (100) Default: 50% Reset: 50% Lookahead (Not available in Sibilance-Live component) Lookahead improves Sibilance detection.",
+          "The Live component s do not use the Lookahead feature."
+        ],
+        "routing_and_host_notes": [
+          "Two components are intended primarily for studio use : \u2022 Sibilance Mono \u2022 Sibilance Stereo Sibilance Component (Mono & Stereo) Latency for these components is determined by the sample rate and Lookahead setting.",
+          "Lookahead On: 44.1kHz / 48kHz (529 samples ) 88.2kHz / 96kHz (1152 samples ) Lookahead Off: 44.1kHz / 48kHz (0 samples ) 88.2kHz / 96kHz (0 samples ) Sibilance-Live Component (Mono & Stereo) These components have no latency and are ideally suited for live settings.",
+          "\u2022 Sibilance -Live Mono \u2022 Sibilance -Live Stereo The Lookahead feature is not available in Live components."
+        ]
+      },
+      "project_context": {
+        "explicit_category": "Vocal Processor",
+        "explicit_subcategory": "Vocal Processor",
+        "strategy_primary_role": "anchor",
+        "strategy_secondary_roles": [
+          "surgeon"
+        ],
+        "validation_status": "curated_seed",
+        "manual_promotion_override": true
+      },
+      "evidence": {
+        "capabilities": [
+          {
+            "heading": ". The Detection Width control is located on the left side of the interface. Use this to identify and focus",
+            "snippet": "Use the Range control to determine the maximum amount of Gain reduction."
+          },
+          {
+            "heading": "technical articles about installation, troubleshooting, specifications, and more. Plus, you\u2019ll find company contact",
+            "snippet": "Waves Sibilance is a sophisticated, easy-to-use DeEsser."
+          },
+          {
+            "heading": "technical articles about installation, troubleshooting, specifications, and more. Plus, you\u2019ll find company contact",
+            "snippet": "Sibilance uses a new Waves technology\u2014Organic ReSynthesis\u2014that breaks sound into basic elements (e.g., pitch, formant, amplitude, carrier, etc.) before processing takes place."
+          }
+        ],
+        "controls": [
+          {
+            "heading": "Controls",
+            "snippet": "Threshold"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "Lookahead"
+          },
+          {
+            "heading": "Controls",
+            "snippet": "On/Off"
+          }
+        ],
+        "components": [
+          {
+            "heading": "Components",
+            "snippet": "Waves Sibilance / User Guide4 Components and Interface There are four Sibilance components ."
+          },
+          {
+            "heading": "Components",
+            "snippet": "Two components are intended primarily for studio use : \u2022 Sibilance Mono \u2022 Sibilance Stereo Sibilance Component (Mono & Stereo) Latency for these components is determined by the..."
+          },
+          {
+            "heading": "Components",
+            "snippet": "Lookahead On: 44.1kHz / 48kHz (529 samples ) 88.2kHz / 96kHz (1152 samples ) Lookahead Off: 44.1kHz / 48kHz (0 samples ) 88.2kHz / 96kHz (0 samples ) Sibilance-Live Component (M..."
+          },
+          {
+            "heading": "Components",
+            "snippet": "\u2022 Sibilance -Live Mono \u2022 Sibilance -Live Stereo The Lookahead feature is not available in Live components."
+          },
+          {
+            "heading": "Components",
+            "snippet": "Range: Narrow (0) \u2013 Wide (100) Default: 50% Reset: 50% Lookahead (Not available in Sibilance-Live component) Lookahead improves Sibilance detection."
+          },
+          {
+            "heading": "Components",
+            "snippet": "The Live component s do not use the Lookahead feature."
+          }
+        ],
+        "routing": [
+          {
+            "heading": "Routing",
+            "snippet": "Two components are intended primarily for studio use : \u2022 Sibilance Mono \u2022 Sibilance Stereo Sibilance Component (Mono & Stereo) Latency for these components is determined by the..."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "Lookahead On: 44.1kHz / 48kHz (529 samples ) 88.2kHz / 96kHz (1152 samples ) Lookahead Off: 44.1kHz / 48kHz (0 samples ) 88.2kHz / 96kHz (0 samples ) Sibilance-Live Component (M..."
+          },
+          {
+            "heading": "Routing",
+            "snippet": "\u2022 Sibilance -Live Mono \u2022 Sibilance -Live Stereo The Lookahead feature is not available in Live components."
+          }
+        ],
+        "overview": [
+          {
+            "heading": "Introduction",
+            "snippet": "Waves Sibilance is a sophisticated, easy-to-use DeEsser. A DeEsser is an audio processor designed to attenuate high-frequency sounds generated when certain consonants are voiced..."
+          }
+        ],
+        "promotion_record": {
+          "plugin": "Sibilance",
+          "status": "approved",
+          "trust_level": "HIGH",
+          "promoted_by": "tier1_agent",
+          "promotion_date": "2026-03-18T03:20:56+00:00",
+          "reason": "2 authoritative sources, manual_confirmed=True, mixing role Lead, owsinski_use_case sibilance cleanup, transparent top end control, vocal comfort, Gibson coordinates (0, -6, -1), and no unresolved lessons are blocking promotion.",
+          "criteria": {
+            "sources_gte_2": true,
+            "gibson_coordinates_present": true,
+            "owsinski_or_role_present": true,
+            "manual_confirmed": true,
+            "no_open_lessons": true
+          },
+          "failed_criteria": [],
+          "evidence_summary": {
+            "authoritative_source_count": 2,
+            "authoritative_sources": [
+              "Waves Sibilance User Guide (Introduction; Organic ReSynthesis; Quick Start; Detection Width; Lookahead; Threshold; Range; Wide/Split Mode)",
+              "Bobby Owsinski - The Mixing Engineer's Handbook (vocal presence control, intelligibility, and restraint around harsh high frequencies in context)"
+            ],
+            "mixing_role": "Lead",
+            "owsinski_use_case": "sibilance cleanup, transparent top end control, vocal comfort",
+            "gibson_coordinate_map": {
+              "x": 0,
+              "y": -6,
+              "z": -1
+            },
+            "open_lesson_ids": []
+          }
+        }
       },
       "gaps": []
     },

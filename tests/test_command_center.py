@@ -13,7 +13,7 @@ def test_command_center_status_reports_active_profile_and_research_counts() -> N
     status = center.status()
 
     assert status["active_profile"] == "Underground_Trap"
-    assert status["research"]["trusted_plugins"] == 199
+    assert status["research"]["trusted_plugins"] == 205
     assert status["research"]["complete"] >= 1
     assert status["dna"]["plugins"] == 252
 

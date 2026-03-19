@@ -302,7 +302,7 @@
         "plugin": "S1",
         "priority_tier": "tier_1_critical",
         "host_kind": "standard_fx",
-        "mixing_role": "Lead"
+        "mixing_role": "Pad"
       },
       {
         "plugin": "Scheps Omni Channel",
@@ -356,7 +356,7 @@
         "plugin": "Abbey Road Studio 3",
         "priority_tier": "tier_2_important",
         "host_kind": "standard_fx",
-        "mixing_role": "Pad"
+        "mixing_role": "Foundation"
       },
       {
         "plugin": "Abbey Road TG Mastering Chain",

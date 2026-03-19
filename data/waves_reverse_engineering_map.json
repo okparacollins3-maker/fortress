@@ -14329,7 +14329,7 @@
         "gaps": []
       },
       "theory_grounding": {
-        "mixing_role": "Lead",
+        "mixing_role": "Pad",
         "mixing_role_confidence": "high",
         "mixing_role_evidence": [
           "track_role:guitar",
@@ -14340,27 +14340,27 @@
           "text:air,bright,focus,forward,lead,vocal"
         ],
         "gibson_coordinate_map": {
-          "x": 4,
-          "y": 5,
-          "z": -10,
+          "x": 10,
+          "y": 0,
+          "z": 0,
           "x_label": "wide",
-          "y_label": "bright_high",
-          "z_label": "deep_back",
-          "primary_axis": "z",
+          "y_label": "neutral",
+          "z_label": "neutral",
+          "primary_axis": "x",
           "evidence": {
             "x": {
               "positive": [
-                "binaural",
                 "side",
-                "spread",
                 "stereo",
                 "wide",
                 "widen",
-                "width"
+                "width",
+                "rotation",
+                "asymmetry",
+                "shuffling"
               ],
               "negative": [
                 "center",
-                "centre",
                 "collapse",
                 "focus",
                 "mono",
@@ -14369,26 +14369,15 @@
             },
             "y": {
               "positive": [
-                "air",
                 "bright"
               ],
               "negative": [
-                "bass"
+                "bass trim"
               ]
             },
             "z": {
-              "positive": [
-                "forward"
-              ],
-              "negative": [
-                "ambient",
-                "back",
-                "distance",
-                "distant",
-                "reverb",
-                "room",
-                "tail"
-              ]
+              "positive": [],
+              "negative": []
             }
           }
         },
@@ -15049,44 +15038,36 @@
           "text:air,focus,front,intelligibility,lead,presence,vocal"
         ],
         "gibson_coordinate_map": {
-          "x": 2,
-          "y": 9,
-          "z": 1,
+          "x": 0,
+          "y": -6,
+          "z": -1,
           "x_label": "neutral",
-          "y_label": "bright_high",
+          "y_label": "dark_low",
           "z_label": "midfield",
           "primary_axis": "y",
           "evidence": {
             "x": {
-              "positive": [
-                "side",
-                "stereo",
-                "wide",
-                "width"
-              ],
+              "positive": [],
               "negative": [
-                "focus",
                 "mono",
-                "narrow"
+                "single_voice"
               ]
             },
             "y": {
-              "positive": [
-                "air",
-                "presence",
-                "top end"
-              ],
+              "positive": [],
               "negative": [
-                "weight"
+                "attenuate high-frequency sounds",
+                "sibilance",
+                "s and sh",
+                "above 4 khz",
+                "de-essing"
               ]
             },
             "z": {
-              "positive": [
-                "front",
-                "presence"
-              ],
+              "positive": [],
               "negative": [
-                "back"
+                "extreme presence",
+                "natural level"
               ]
             }
           }
@@ -15148,7 +15129,7 @@
         ],
         "listen_for": {
           "role_claim": "anchor",
-          "depth_claim": "neutral",
+          "depth_claim": "background",
           "character_claim": "Voice-focused and presence-oriented"
         }
       },
@@ -15724,36 +15705,36 @@
           "text:focus,front,lead,vocal"
         ],
         "gibson_coordinate_map": {
-          "x": 5,
-          "y": -2,
-          "z": 9,
-          "x_label": "wide",
+          "x": 0,
+          "y": 0,
+          "z": 8,
+          "x_label": "neutral",
           "y_label": "neutral",
           "z_label": "forward",
           "primary_axis": "z",
           "evidence": {
             "x": {
-              "positive": [
-                "side",
-                "wide",
-                "width"
-              ],
+              "positive": [],
               "negative": [
-                "center",
-                "focus"
+                "channel strip",
+                "mono-compatible channel processing"
               ]
             },
             "y": {
-              "positive": [],
+              "positive": [
+                "eq"
+              ],
               "negative": [
-                "weight"
+                "filters"
               ]
             },
             "z": {
               "positive": [
-                "attack",
-                "front",
-                "punch"
+                "punchy",
+                "compressor",
+                "gate",
+                "dynamics",
+                "attack"
               ],
               "negative": []
             }
@@ -16097,50 +16078,42 @@
           "text:focus,forward,front,intelligibility,lead,presence,vocal"
         ],
         "gibson_coordinate_map": {
-          "x": 2,
-          "y": 1,
-          "z": 10,
-          "x_label": "neutral",
+          "x": 3,
+          "y": 0,
+          "z": 9,
+          "x_label": "wide",
           "y_label": "neutral",
           "z_label": "forward",
           "primary_axis": "z",
           "evidence": {
             "x": {
               "positive": [
-                "side",
-                "spread",
-                "stereo",
-                "wide",
-                "width"
+                "width",
+                "extra wide",
+                "stereo image"
               ],
               "negative": [
-                "center",
-                "focus",
                 "mono",
-                "narrow"
+                "center"
               ]
             },
             "y": {
               "positive": [
-                "presence"
+                "eq"
               ],
               "negative": [
-                "bass"
+                "filters"
               ]
             },
             "z": {
               "positive": [
+                "present",
                 "aggressive",
-                "attack",
-                "forward",
-                "front",
-                "presence",
-                "punch"
+                "punchiness",
+                "harmonic distortion",
+                "dynamics"
               ],
-              "negative": [
-                "back",
-                "room"
-              ]
+              "negative": []
             }
           }
         },
@@ -16481,38 +16454,34 @@
           "text:bus,glue,master,punch,sub"
         ],
         "gibson_coordinate_map": {
-          "x": 8,
-          "y": -5,
-          "z": 10,
-          "x_label": "wide",
-          "y_label": "dark_low",
+          "x": 0,
+          "y": -1,
+          "z": 8,
+          "x_label": "neutral",
+          "y_label": "neutral",
           "z_label": "forward",
           "primary_axis": "z",
           "evidence": {
             "x": {
-              "positive": [
-                "side",
-                "stereo",
-                "wide",
-                "width"
-              ],
+              "positive": [],
               "negative": [
-                "center"
+                "stereo bus compressor"
               ]
             },
             "y": {
               "positive": [],
               "negative": [
-                "bass",
-                "low-mid"
+                "sc filter"
               ]
             },
             "z": {
               "positive": [
+                "punchy",
+                "bus compressor",
                 "attack",
-                "front",
-                "glue",
-                "punch"
+                "ratio",
+                "mix",
+                "glue"
               ],
               "negative": []
             }
@@ -16814,8 +16783,8 @@
           "text:bus,master,punch,sub"
         ],
         "gibson_coordinate_map": {
-          "x": 4,
-          "y": 0,
+          "x": 7,
+          "y": 2,
           "z": 4,
           "x_label": "wide",
           "y_label": "neutral",
@@ -16824,37 +16793,32 @@
           "evidence": {
             "x": {
               "positive": [
-                "side",
-                "stereo",
-                "wide",
-                "widen",
-                "width"
+                "stereo width per band",
+                "collapse low band",
+                "add some width in the high band",
+                "focused mid-range"
               ],
               "negative": [
-                "center",
-                "collapse",
-                "focus",
                 "mono"
               ]
             },
             "y": {
               "positive": [
-                "presence"
-              ],
-              "negative": [
-                "low-mid"
-              ]
-            },
-            "z": {
-              "positive": [
-                "forward",
+                "spark",
                 "presence",
                 "punch"
               ],
-              "negative": [
-                "reverb",
-                "room"
-              ]
+              "negative": []
+            },
+            "z": {
+              "positive": [
+                "powerful",
+                "full",
+                "enhanced",
+                "reinforce",
+                "remote"
+              ],
+              "negative": []
             }
           }
         },
@@ -17195,43 +17159,34 @@
           "text:bright,focus,forward,front,intelligibility,lead,presence,vocal"
         ],
         "gibson_coordinate_map": {
-          "x": 3,
-          "y": 6,
-          "z": 5,
-          "x_label": "wide",
-          "y_label": "bright_high",
+          "x": 0,
+          "y": 0,
+          "z": 6,
+          "x_label": "neutral",
+          "y_label": "neutral",
           "z_label": "forward",
-          "primary_axis": "y",
+          "primary_axis": "z",
           "evidence": {
             "x": {
-              "positive": [
-                "side",
-                "stereo",
-                "width"
-              ],
+              "positive": [],
               "negative": [
-                "focus",
-                "mono"
+                "vocal track levels"
               ]
             },
             "y": {
-              "positive": [
-                "bright",
-                "presence"
-              ],
-              "negative": []
+              "positive": [],
+              "negative": [
+                "doesn\u2019t add any additional coloring"
+              ]
             },
             "z": {
               "positive": [
-                "attack",
-                "forward",
-                "front",
-                "presence"
+                "mix positioning",
+                "target range",
+                "stays within your target",
+                "raising or lowering the vocal volume"
               ],
-              "negative": [
-                "ambient",
-                "back"
-              ]
+              "negative": []
             }
           }
         },
@@ -17578,41 +17533,25 @@
           "text:bus,sub,weight"
         ],
         "gibson_coordinate_map": {
-          "x": 9,
-          "y": -2,
-          "z": -3,
-          "x_label": "wide",
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "x_label": "neutral",
           "y_label": "neutral",
-          "z_label": "deep_back",
-          "primary_axis": "x",
+          "z_label": "neutral",
+          "primary_axis": "z",
           "evidence": {
             "x": {
-              "positive": [
-                "side",
-                "spread",
-                "stereo",
-                "wide",
-                "width"
-              ],
-              "negative": [
-                "focus",
-                "mono"
-              ]
+              "positive": [],
+              "negative": []
             },
             "y": {
               "positive": [],
-              "negative": [
-                "weight"
-              ]
+              "negative": []
             },
             "z": {
-              "positive": [
-                "front"
-              ],
-              "negative": [
-                "back",
-                "depth"
-              ]
+              "positive": [],
+              "negative": []
             }
           }
         },
@@ -17912,7 +17851,7 @@
         "gaps": []
       },
       "theory_grounding": {
-        "mixing_role": "Pad",
+        "mixing_role": "Foundation",
         "mixing_role_confidence": "high",
         "mixing_role_evidence": [
           "track_role:pads",
@@ -17921,54 +17860,25 @@
           "text:ambient,back,depth,distance,immersive,reverb,room,space"
         ],
         "gibson_coordinate_map": {
-          "x": 10,
-          "y": 1,
-          "z": -10,
-          "x_label": "wide",
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "x_label": "neutral",
           "y_label": "neutral",
-          "z_label": "deep_back",
-          "primary_axis": "x",
+          "z_label": "neutral",
+          "primary_axis": "z",
           "evidence": {
             "x": {
-              "positive": [
-                "binaural",
-                "immersive",
-                "side",
-                "stereo",
-                "surround",
-                "wide",
-                "width"
-              ],
-              "negative": [
-                "center",
-                "focus",
-                "mono"
-              ]
+              "positive": [],
+              "negative": []
             },
             "y": {
-              "positive": [
-                "air",
-                "bright"
-              ],
-              "negative": [
-                "bass",
-                "dark"
-              ]
+              "positive": [],
+              "negative": []
             },
             "z": {
-              "positive": [
-                "forward",
-                "front"
-              ],
-              "negative": [
-                "ambient",
-                "back",
-                "depth",
-                "distance",
-                "reverb",
-                "room",
-                "tail"
-              ]
+              "positive": [],
+              "negative": []
             }
           }
         },
@@ -18250,46 +18160,43 @@
         ],
         "gibson_coordinate_map": {
           "x": 2,
-          "y": -1,
-          "z": -1,
+          "y": 0,
+          "z": 3,
           "x_label": "neutral",
           "y_label": "neutral",
-          "z_label": "midfield",
-          "primary_axis": "x",
+          "z_label": "forward",
+          "primary_axis": "z",
           "evidence": {
             "x": {
               "positive": [
-                "side",
-                "spread",
+                "spreader",
                 "stereo",
-                "wide",
-                "width"
+                "ms"
               ],
               "negative": [
-                "collapse",
-                "focus",
-                "mono",
-                "narrow"
+                "master bus focus"
               ]
             },
             "y": {
               "positive": [
-                "presence"
+                "tone",
+                "presence",
+                "filter"
               ],
               "negative": [
-                "dark"
+                "filter"
               ]
             },
             "z": {
               "positive": [
-                "aggressive",
-                "attack",
-                "presence"
+                "limiter",
+                "recovery",
+                "ratio",
+                "mix",
+                "mastering",
+                "compression"
               ],
-              "negative": [
-                "back",
-                "room"
-              ]
+              "negative": []
             }
           }
         },
@@ -18350,7 +18257,7 @@
         ],
         "listen_for": {
           "role_claim": "scope",
-          "depth_claim": "neutral",
+          "depth_claim": "foreground",
           "character_claim": "delivery control"
         }
       },
@@ -18596,50 +18503,34 @@
           "text:character,creative,delay,distortion,effect,modulation,motion,special"
         ],
         "gibson_coordinate_map": {
-          "x": 3,
-          "y": -2,
-          "z": -10,
-          "x_label": "wide",
-          "y_label": "neutral",
+          "x": 0,
+          "y": -3,
+          "z": -4,
+          "x_label": "neutral",
+          "y_label": "dark_low",
           "z_label": "deep_back",
           "primary_axis": "z",
           "evidence": {
             "x": {
-              "positive": [
-                "side",
-                "stereo",
-                "wide",
-                "widen",
-                "width"
-              ],
-              "negative": [
-                "center",
-                "focus",
-                "mono",
-                "narrow"
-              ]
+              "positive": [],
+              "negative": []
             },
             "y": {
-              "positive": [
-                "air"
-              ],
+              "positive": [],
               "negative": [
-                "dark",
-                "weight"
+                "tone arm inward reduces hf boost",
+                "noise",
+                "crackle"
               ]
             },
             "z": {
-              "positive": [
-                "aggressive"
-              ],
+              "positive": [],
               "negative": [
-                "back",
-                "depth",
-                "hall",
-                "plate",
-                "reverb",
-                "room",
-                "tail"
+                "vinyl artifacts",
+                "wow",
+                "flutter",
+                "phase distortion",
+                "older playback feel"
               ]
             }
           }
@@ -18926,43 +18817,34 @@
           "text:foundation,low end,punch,sub,weight"
         ],
         "gibson_coordinate_map": {
-          "x": 6,
-          "y": -7,
-          "z": 5,
-          "x_label": "wide",
-          "y_label": "dark_low",
+          "x": 0,
+          "y": 0,
+          "z": 4,
+          "x_label": "neutral",
+          "y_label": "neutral",
           "z_label": "forward",
-          "primary_axis": "y",
+          "primary_axis": "z",
           "evidence": {
             "x": {
-              "positive": [
-                "side",
-                "stereo",
-                "wide",
-                "width"
-              ],
+              "positive": [],
               "negative": [
-                "focus",
-                "mono"
+                "bass track"
               ]
             },
             "y": {
               "positive": [],
               "negative": [
-                "bass",
-                "low end",
-                "weight"
+                "without changing the natural sound"
               ]
             },
             "z": {
               "positive": [
-                "attack",
-                "front",
-                "punch"
+                "foundation of a mix",
+                "steady bass levels",
+                "specified level",
+                "automatic gain adjustment"
               ],
-              "negative": [
-                "back"
-              ]
+              "negative": []
             }
           }
         },

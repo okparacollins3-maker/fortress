@@ -5,7 +5,7 @@
       "research_ready": 50,
       "book_anchor_present": 50,
       "book_anchor_exact": 1,
-      "manual_trusted": 44,
+      "manual_trusted": 50,
       "installed": 50,
       "inventory_controllable": 50,
       "parameter_scan_success": 50,
@@ -15,14 +15,7 @@
       "ear_verified": 1,
       "complete": 1
     },
-    "trust_gap_plugins": [
-      "API-550",
-      "API-560",
-      "Clarity Vx",
-      "MV2",
-      "REQ",
-      "Sibilance"
-    ],
+    "trust_gap_plugins": [],
     "live_gap_plugins": [
       "Abbey Road RS124",
       "Abbey Road Saturator"
@@ -117,8 +110,8 @@
       "ear_verified": false,
       "complete": false,
       "trusted_source_status": "manual_text",
-      "live_progress_status": "complete",
-      "live_progress_failures": 4
+      "live_progress_status": "skip",
+      "live_progress_failures": null
     },
     {
       "plugin": "Abbey Road Saturator",
@@ -137,8 +130,8 @@
       "ear_verified": false,
       "complete": false,
       "trusted_source_status": "manual_text",
-      "live_progress_status": "complete",
-      "live_progress_failures": 4
+      "live_progress_status": "skip",
+      "live_progress_failures": null
     },
     {
       "plugin": "API-2500",
@@ -167,7 +160,7 @@
       "research_ready": true,
       "book_anchor_present": true,
       "book_anchor_exact": false,
-      "manual_trusted": false,
+      "manual_trusted": true,
       "installed": true,
       "inventory_controllable": true,
       "parameter_scan_success": true,
@@ -176,7 +169,7 @@
       "live_sweep_passed_conservative": true,
       "ear_verified": false,
       "complete": false,
-      "trusted_source_status": null,
+      "trusted_source_status": "manual_text_promotion_record",
       "live_progress_status": "complete",
       "live_progress_failures": 0
     },
@@ -187,7 +180,7 @@
       "research_ready": true,
       "book_anchor_present": true,
       "book_anchor_exact": false,
-      "manual_trusted": false,
+      "manual_trusted": true,
       "installed": true,
       "inventory_controllable": true,
       "parameter_scan_success": true,
@@ -196,7 +189,7 @@
       "live_sweep_passed_conservative": true,
       "ear_verified": false,
       "complete": false,
-      "trusted_source_status": null,
+      "trusted_source_status": "manual_text_promotion_record",
       "live_progress_status": "complete",
       "live_progress_failures": 0
     },
@@ -367,7 +360,7 @@
       "research_ready": true,
       "book_anchor_present": true,
       "book_anchor_exact": false,
-      "manual_trusted": false,
+      "manual_trusted": true,
       "installed": true,
       "inventory_controllable": true,
       "parameter_scan_success": true,
@@ -376,7 +369,7 @@
       "live_sweep_passed_conservative": true,
       "ear_verified": false,
       "complete": false,
-      "trusted_source_status": null,
+      "trusted_source_status": "manual_text_promotion_record",
       "live_progress_status": "complete",
       "live_progress_failures": 0
     },
@@ -727,7 +720,7 @@
       "research_ready": true,
       "book_anchor_present": true,
       "book_anchor_exact": false,
-      "manual_trusted": false,
+      "manual_trusted": true,
       "installed": true,
       "inventory_controllable": true,
       "parameter_scan_success": true,
@@ -736,7 +729,7 @@
       "live_sweep_passed_conservative": true,
       "ear_verified": false,
       "complete": false,
-      "trusted_source_status": null,
+      "trusted_source_status": "manual_text_promotion_record",
       "live_progress_status": "complete",
       "live_progress_failures": 0
     },
@@ -827,7 +820,7 @@
       "research_ready": true,
       "book_anchor_present": true,
       "book_anchor_exact": false,
-      "manual_trusted": false,
+      "manual_trusted": true,
       "installed": true,
       "inventory_controllable": true,
       "parameter_scan_success": true,
@@ -836,7 +829,7 @@
       "live_sweep_passed_conservative": true,
       "ear_verified": false,
       "complete": false,
-      "trusted_source_status": null,
+      "trusted_source_status": "manual_text_promotion_record",
       "live_progress_status": "complete",
       "live_progress_failures": 0
     },
@@ -927,7 +920,7 @@
       "research_ready": true,
       "book_anchor_present": true,
       "book_anchor_exact": false,
-      "manual_trusted": false,
+      "manual_trusted": true,
       "installed": true,
       "inventory_controllable": true,
       "parameter_scan_success": true,
@@ -936,7 +929,7 @@
       "live_sweep_passed_conservative": true,
       "ear_verified": false,
       "complete": false,
-      "trusted_source_status": null,
+      "trusted_source_status": "manual_text_promotion_record",
       "live_progress_status": "complete",
       "live_progress_failures": 0
     },
