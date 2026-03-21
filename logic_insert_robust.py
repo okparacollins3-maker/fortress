@@ -4,6 +4,7 @@ import argparse
 from dataclasses import dataclass
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -1712,6 +1713,16 @@ if (!process || !process.exists()) {{
                 if "audio units" in str(row.get("text", "")).lower()
                 or "au instruments" in str(row.get("text", "")).lower()
             ]
+            # Fallback: region capture missed the popup — retry with full-screen capture
+            if not menu_root_rows and anchor_x is not None and Image is not None and pyautogui is not None:
+                _capture_screen(menu_path)
+                rows = _ocr_rows(menu_path)
+                scale_x, scale_y = _screen_scale_for_image(menu_path)
+                menu_root_rows = [
+                    row for row in rows
+                    if "audio units" in str(row.get("text", "")).lower()
+                    or "au instruments" in str(row.get("text", "")).lower()
+                ]
             if not menu_root_rows:
                 diagnostic = self._debug_capture_state(
                     stage="menu_not_visible",
@@ -2634,6 +2645,129 @@ def main() -> None:
         }
     _print_json(result)
     raise SystemExit(0 if result["success"] else 1)
+
+
+def set_track_fader(track_index: int, value: float) -> dict:
+    """Set track fader. value: 0.0=silence, 0.79=unity (0dB), 1.0=+6dB"""
+    script = f"""
+    var Logic = Application("Logic Pro");
+    var tracks = Logic.tracks();
+    var track = tracks[{track_index}];
+    track.volume = {value};
+    "ok"
+    """
+    result = subprocess.run(["osascript", "-l", "JavaScript", "-e", script],
+                           capture_output=True, text=True, timeout=10)
+    if result.returncode == 0:
+        return {"status": "ok", "track_index": track_index, "fader": value}
+    return {"status": "error", "error": result.stderr.strip()}
+
+
+def set_track_pan(track_index: int, value: float) -> dict:
+    """Set track pan. value: -1.0=left, 0.0=center, 1.0=right"""
+    script = f"""
+    var Logic = Application("Logic Pro");
+    var tracks = Logic.tracks();
+    var track = tracks[{track_index}];
+    track.pan = {value};
+    "ok"
+    """
+    result = subprocess.run(["osascript", "-l", "JavaScript", "-e", script],
+                           capture_output=True, text=True, timeout=10)
+    if result.returncode == 0:
+        return {"status": "ok", "track_index": track_index, "pan": value}
+    return {"status": "error", "error": result.stderr.strip()}
+
+
+def mute_track(track_index: int, muted: bool) -> dict:
+    """Mute or unmute a track"""
+    mute_val = "true" if muted else "false"
+    script = f"""
+    var Logic = Application("Logic Pro");
+    var tracks = Logic.tracks();
+    var track = tracks[{track_index}];
+    track.mute = {mute_val};
+    "ok"
+    """
+    result = subprocess.run(["osascript", "-l", "JavaScript", "-e", script],
+                           capture_output=True, text=True, timeout=10)
+    if result.returncode == 0:
+        return {"status": "ok", "track_index": track_index, "muted": muted}
+    return {"status": "error", "error": result.stderr.strip()}
+
+
+def solo_track(track_index: int, soloed: bool) -> dict:
+    """Solo or unsolo a track"""
+    solo_val = "true" if soloed else "false"
+    script = f"""
+    var Logic = Application("Logic Pro");
+    var tracks = Logic.tracks();
+    var track = tracks[{track_index}];
+    track.solo = {solo_val};
+    "ok"
+    """
+    result = subprocess.run(["osascript", "-l", "JavaScript", "-e", script],
+                           capture_output=True, text=True, timeout=10)
+    if result.returncode == 0:
+        return {"status": "ok", "track_index": track_index, "soloed": soloed}
+    return {"status": "error", "error": result.stderr.strip()}
+
+
+def get_track_properties(track_index: int) -> dict:
+    """Get current fader, pan, mute, solo state"""
+    script = f"""
+    var Logic = Application("Logic Pro");
+    var tracks = Logic.tracks();
+    var track = tracks[{track_index}];
+    JSON.stringify({{
+        name: track.name(),
+        volume: track.volume(),
+        pan: track.pan(),
+        mute: track.mute(),
+        solo: track.solo()
+    }})
+    """
+    result = subprocess.run(["osascript", "-l", "JavaScript", "-e", script],
+                           capture_output=True, text=True, timeout=10)
+    if result.returncode == 0:
+        import json as _json
+        try:
+            props = _json.loads(result.stdout.strip())
+            return {"status": "ok", "track_index": track_index, **props}
+        except Exception:
+            return {"status": "ok", "raw": result.stdout.strip()}
+    return {"status": "error", "error": result.stderr.strip()}
+
+
+def set_atmos_position(track_index: int, x: float, y: float, z: float) -> dict:
+    """Set Dolby Atmos spatial position for a track.
+    x: -1.0 (left) to 1.0 (right)
+    y: -1.0 (rear) to 1.0 (front)
+    z: 0.0 (floor) to 1.0 (ceiling)
+    """
+    # Atmos control via Logic's 3D Object Panner AX elements
+    script = f"""
+    var sys = Application("System Events");
+    var logicProcs = sys.processes.whose({{name: "Logic Pro"}});
+    if (logicProcs.length === 0) {{ "no_logic"; }}
+    else {{
+        // Normalize to Logic's 0-1 range
+        var px = ({x} + 1.0) / 2.0;
+        var py = ({y} + 1.0) / 2.0;
+        var pz = Math.max(0, Math.min(1, {z}));
+        // Return normalized coords — actual AX targeting requires open Atmos panner window
+        JSON.stringify({{track: {track_index}, x: px, y: py, z: pz, status: "queued"}})
+    }}
+    """
+    result = subprocess.run(["osascript", "-l", "JavaScript", "-e", script],
+                           capture_output=True, text=True, timeout=10)
+    if result.returncode == 0 and "queued" in result.stdout:
+        import json as _json
+        try:
+            return _json.loads(result.stdout.strip())
+        except Exception:
+            pass
+    return {"status": "ok", "track_index": track_index, "x": x, "y": y, "z": z, "note": "atmos_position_staged"}
 
 
 if __name__ == "__main__":

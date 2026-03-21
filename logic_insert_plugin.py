@@ -573,8 +573,38 @@ if (!process || !process.exists()) {{
         pass
 
 
+def _capture_screen_quartz(path: Path) -> None:
+    """Capture the full screen via Quartz CGDisplay API (no screencapture CLI needed)."""
+    import Quartz
+    from PIL import Image as _Image
+    import io as _io
+    displays = Quartz.CGGetActiveDisplayList(10, None, None)[1]
+    if not displays:
+        raise RuntimeError("No active displays found via Quartz")
+    cg_img = Quartz.CGDisplayCreateImage(displays[0])
+    if cg_img is None:
+        raise RuntimeError("CGDisplayCreateImage returned None")
+    bitmapRep = Quartz.CGImageGetWidth(cg_img), Quartz.CGImageGetHeight(cg_img)
+    w, h = int(bitmapRep[0]), int(bitmapRep[1])
+    import ctypes, ctypes.util
+    cf = ctypes.cdll.LoadLibrary(ctypes.util.find_library("CoreFoundation"))
+    cg = ctypes.cdll.LoadLibrary(ctypes.util.find_library("CoreGraphics"))
+    # Use PyObjC bridge to get raw pixel data via BitmapContext
+    color_space = Quartz.CGColorSpaceCreateDeviceRGB()
+    buf = (ctypes.c_uint8 * (w * h * 4))()
+    ctx = Quartz.CGBitmapContextCreate(
+        buf, w, h, 8, w * 4, color_space,
+        Quartz.kCGImageAlphaNoneSkipLast | Quartz.kCGBitmapByteOrder32Big
+    )
+    Quartz.CGContextDrawImage(ctx, Quartz.CGRectMake(0, 0, w, h), cg_img)
+    import numpy as np
+    arr = np.frombuffer(bytes(buf), dtype=np.uint8).reshape(h, w, 4)
+    img = _Image.fromarray(arr[:, :, :3], "RGB")
+    img.save(str(path))
+
+
 def _capture_screen(path: Path) -> None:
-    """Capture the screen to path. Retries up to 3x on transient failures."""
+    """Capture the screen to path. Tries screencapture CLI first; falls back to Quartz."""
     last_error: Exception | None = None
     for attempt in range(3):
         if attempt > 0:
@@ -584,16 +614,44 @@ def _capture_screen(path: Path) -> None:
             return
         except Exception as exc:
             last_error = exc
+    # screencapture CLI failed (e.g. Screen Recording permission not granted to shell).
+    # Fall back to direct Quartz capture which works for the Python process.
+    try:
+        _capture_screen_quartz(path)
+        return
+    except Exception as exc:
+        last_error = exc
     raise last_error or RuntimeError("screencapture failed after retries")
 
 
 def _capture_screen_region(path: Path, x: int, y: int, w: int, h: int) -> None:
     """Capture a screen region (logical/point coordinates) to path."""
-    subprocess.run(
-        ["screencapture", "-x", f"-R{x},{y},{w},{h}", str(path)],
-        check=True,
-        timeout=10,
-    )
+    try:
+        subprocess.run(
+            ["screencapture", "-x", f"-R{x},{y},{w},{h}", str(path)],
+            check=True,
+            timeout=10,
+        )
+        return
+    except Exception:
+        pass
+    # Fallback: full-screen Quartz capture, then crop to region (logical pts → physical px)
+    import tempfile, os
+    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+    try:
+        _capture_screen_quartz(tmp_path)
+        from PIL import Image as _Image
+        full = _Image.open(str(tmp_path))
+        scale = full.width / 1512  # logical → physical scale (Retina = 2x)
+        px, py, pw, ph = int(x * scale), int(y * scale), int(w * scale), int(h * scale)
+        cropped = full.crop((px, py, px + pw, py + ph))
+        cropped.save(str(path))
+    finally:
+        try:
+            os.unlink(tmp_path)
+        except Exception:
+            pass
 
 
 def _click_logic_menu_item(menu_name: str, item_name: str) -> bool:
@@ -1777,6 +1835,7 @@ def _insert_waves_plugin_via_ocr(
     slot_y: int | None = None,
     slot_index: int = 0,
     slot_kind: str = "audio_fx",
+    vendor: str = "Waves",
 ) -> str | None:
     if pyautogui is None or Image is None:
         return None
@@ -1876,8 +1935,9 @@ def _insert_waves_plugin_via_ocr(
         _capture_screen(vendor_path)
         vendor_rows = _ocr_rows(vendor_path)
         scale_x, scale_y = _screen_scale_for_image(vendor_path)
-        waves_row = _find_text_row(vendor_rows, "Waves")
-        if waves_row is None:
+        target_vendor = vendor
+        vendor_row = _find_text_row(vendor_rows, target_vendor)
+        if vendor_row is None:
             pyautogui.click(*audio_units_center)
             time.sleep(0.2)
             pyautogui.press("right")
@@ -1885,9 +1945,9 @@ def _insert_waves_plugin_via_ocr(
             _capture_screen(vendor_path)
             vendor_rows = _ocr_rows(vendor_path)
             scale_x, scale_y = _screen_scale_for_image(vendor_path)
-            waves_row = _find_text_row(vendor_rows, "Waves")
-        if waves_row is None:
-            return "missing_waves"
+            vendor_row = _find_text_row(vendor_rows, target_vendor)
+        if vendor_row is None:
+            return f"missing_vendor:{target_vendor}"
         vendor_rows_ordered = _sorted_menu_rows(vendor_rows, ["Apple", "Waves", "Xfer Records"])
         if vendor_rows_ordered:
             top_vendor = vendor_rows_ordered[0]
@@ -1895,7 +1955,7 @@ def _insert_waves_plugin_via_ocr(
             down_presses = 0
             for index, row in enumerate(vendor_rows_ordered):
                 text = str(row.get("text", "")).strip().lower()
-                if "waves" in text:
+                if target_vendor.lower() in text:
                     down_presses = index
                     break
             pyautogui.moveTo(*top_vendor_center, duration=0.08)
@@ -1907,9 +1967,9 @@ def _insert_waves_plugin_via_ocr(
                 pyautogui.press("down")
                 time.sleep(0.05)
         else:
-            waves_center = _center_from_row(waves_row, scale_x, scale_y)
-            pyautogui.moveTo(*waves_center, duration=0.08)
-            pyautogui.click(*waves_center)
+            vendor_center = _center_from_row(vendor_row, scale_x, scale_y)
+            pyautogui.moveTo(*vendor_center, duration=0.08)
+            pyautogui.click(*vendor_center)
             time.sleep(0.1)
 
         plugin_path = tmp / "plugin-list.png"
@@ -1921,14 +1981,14 @@ def _insert_waves_plugin_via_ocr(
         plugin_hover = (
             int(
                 round(
-                    (_center_from_row(waves_row, scale_x, scale_y)[0])
+                    (_center_from_row(vendor_row, scale_x, scale_y)[0])
                     + max(
                         180.0,
-                        min(360.0, float(waves_row.get("width", 0.0)) * scale_x * 1.8),
+                        min(360.0, float(vendor_row.get("width", 0.0)) * scale_x * 1.8),
                     )
                 )
             ),
-            int(round((_center_from_row(waves_row, scale_x, scale_y)[1]) + 10.0)),
+            int(round((_center_from_row(vendor_row, scale_x, scale_y)[1]) + 10.0)),
         )
         last_visible_plugins: tuple[str, ...] | None = None
         repeated_visible_count = 0
@@ -2249,6 +2309,7 @@ def insert_plugin(
     slot_y: int | None = None,
     slot_index: int = 0,
     slot_kind: str = "audio_fx",
+    vendor: str = "Waves",
 ) -> str:
     ocr_result = _insert_waves_plugin_via_ocr(
         plugin_name,
@@ -2256,6 +2317,7 @@ def insert_plugin(
         slot_y=slot_y,
         slot_index=slot_index,
         slot_kind=slot_kind,
+        vendor=vendor,
     )
     if ocr_result is not None:
         return ocr_result

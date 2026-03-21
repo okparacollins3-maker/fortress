@@ -9,6 +9,31 @@ from typing import Sequence
 from src.brain.command_center import AutonomousCommandCenter
 
 
+def _load_extended_plugin_pool(root: Path) -> dict:
+    """Load Waves + Apple plugin theory maps and return merged pool info."""
+    waves_path = root / "data" / "waves_explicit_theory_map.json"
+    apple_path = root / "data" / "apple_plugin_theory_map.json"
+
+    waves_plugins: list = []
+    apple_plugins: list = []
+
+    if waves_path.exists():
+        waves_data = json.loads(waves_path.read_text(encoding="utf-8"))
+        waves_plugins = waves_data.get("plugins", [])
+
+    if apple_path.exists():
+        apple_data = json.loads(apple_path.read_text(encoding="utf-8"))
+        apple_plugins = apple_data.get("plugins", [])
+
+    merged = waves_plugins + apple_plugins
+    return {
+        "waves_count": len(waves_plugins),
+        "apple_count": len(apple_plugins),
+        "total_count": len(merged),
+        "plugins": merged,
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Fortress autonomous command center")
     parser.add_argument(
@@ -25,6 +50,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     subparsers.add_parser("status", help="Show current autonomous status and active profile")
     subparsers.add_parser("profiles", help="List available autonomous profiles")
+    subparsers.add_parser("pool", help="Show combined Waves + Apple plugin pool size")
 
     show_profile = subparsers.add_parser("show-profile", help="Show a profile")
     show_profile.add_argument("name", nargs="?", default=None)
@@ -65,6 +91,16 @@ def run(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "status":
         print(json.dumps(center.status(), indent=2))
+        return 0
+
+    if args.command == "pool":
+        pool = _load_extended_plugin_pool(Path(args.root))
+        summary = {
+            "waves_count": pool["waves_count"],
+            "apple_count": pool["apple_count"],
+            "total_count": pool["total_count"],
+        }
+        print(json.dumps(summary, indent=2))
         return 0
 
     if args.command == "profiles":
