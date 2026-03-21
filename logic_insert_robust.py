@@ -98,6 +98,7 @@ class LogicInsertLoader:
         track_index: int = 0,
         *,
         slot_kind: str = "audio_fx",
+        vendor: str = "Waves",
     ) -> dict[str, Any]:
         error: str | None = None
         last_navigation: dict[str, Any] | None = None
@@ -116,6 +117,7 @@ class LogicInsertLoader:
                     menu_click_mode="center" if slot_kind == "instrument" else "text",
                     anchor_x=slot_handle.list_x or slot_handle.press_x,
                     anchor_y=slot_handle.row_y,
+                    vendor=vendor,
                 )
                 last_navigation = nav
                 if not nav["success"]:
@@ -1588,8 +1590,56 @@ if (!process || !process.exists()) {{
         click_target: bool = True,
         anchor_x: int | None = None,
         anchor_y: int | None = None,
+        vendor: str = "Waves",
     ) -> dict[str, Any]:
         display_names = _preferred_plugin_display_names(plugin_name)
+
+        def _menu_root_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            return [
+                row for row in rows
+                if "audio units" in str(row.get("text", "")).lower()
+                or "au instruments" in str(row.get("text", "")).lower()
+            ]
+
+        def _capture_menu_rows(menu_path: Path) -> tuple[list[dict[str, Any]], float, float]:
+            if anchor_x is not None and anchor_y is not None and Image is not None and pyautogui is not None:
+                screen_w, screen_h = pyautogui.size()
+                region_x = 0
+                region_y = max(0, anchor_y - 80)
+                region_w = min(screen_w, anchor_x + 350)
+                region_h = min(screen_h - region_y, 720)
+                _capture_screen_region(menu_path, region_x, region_y, region_w, region_h)
+                img = Image.open(menu_path)
+                img_w, img_h = img.size
+                log_scale_x = region_w / img_w if img_w else 1.0
+                log_scale_y = region_h / img_h if img_h else 1.0
+                rows = _ocr_rows(menu_path)
+                for row in rows:
+                    row["x"] = float(row.get("x", 0)) * log_scale_x + region_x
+                    row["y"] = float(row.get("y", 0)) * log_scale_y + region_y
+                    row["width"] = float(row.get("width", 0)) * log_scale_x
+                    row["height"] = float(row.get("height", 0)) * log_scale_y
+                return rows, 1.0, 1.0
+
+            _capture_screen(menu_path)
+            rows = _ocr_rows(menu_path)
+            scale_x, scale_y = _screen_scale_for_image(menu_path)
+            return rows, scale_x, scale_y
+
+        def _capture_menu_rows_with_wait(menu_path: Path) -> tuple[list[dict[str, Any]], float, float]:
+            rows: list[dict[str, Any]] = []
+            scale_x, scale_y = 1.0, 1.0
+            for _menu_attempt in range(6):
+                rows, scale_x, scale_y = _capture_menu_rows(menu_path)
+                if _menu_root_rows(rows):
+                    return rows, scale_x, scale_y
+                time.sleep(0.5)
+
+            if anchor_x is not None and Image is not None and pyautogui is not None:
+                _capture_screen(menu_path)
+                rows = _ocr_rows(menu_path)
+                scale_x, scale_y = _screen_scale_for_image(menu_path)
+            return rows, scale_x, scale_y
 
         def _looks_like_apple_au_menu(rows: list[dict[str, Any]]) -> bool:
             texts = [str(row.get("text", "")).strip().lower() for row in rows]
@@ -1685,44 +1735,8 @@ if (!process || !process.exists()) {{
             # Popup was opened with cursor pre-positioned inside it (via moveTo before
             # AXPress), so it stays open during OCR. Use region screenshot for speed.
             # Do NOT use JXA — any JXA call dismisses the popup.
-            if anchor_x is not None and anchor_y is not None and Image is not None and pyautogui is not None:
-                screen_w, screen_h = pyautogui.size()
-                region_x = 0
-                region_y = max(0, anchor_y - 80)
-                region_w = min(screen_w, anchor_x + 350)
-                region_h = min(screen_h - region_y, 720)
-                _capture_screen_region(menu_path, region_x, region_y, region_w, region_h)
-                img = Image.open(menu_path)
-                img_w, img_h = img.size
-                log_scale_x = region_w / img_w if img_w else 1.0
-                log_scale_y = region_h / img_h if img_h else 1.0
-                rows = _ocr_rows(menu_path)
-                for row in rows:
-                    row["x"] = float(row.get("x", 0)) * log_scale_x + region_x
-                    row["y"] = float(row.get("y", 0)) * log_scale_y + region_y
-                    row["width"] = float(row.get("width", 0)) * log_scale_x
-                    row["height"] = float(row.get("height", 0)) * log_scale_y
-                scale_x, scale_y = 1.0, 1.0
-            else:
-                _capture_screen(menu_path)
-                rows = _ocr_rows(menu_path)
-                scale_x, scale_y = _screen_scale_for_image(menu_path)
-
-            menu_root_rows = [
-                row for row in rows
-                if "audio units" in str(row.get("text", "")).lower()
-                or "au instruments" in str(row.get("text", "")).lower()
-            ]
-            # Fallback: region capture missed the popup — retry with full-screen capture
-            if not menu_root_rows and anchor_x is not None and Image is not None and pyautogui is not None:
-                _capture_screen(menu_path)
-                rows = _ocr_rows(menu_path)
-                scale_x, scale_y = _screen_scale_for_image(menu_path)
-                menu_root_rows = [
-                    row for row in rows
-                    if "audio units" in str(row.get("text", "")).lower()
-                    or "au instruments" in str(row.get("text", "")).lower()
-                ]
+            rows, scale_x, scale_y = _capture_menu_rows_with_wait(menu_path)
+            menu_root_rows = _menu_root_rows(rows)
             if not menu_root_rows:
                 diagnostic = self._debug_capture_state(
                     stage="menu_not_visible",
@@ -1769,23 +1783,23 @@ if (!process || !process.exists()) {{
                 # the right of "Audio Units" (x + 200+). But LP11 also supports a flat
                 # panel mode where clicking "Audio Units" shows vendors at the SAME x.
                 # Strategy: first try the strict right-side filter; if that fails, search
-                # the full OCR results for any "Waves" row. This covers both layouts.
+                # the full OCR results for the target vendor row. This covers both layouts.
                 _waves_min_x = root_center[0] + 200.0
                 _waves_candidates = [
                     r for r in vendor_rows
                     if float(r.get("x", 0)) > _waves_min_x
                 ]
-                waves_row = _find_text_row(_waves_candidates, "Waves")
+                waves_row = _find_text_row(_waves_candidates, vendor)
                 if waves_row is None:
-                    # Flat-panel fallback: look for Waves anywhere in the current screen
+                    # Flat-panel fallback: look for vendor anywhere in the current screen
                     # (exclude rows that are clearly mixer slot labels below root_center.y)
                     _flat_candidates = [
                         r for r in vendor_rows
                         if float(r.get("x", 0)) > root_center[0] - 50.0
                     ]
-                    waves_row = _find_text_row(_flat_candidates, "Waves")
+                    waves_row = _find_text_row(_flat_candidates, vendor)
                 if waves_row is not None:
-                    print(f"[DBG] found Waves at attempt {_attempt}: {waves_row}")
+                    print(f"[DBG] found {vendor} at attempt {_attempt}: {waves_row}")
                     break
                 # Not visible yet — click "Audio Units" (flat-panel navigation) and retry.
                 pyautogui.moveTo(*root_center, duration=0.05)
@@ -1793,7 +1807,7 @@ if (!process || !process.exists()) {{
                 time.sleep(0.55)
             if waves_row is None and not direct_waves_press:
                 diagnostic = self._debug_capture_state(
-                    stage="missing_waves",
+                    stage=f"missing_vendor:{vendor}",
                     plugin_name=plugin_name,
                     vendor_rows=vendor_rows,
                     source_image=vendor_path,
@@ -1803,7 +1817,7 @@ if (!process || !process.exists()) {{
                         "visible_menu_items": self._visible_menu_item_titles(),
                     },
                 )
-                return {"success": False, "error": "missing_waves", "diagnostic": diagnostic}
+                return {"success": False, "error": f"missing_vendor:{vendor}", "diagnostic": diagnostic}
 
             plugin_rows: list[dict[str, Any]] = []
             min_x = 0.0  # updated to waves_row x + offset once waves_row is found
@@ -2768,6 +2782,43 @@ def set_atmos_position(track_index: int, x: float, y: float, z: float) -> dict:
         except Exception:
             pass
     return {"status": "ok", "track_index": track_index, "x": x, "y": y, "z": z, "note": "atmos_position_staged"}
+
+
+def insert_plugin_on_track(
+    track_index: int,
+    plugin_name: str,
+    *,
+    vendor: str = "Waves",
+    slot: int = 0,
+    slot_kind: str = "audio_fx",
+) -> dict:
+    """
+    High-level wrapper: insert a named plugin on a specific track.
+
+    Args:
+        track_index: 0-based track index in the Logic mixer
+        plugin_name: exact plugin name (e.g. "Channel EQ", "SSL E-Channel")
+        vendor: AU vendor name — "Waves", "Apple", or any other AU vendor (default: "Waves")
+        slot: insert slot index (default: 0)
+        slot_kind: "audio_fx" or "instrument" (default: "audio_fx")
+
+    Returns:
+        dict with "status": "ok" | "error" and relevant detail fields
+    """
+    try:
+        loader = LogicInsertLoader()
+        result = loader.load_plugin(
+            plugin_name,
+            slot=slot,
+            track_index=track_index,
+            slot_kind=slot_kind,
+            vendor=vendor,
+        )
+        if isinstance(result, dict):
+            return result
+        return {"status": "ok", "plugin": plugin_name, "vendor": vendor, "track_index": track_index}
+    except Exception as e:
+        return {"status": "error", "error": str(e), "plugin": plugin_name, "vendor": vendor}
 
 
 if __name__ == "__main__":
