@@ -46,7 +46,21 @@ STAGE_NAMES = [
 
 def load_plugin_list():
     data = json.loads(THEORY_MAP.read_text())
-    return [p["name"] for p in data["plugins"]]
+    # Skip instruments — they use a different slot and need separate handling
+    return [
+        p["name"]
+        for p in data["plugins"]
+        if p.get("menu_category", "") != "AU Instruments"
+    ]
+
+
+def get_plugin_category(plugin_name: str) -> str:
+    """Return the Logic menu category for a plugin, e.g. 'EQ', 'Reverb'."""
+    data = json.loads(THEORY_MAP.read_text())
+    for p in data["plugins"]:
+        if p["name"] == plugin_name:
+            return p.get("menu_category", "")
+    return ""
 
 
 def run_jxa(script: str, timeout: int = 15) -> dict:
@@ -111,7 +125,7 @@ def get_track_count() -> int:
 
 
 def cold_insert(plugin_name: str) -> dict:
-    """Stage 1: insert plugin on track 0 via Apple vendor path"""
+    """Stage 1: insert plugin on track 0 via Logic category menu path"""
     try:
         # Force import from main repo (REPO is already pinned to main repo at module level)
         if str(REPO) not in sys.path:
@@ -122,9 +136,10 @@ def cold_insert(plugin_name: str) -> dict:
             lir = importlib.reload(sys.modules["logic_insert_robust"])
         else:
             import logic_insert_robust as lir
-        # Try with vendor param first, fall back without
+        # Use the Logic menu category as vendor (e.g. "EQ", "Reverb")
+        category = get_plugin_category(plugin_name)
         try:
-            result = lir.insert_plugin_on_track(0, plugin_name, vendor="Logic")
+            result = lir.insert_plugin_on_track(0, plugin_name, vendor=category)
         except TypeError:
             # vendor param not accepted, try without
             result = lir.insert_plugin_on_track(0, plugin_name)
@@ -222,8 +237,9 @@ def remove_reinsert(plugin_name: str) -> dict:
             lir = importlib.reload(sys.modules["logic_insert_robust"])
         else:
             import logic_insert_robust as lir
+        category = get_plugin_category(plugin_name)
         try:
-            result = lir.insert_plugin_on_track(0, plugin_name, vendor="Logic")
+            result = lir.insert_plugin_on_track(0, plugin_name, vendor=category)
         except TypeError:
             result = lir.insert_plugin_on_track(0, plugin_name)
         passed = isinstance(result, dict) and result.get("status") in ("ok", "already_inserted")

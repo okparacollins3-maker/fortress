@@ -111,11 +111,12 @@ class LogicInsertLoader:
                 else:
                     slot_handle = self._find_insert_slot_element_with_wait(track_index, slot)
                 self._open_menu(slot_handle, slot_kind=slot_kind)
-                # Logic built-ins use "Logic" top-level menu; AU plugins use "Audio Units"
-                if vendor == "Logic":
-                    _root_label = "Logic"
-                elif slot_kind == "instrument":
+                # Logic built-ins navigate by category (e.g., "EQ", "Reverb"); AU plugins use "Audio Units"
+                if slot_kind == "instrument":
                     _root_label = "AU Instruments"
+                elif vendor and vendor not in ("Waves", "Audio Units"):
+                    # vendor is a Logic menu category name (e.g. "EQ", "Reverb", "Dynamics")
+                    _root_label = vendor
                 else:
                     _root_label = "Audio Units"
                 nav = self._navigate_to_plugin(
@@ -1602,10 +1603,15 @@ if (!process || !process.exists()) {{
         display_names = _preferred_plugin_display_names(plugin_name)
 
         def _menu_root_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            _rl_lower = root_menu_label.lower().strip()
             return [
                 row for row in rows
                 if "audio units" in str(row.get("text", "")).lower()
                 or "au instruments" in str(row.get("text", "")).lower()
+                or (
+                    _rl_lower not in ("audio units", "au instruments")
+                    and str(row.get("text", "")).strip().lower() == _rl_lower
+                )
             ]
 
         def _capture_menu_rows(menu_path: Path) -> tuple[list[dict[str, Any]], float, float]:
@@ -1777,21 +1783,21 @@ if (!process || !process.exists()) {{
             pyautogui.moveTo(*root_center, duration=0.08)
             time.sleep(0.45)
 
-            # --- Logic built-in plugins path ---
-            # Apple/Logic native plugins live under "Logic" in the insert menu, NOT
-            # under "Audio Units → Apple". When root_menu_label == "Logic" we skip the
-            # vendor subfolder step entirely and search for the plugin name directly
-            # in the submenu that opened after hovering over "Logic".
-            if root_menu_label == "Logic":
-                # waves_row is repurposed as the "submenu anchor" — use root_row directly.
-                # min_x is 0 so the full-width scan covers the Logic submenu on the right.
+            # --- Logic built-in plugins path (category-based navigation) ---
+            # Logic's native plugins live under category submenus (EQ, Reverb, Dynamics, etc.)
+            # NOT under "Audio Units → Apple". When root_menu_label is a category name we
+            # skip the vendor subfolder step and search for the plugin name directly
+            # in the submenu that opens after hovering over the category.
+            if root_menu_label not in ("Audio Units", "AU Instruments"):
+                # waves_row is repurposed as the "category row" — use root_row directly.
+                # min_x is 0 so the full-width scan covers the submenu on the right.
                 waves_row: dict[str, Any] | None = root_row
                 direct_waves_press = False
-                # Capture the Logic submenu that should now be open to the right of "Logic".
+                # Capture the category submenu that should now be open to the right.
                 _capture_screen(vendor_path)
                 vendor_rows: list[dict[str, Any]] = _ocr_rows(vendor_path)
                 scale_x, scale_y = _screen_scale_for_image(vendor_path)
-                print(f"[DBG] Logic path: using root_row as anchor, submenu rows={len(vendor_rows)}")
+                print(f"[DBG] Logic category path ({root_menu_label}): submenu rows={len(vendor_rows)}")
             else:
                 # --- Audio Units path (Waves, Apple AUs, other 3rd-party) ---
                 vendor_rows = []
@@ -2823,7 +2829,8 @@ def insert_plugin_on_track(
     Args:
         track_index: 0-based track index in the Logic mixer
         plugin_name: exact plugin name (e.g. "Channel EQ", "SSL E-Channel")
-        vendor: AU vendor name — "Waves", "Apple", or any other AU vendor (default: "Waves")
+        vendor: AU vendor name, or a Logic menu category (e.g. "EQ", "Reverb", "Dynamics"),
+                or "Logic" (legacy — will auto-resolve to the correct category). Default: "Waves"
         slot: insert slot index (default: 0)
         slot_kind: "audio_fx" or "instrument" (default: "audio_fx")
 
@@ -2831,6 +2838,17 @@ def insert_plugin_on_track(
         dict with "status": "ok" | "error" and relevant detail fields
     """
     try:
+        # Resolve legacy "Logic" vendor → actual Logic menu category from theory map
+        if vendor == "Logic":
+            _theory_map = Path(__file__).parent / "data" / "apple_plugin_theory_map.json"
+            try:
+                _tm = json.loads(_theory_map.read_text())
+                _entry = next((p for p in _tm.get("plugins", []) if p["name"] == plugin_name), None)
+                vendor = _entry.get("menu_category", "") if _entry else ""
+                if not vendor:
+                    return {"status": "error", "error": f"no_menu_category_for:{plugin_name}", "plugin": plugin_name}
+            except Exception as _e:
+                return {"status": "error", "error": f"theory_map_lookup_failed:{_e}", "plugin": plugin_name}
         loader = LogicInsertLoader()
         result = loader.load_plugin(
             plugin_name,
