@@ -1880,7 +1880,7 @@ if (!process || !process.exists()) {{
                 vendor_rows = _ocr_rows(vendor_path)
                 scale_x, scale_y = _screen_scale_for_image(vendor_path)
                 _flat_candidates = [r for r in vendor_rows if float(r.get("x", 0)) > root_center[0] - 50.0]
-                waves_row = _find_text_row(_flat_candidates, "Waves") or waves_row
+                waves_row = _find_text_row(_flat_candidates, vendor) or waves_row
                 time.sleep(0.2)
 
             # Compute the hover point inside the Waves plugin submenu.
