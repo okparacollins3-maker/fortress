@@ -111,9 +111,16 @@ class LogicInsertLoader:
                 else:
                     slot_handle = self._find_insert_slot_element_with_wait(track_index, slot)
                 self._open_menu(slot_handle, slot_kind=slot_kind)
+                # Logic built-ins use "Logic" top-level menu; AU plugins use "Audio Units"
+                if vendor == "Logic":
+                    _root_label = "Logic"
+                elif slot_kind == "instrument":
+                    _root_label = "AU Instruments"
+                else:
+                    _root_label = "Audio Units"
                 nav = self._navigate_to_plugin(
                     plugin_name,
-                    root_menu_label="AU Instruments" if slot_kind == "instrument" else "Audio Units",
+                    root_menu_label=_root_label,
                     menu_click_mode="center" if slot_kind == "instrument" else "text",
                     anchor_x=slot_handle.list_x or slot_handle.press_x,
                     anchor_y=slot_handle.row_y,
@@ -1769,55 +1776,73 @@ if (!process || !process.exists()) {{
             # is safe — does NOT dismiss the popup.
             pyautogui.moveTo(*root_center, duration=0.08)
             time.sleep(0.45)
-            vendor_rows: list[dict[str, Any]] = []
-            waves_row: dict[str, Any] | None = None
-            direct_waves_press = False
-            for _attempt in range(3):
-                # Capture full screen — screencapture -x is safe, doesn't dismiss popup.
-                # "Waves" will appear either in the same panel (flat nav) or in a
-                # submenu to the right (hierarchical nav).
+
+            # --- Logic built-in plugins path ---
+            # Apple/Logic native plugins live under "Logic" in the insert menu, NOT
+            # under "Audio Units → Apple". When root_menu_label == "Logic" we skip the
+            # vendor subfolder step entirely and search for the plugin name directly
+            # in the submenu that opened after hovering over "Logic".
+            if root_menu_label == "Logic":
+                # waves_row is repurposed as the "submenu anchor" — use root_row directly.
+                # min_x is 0 so the full-width scan covers the Logic submenu on the right.
+                waves_row: dict[str, Any] | None = root_row
+                direct_waves_press = False
+                # Capture the Logic submenu that should now be open to the right of "Logic".
                 _capture_screen(vendor_path)
-                vendor_rows = _ocr_rows(vendor_path)
+                vendor_rows: list[dict[str, Any]] = _ocr_rows(vendor_path)
                 scale_x, scale_y = _screen_scale_for_image(vendor_path)
-                # In Logic Pro 11 the vendor list appears in a hierarchical submenu to
-                # the right of "Audio Units" (x + 200+). But LP11 also supports a flat
-                # panel mode where clicking "Audio Units" shows vendors at the SAME x.
-                # Strategy: first try the strict right-side filter; if that fails, search
-                # the full OCR results for the target vendor row. This covers both layouts.
-                _waves_min_x = root_center[0] + 200.0
-                _waves_candidates = [
-                    r for r in vendor_rows
-                    if float(r.get("x", 0)) > _waves_min_x
-                ]
-                waves_row = _find_text_row(_waves_candidates, vendor)
-                if waves_row is None:
-                    # Flat-panel fallback: look for vendor anywhere in the current screen
-                    # (exclude rows that are clearly mixer slot labels below root_center.y)
-                    _flat_candidates = [
+                print(f"[DBG] Logic path: using root_row as anchor, submenu rows={len(vendor_rows)}")
+            else:
+                # --- Audio Units path (Waves, Apple AUs, other 3rd-party) ---
+                vendor_rows = []
+                waves_row = None
+                direct_waves_press = False
+                for _attempt in range(3):
+                    # Capture full screen — screencapture -x is safe, doesn't dismiss popup.
+                    # Vendor will appear either in the same panel (flat nav) or in a
+                    # submenu to the right (hierarchical nav).
+                    _capture_screen(vendor_path)
+                    vendor_rows = _ocr_rows(vendor_path)
+                    scale_x, scale_y = _screen_scale_for_image(vendor_path)
+                    # In Logic Pro 11 the vendor list appears in a hierarchical submenu to
+                    # the right of "Audio Units" (x + 200+). But LP11 also supports a flat
+                    # panel mode where clicking "Audio Units" shows vendors at the SAME x.
+                    # Strategy: first try the strict right-side filter; if that fails, search
+                    # the full OCR results for the target vendor row. This covers both layouts.
+                    _waves_min_x = root_center[0] + 200.0
+                    _waves_candidates = [
                         r for r in vendor_rows
-                        if float(r.get("x", 0)) > root_center[0] - 50.0
+                        if float(r.get("x", 0)) > _waves_min_x
                     ]
-                    waves_row = _find_text_row(_flat_candidates, vendor)
-                if waves_row is not None:
-                    print(f"[DBG] found {vendor} at attempt {_attempt}: {waves_row}")
-                    break
-                # Not visible yet — click "Audio Units" (flat-panel navigation) and retry.
-                pyautogui.moveTo(*root_center, duration=0.05)
-                pyautogui.click(*root_center)
-                time.sleep(0.55)
-            if waves_row is None and not direct_waves_press:
-                diagnostic = self._debug_capture_state(
-                    stage=f"missing_vendor:{vendor}",
-                    plugin_name=plugin_name,
-                    vendor_rows=vendor_rows,
-                    source_image=vendor_path,
-                    extra={
-                        "root_menu_label": root_menu_label,
-                        "display_names": display_names,
-                        "visible_menu_items": self._visible_menu_item_titles(),
-                    },
-                )
-                return {"success": False, "error": f"missing_vendor:{vendor}", "diagnostic": diagnostic}
+                    waves_row = _find_text_row(_waves_candidates, vendor)
+                    if waves_row is None:
+                        # Flat-panel fallback: look for vendor anywhere in the current screen
+                        # (exclude rows that are clearly mixer slot labels below root_center.y)
+                        _flat_candidates = [
+                            r for r in vendor_rows
+                            if float(r.get("x", 0)) > root_center[0] - 50.0
+                        ]
+                        waves_row = _find_text_row(_flat_candidates, vendor)
+                    if waves_row is not None:
+                        print(f"[DBG] found {vendor} at attempt {_attempt}: {waves_row}")
+                        break
+                    # Not visible yet — click "Audio Units" (flat-panel navigation) and retry.
+                    pyautogui.moveTo(*root_center, duration=0.05)
+                    pyautogui.click(*root_center)
+                    time.sleep(0.55)
+                if waves_row is None and not direct_waves_press:
+                    diagnostic = self._debug_capture_state(
+                        stage=f"missing_vendor:{vendor}",
+                        plugin_name=plugin_name,
+                        vendor_rows=vendor_rows,
+                        source_image=vendor_path,
+                        extra={
+                            "root_menu_label": root_menu_label,
+                            "display_names": display_names,
+                            "visible_menu_items": self._visible_menu_item_titles(),
+                        },
+                    )
+                    return {"success": False, "error": f"missing_vendor:{vendor}", "diagnostic": diagnostic}
 
             plugin_rows: list[dict[str, Any]] = []
             min_x = 0.0  # updated to waves_row x + offset once waves_row is found

@@ -18,7 +18,12 @@ import time
 from pathlib import Path
 from datetime import datetime
 
-REPO = Path(__file__).parent.parent
+# Always use the MAIN repo, not a worktree — worktrees have stale copies of logic_insert_robust.py
+_MAIN_REPO = Path("/Users/dxxb/trap-machine/fortress")
+REPO = _MAIN_REPO if _MAIN_REPO.exists() else Path(__file__).parent.parent
+# Ensure we import from the main repo, not a worktree copy
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
 DATA_DIR = REPO / "data"
 RESULTS_FILE = DATA_DIR / "apple_certification_results.jsonl"
 CERTIFIED_FILE = DATA_DIR / "apple_plugin_dna_certified.json"
@@ -108,11 +113,18 @@ def get_track_count() -> int:
 def cold_insert(plugin_name: str) -> dict:
     """Stage 1: insert plugin on track 0 via Apple vendor path"""
     try:
-        sys.path.insert(0, str(REPO))
-        import logic_insert_robust as lir
+        # Force import from main repo (REPO is already pinned to main repo at module level)
+        if str(REPO) not in sys.path:
+            sys.path.insert(0, str(REPO))
+        # Reload to ensure we get the main repo version, not a cached worktree version
+        import importlib
+        if "logic_insert_robust" in sys.modules:
+            lir = importlib.reload(sys.modules["logic_insert_robust"])
+        else:
+            import logic_insert_robust as lir
         # Try with vendor param first, fall back without
         try:
-            result = lir.insert_plugin_on_track(0, plugin_name, vendor="Apple")
+            result = lir.insert_plugin_on_track(0, plugin_name, vendor="Logic")
         except TypeError:
             # vendor param not accepted, try without
             result = lir.insert_plugin_on_track(0, plugin_name)
@@ -203,10 +215,15 @@ def reopen_stress(plugin_name: str) -> dict:
 def remove_reinsert(plugin_name: str) -> dict:
     """Stage 8: re-insert plugin (proves idempotent insert)"""
     try:
-        sys.path.insert(0, str(REPO))
-        import logic_insert_robust as lir
+        if str(REPO) not in sys.path:
+            sys.path.insert(0, str(REPO))
+        import importlib
+        if "logic_insert_robust" in sys.modules:
+            lir = importlib.reload(sys.modules["logic_insert_robust"])
+        else:
+            import logic_insert_robust as lir
         try:
-            result = lir.insert_plugin_on_track(0, plugin_name, vendor="Apple")
+            result = lir.insert_plugin_on_track(0, plugin_name, vendor="Logic")
         except TypeError:
             result = lir.insert_plugin_on_track(0, plugin_name)
         passed = isinstance(result, dict) and result.get("status") in ("ok", "already_inserted")
