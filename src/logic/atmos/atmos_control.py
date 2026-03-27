@@ -18,6 +18,7 @@ AU backend note:
 
 import subprocess
 import json
+import os
 import time
 from dataclasses import dataclass, field
 from enum import Enum, auto
@@ -483,6 +484,27 @@ def _path_to_navigation(ax_path: str) -> str:
     return nav
 
 
+def _expand_jxa_template(template: str, **kwargs) -> str:
+    """
+    Expand a JXA template string that uses {{}} as literal JS braces and
+    {key} as Python placeholders (replaced via str.replace, not str.format).
+
+    str.format() can't be used on these templates because the JS object
+    literals use '{' and '}' which must be escaped as '{{' and '}}' to avoid
+    format() interpreting them as format fields.  After all placeholder
+    substitutions are done we unescape '{{' → '{' and '}}' → '}'.
+    """
+    result = template
+    for key, value in kwargs.items():
+        if isinstance(value, float):
+            result = result.replace("{" + key + "}", f"{value:.6f}")
+        else:
+            result = result.replace("{" + key + "}", str(value))
+    # Unescape Python format-string escapes → valid JavaScript
+    result = result.replace("{{", "{").replace("}}", "}")
+    return result
+
+
 def _run_jxa(script: str) -> dict:
     result = subprocess.run(
         ["osascript", "-l", "JavaScript", "-e", script],
@@ -526,6 +548,20 @@ def set_param(
     """
     if param_key not in PARAM_SPECS:
         return {"error": f"Unknown param '{param_key}'. Valid: {list(PARAM_SPECS.keys())}"}
+
+    # ── Fake/test mode — skip all live calls ─────────────────────────────────
+    fortress_mode = os.environ.get("FORTRESS_MODE", "live").strip().lower()
+    if fortress_mode in {"fake", "test"}:
+        spec_for_fake = PARAM_SPECS[param_key]
+        raw_fake = (spec_for_fake.min_val + value * (spec_for_fake.max_val - spec_for_fake.min_val)
+                    if normalized else value)
+        return {
+            "ok":         True,
+            "simulated":  True,
+            "param_key":  param_key,
+            "raw_value":  raw_fake,
+            "track":      track_name,
+        }
 
     spec = PARAM_SPECS[param_key]
     raw_value = _denormalize(value, spec) if normalized else value
@@ -584,7 +620,7 @@ def set_position_3d(x: float, y: float, z: float,
     nx = max(0.0, min(1.0, nx))
     ny = max(0.0, min(1.0, ny))
 
-    xy_script = JXA_PANNER_CLICK.replace("{nx}", f"{nx:.6f}").replace("{ny}", f"{ny:.6f}")
+    xy_script = _expand_jxa_template(JXA_PANNER_CLICK, nx=nx, ny=ny)
     xy_result = _run_jxa(xy_script)
 
     z_result = set_param("z_position", z, track_name, normalized)
@@ -700,14 +736,14 @@ def _set_au_param(spec: ParamSpec, raw_value: float,
         # Azimuth [-180, 180] → nx = (azimuth + 180) / 360
         nx = (raw_value - spec.min_val) / (spec.max_val - spec.min_val)  # 0–1
         ny = 0.5  # keep Y at centre; Y-only calls use param_id=2
-        script = JXA_PANNER_CLICK.replace("{nx}", f"{nx:.6f}").replace("{ny}", f"{ny:.6f}")
+        script = _expand_jxa_template(JXA_PANNER_CLICK, nx=nx, ny=ny)
         return _run_jxa(script)
     elif param_id == 2:
         # Elevation [-90, 90] → ny = 1 - (elevation + 90) / 180
         # Canvas: up = small py → inverted
         nx = 0.5  # keep X at centre; X-only calls use param_id=1
         ny = 1.0 - (raw_value - spec.min_val) / (spec.max_val - spec.min_val)
-        script = JXA_PANNER_CLICK.replace("{nx}", f"{nx:.6f}").replace("{ny}", f"{ny:.6f}")
+        script = _expand_jxa_template(JXA_PANNER_CLICK, nx=nx, ny=ny)
         return _run_jxa(script)
     else:
         # Distance / other — delegate to JXA lane injection (automation write)
@@ -784,9 +820,6 @@ def _set_ax_param(spec: ParamSpec, raw_value: float) -> dict:
             ax_navigation=nav
         )
     elif spec.ax_type == "popup":
-        # For popup buttons: click to open, then select by index or value
-        # Logic's renderer popups cycle through options on each click.
-        # Use set-value approach first; fall back to click if it fails.
         script = JXA_AX_SET_VALUE.format(
             process_names=names_json,
             ax_navigation=nav,
@@ -799,7 +832,39 @@ def _set_ax_param(spec: ParamSpec, raw_value: float) -> dict:
             value=raw_value
         )
 
-    return _run_jxa(script)
+    result = _run_jxa(script)
+
+    # ── Auto-retry with dynamic description search if hard-coded path fails ──
+    # AX paths are captured at a point in time; Logic's UI layout can shift
+    # (different window order, plugin panels open/closed). When the path fails,
+    # fall back to searching by the element's known description keyword.
+    if not result.get("ok") and not result.get("success"):
+        err = str(result.get("error", ""))
+        if "undefined" in err or "Invalid index" in err or "Error" in err:
+            param_key = next((k for k, s in PARAM_SPECS.items() if s is spec), None)
+            search_kw = (
+                AX_SEARCH_QUERIES.get(param_key or "")
+                or spec.name.lower().split()[0]
+            )
+            ax_role = {
+                "button":   "AXButton",
+                "checkbox": "AXCheckBox",
+                "popup":    "AXPopUpButton",
+                "slider":   "AXSlider",
+            }.get(spec.ax_type or "", "")
+            fallback_script = JXA_AX_FIND_AND_CLICK.format(
+                search_query=search_kw,
+                ax_role=ax_role,
+            )
+            fallback_result = _run_jxa(fallback_script)
+            if fallback_result.get("ok") or fallback_result.get("success"):
+                fallback_result["note"] = f"used dynamic search fallback (hard path failed: {err[:60]})"
+                return fallback_result
+            # Return original error with fallback note
+            result["fallback_error"] = fallback_result.get("error", "fallback also failed")
+            result["fallback_tried"] = search_kw
+
+    return result
 
 
 def _get_ax_param(spec: ParamSpec) -> dict:
