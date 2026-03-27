@@ -17,13 +17,71 @@ from autonomy import run as run_autonomy_cli
 from lessons import run as run_lessons_cli
 from side_brain import run as run_side_brain_cli
 
+# ── Dolby Atmos spatial audio control ─────────────────────────────────────────
+try:
+    from src.logic.atmos.atmos_nlp_vocab import parse_atmos_command
+    from src.logic.atmos.atmos_control import set_param, set_position_3d, configure_renderer
+    _ATMOS_AVAILABLE = True
+except ImportError:
+    _ATMOS_AVAILABLE = False
+
+_ATMOS_DEFAULT_TRACK = os.environ.get("FORTRESS_ATMOS_TRACK", "FRTRS_ATMOS_OBJ")
+
+
+def handle_atmos_command(text: str) -> dict:
+    """
+    Parse and execute a Dolby Atmos NLP command.
+    Called automatically when intent_classifier returns 'spatial_audio'.
+    Returns a result dict with matched/param/value/status keys.
+    """
+    if not _ATMOS_AVAILABLE:
+        return {"matched": False, "error": "Atmos module not available"}
+
+    parsed = parse_atmos_command(text)
+    if not parsed:
+        return {"matched": False}
+
+    if parsed.get("needs_value"):
+        return {
+            "matched": True,
+            "param_key": parsed["param_key"],
+            "needs_value": True,
+            "clarification": f"What value for {parsed['param_key'].replace('_', ' ')}?",
+        }
+
+    # Resolve track: use NLP track hint or default
+    track = _ATMOS_DEFAULT_TRACK
+    if parsed.get("track_hint"):
+        hint = parsed["track_hint"].strip().upper().replace(" ", "_")
+        track = f"FRTRS_{hint}"
+
+    result = set_param(
+        param_key=parsed["param_key"],
+        value=parsed["value"],
+        track_name=track,
+        normalized=True,
+    )
+    return {
+        "matched": True,
+        "param_key": parsed["param_key"],
+        "value": parsed["value"],
+        "track": track,
+        "result": result,
+    }
+# ── end Atmos integration ──────────────────────────────────────────────────────
+
+
 HELP_TEXT = (
     "Try: 'add 808', 'play', 'stop', 'set tempo to 140 bpm', "
     "'select track 2', 'rename track 2 to bassline', "
     "'create midi pattern kick on track 2 at 140 bpm for 2 bars', "
     "'set plugin channel_eq parameter high_cut_hz to 7000 on track 2', "
     "'press plugin h-delay control tap on track 1', "
-    "'run macro emergency_stop', 'quit'"
+    "'run macro emergency_stop', 'quit', "
+    # Atmos commands
+    "'move the vocal hard left', 'push drums to the ceiling', "
+    "'enable binaural', 'set spread to 80 percent', "
+    "'set loudness target to -18', 'head tracking on'"
 )
 
 MAIN_HELP_TEXT = """FORTRESS
@@ -84,6 +142,32 @@ def run_interactive() -> int:
             continue
 
         command = parse_command(text)
+
+        # ── Dolby Atmos spatial audio — handled by dedicated layer ────────────
+        if command["intent"] == "spatial_audio":
+            show_step(f"[ATMOS] intent=spatial_audio  text={text!r}")
+            atmos_result = handle_atmos_command(text)
+
+            if not atmos_result.get("matched"):
+                show_error("Couldn't parse that Atmos command. Try: 'move X left', 'set spread to 80%', 'enable binaural'")
+            elif atmos_result.get("needs_value"):
+                show_tip(atmos_result["clarification"])
+            else:
+                param  = atmos_result["param_key"].replace("_", " ")
+                val    = atmos_result["value"]
+                track  = atmos_result.get("track", "")
+                status = atmos_result.get("result", {})
+                ok     = status.get("ok", False) if isinstance(status, dict) else False
+                if ok:
+                    show_success(f"[ATMOS] {param} → {val:.3f}  (track: {track})")
+                else:
+                    err = status.get("error", "unknown error") if isinstance(status, dict) else str(status)
+                    show_error(f"[ATMOS] {param} set attempted but: {err}")
+                    show_tip("Is Logic Pro open with an Atmos project loaded?")
+            print()
+            continue
+        # ── end Atmos handler ─────────────────────────────────────────────────
+
         if command["intent"] == "unknown":
             show_error("I don't understand that command.")
             show_tip("Try 'help' to see supported commands.")

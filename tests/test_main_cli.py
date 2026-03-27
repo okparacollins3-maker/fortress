@@ -218,3 +218,87 @@ def test_main_autonomy_execute(monkeypatch, capsys) -> None:
     assert exit_code == 0
     assert '"execution"' in captured.out
     assert '"plugin": "Abbey Road RS124"' in captured.out
+
+
+# ── Atmos integration tests ───────────────────────────────────────────────────
+
+def test_main_atmos_module_available() -> None:
+    """Atmos module must be importable from main."""
+    assert main._ATMOS_AVAILABLE is True
+
+
+def test_handle_atmos_command_returns_matched_for_valid_command() -> None:
+    result = main.handle_atmos_command("move the vocal hard left")
+    assert result["matched"] is True
+    assert result["param_key"] == "x_position"
+    assert result["value"] == 0.0
+    assert result["track"] == main._ATMOS_DEFAULT_TRACK
+
+
+def test_handle_atmos_command_uses_default_track_when_no_hint() -> None:
+    result = main.handle_atmos_command("enable binaural")
+    assert result["matched"] is True
+    assert result["param_key"] == "binaural_mode"
+    assert result["value"] == 1.0
+    assert result["track"] == main._ATMOS_DEFAULT_TRACK
+
+
+def test_handle_atmos_command_unmatched_returns_not_matched() -> None:
+    result = main.handle_atmos_command("add 808 kick")
+    assert result["matched"] is False
+
+
+def test_main_atmos_command_routed_correctly(monkeypatch, capsys) -> None:
+    """Typing an Atmos command in interactive mode calls handle_atmos_command."""
+    captured_calls = []
+
+    def _mock_handle(text):
+        captured_calls.append(text)
+        return {"matched": True, "param_key": "x_position", "value": 0.0,
+                "track": "FRTRS_ATMOS_OBJ", "result": {"ok": True}}
+
+    monkeypatch.setattr(main, "handle_atmos_command", _mock_handle)
+
+    inputs = iter(["move the vocal hard left", "quit"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+
+    exit_code = main.main([])
+    out = capsys.readouterr().out
+
+    assert exit_code == 0
+    assert len(captured_calls) == 1
+    assert captured_calls[0] == "move the vocal hard left"
+    assert "[ATMOS]" in out
+
+
+def test_main_atmos_ok_shows_success(monkeypatch, capsys) -> None:
+    """Successful Atmos command shows success output."""
+    monkeypatch.setattr(main, "handle_atmos_command", lambda t: {
+        "matched": True, "param_key": "binaural_mode", "value": 1.0,
+        "track": "FRTRS_ATMOS_OBJ", "result": {"ok": True}
+    })
+    inputs = iter(["enable binaural", "quit"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+
+    main.main([])
+    out = capsys.readouterr().out
+    assert "binaural" in out.lower()
+
+
+def test_main_atmos_needs_value_shows_clarification(monkeypatch, capsys) -> None:
+    """When Atmos returns needs_value, we show the clarification prompt."""
+    monkeypatch.setattr(main, "handle_atmos_command", lambda t: {
+        "matched": True, "param_key": "spread", "needs_value": True,
+        "clarification": "What value for spread?"
+    })
+    inputs = iter(["set spread", "quit"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+
+    main.main([])
+    out = capsys.readouterr().out
+    assert "spread" in out.lower()
+
+
+def test_main_atmos_help_text_includes_spatial_commands() -> None:
+    """Help text must mention at least one Atmos example command."""
+    assert any(kw in main.HELP_TEXT.lower() for kw in ("binaural", "spread", "ceiling", "atmos"))
