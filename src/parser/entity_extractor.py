@@ -96,4 +96,16 @@ def extract_entities(intent: Intent, match: Match[str] | None) -> dict[str, obje
     if intent == Intent.RUN_MACRO:
         return {"macro_name": _clean(match.group(1)).strip("\"'")}
 
+    if intent == Intent.SPATIAL_AUDIO:
+        # For SPATIAL_AUDIO we keep the full raw text — the Atmos NLP vocab
+        # parser does the detailed entity extraction via parse_atmos_command().
+        try:
+            track_hint = _clean(match.group(1)) if match.lastindex and match.lastindex >= 1 else None
+        except IndexError:
+            track_hint = None
+        return {
+            "raw_text":   match.string if hasattr(match, "string") else "",
+            "track_hint": track_hint,
+        }
+
     return {}

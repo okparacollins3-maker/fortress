@@ -1,0 +1,136 @@
+{
+  "discovered": "2026-03-27",
+  "process": "Logic Pro X",
+  "bundle_id": "com.apple.logic10",
+  "note": "All AX navigation must use uiElements() not AXChildren() — Logic Pro blocks AXChildren()",
+  "windows": {
+    "window[0]": {
+      "title": "Master",
+      "subrole": "AXDialog",
+      "description": "Dolby Atmos renderer window (opened via Atmos button on Master channel strip)"
+    },
+    "window[1]": {
+      "title": "Untitled 40 - Tracks",
+      "description": "Main Logic Pro tracks window"
+    }
+  },
+  "elements": {
+    "bypass": {
+      "path": "window[0] > child[5]",
+      "role": "AXButton",
+      "desc": "bypass",
+      "screen_pos": "482,143",
+      "screen_size": "41,41",
+      "note": "Power/bypass button in Atmos renderer — top left"
+    },
+    "binaural_mode": {
+      "path": "window[0] > child[6] > child[0]",
+      "role": "AXCheckBox",
+      "desc": "toggle button",
+      "value_off": "0",
+      "value_on": "1",
+      "screen_pos": "1419,230",
+      "screen_size": "25,17",
+      "note": "Binaural/head-tracking toggle in Atmos renderer — top right area"
+    },
+    "monitor_format": {
+      "path": "window[0] > child[6] > child[1]",
+      "role": "AXButton",
+      "desc": "button",
+      "current_value": "Apple Renderer (Standard Spatial Audio Profile)",
+      "screen_pos": "923,241",
+      "screen_size": "126,35",
+      "note": "Monitoring Format popup button — shows current renderer"
+    },
+    "view_angle": {
+      "path": "window[0] > child[6] > child[2] > child[0]",
+      "role": "AXStaticText",
+      "value": "1 of 6",
+      "note": "Angle view button"
+    },
+    "view_left": {
+      "path": "window[0] > child[6] > child[2] > child[1]",
+      "role": "AXStaticText",
+      "value": "2 of 6"
+    },
+    "view_top": {
+      "path": "window[0] > child[6] > child[2] > child[2]",
+      "role": "AXStaticText",
+      "value": "3 of 6"
+    },
+    "view_right": {
+      "path": "window[0] > child[6] > child[2] > child[3]",
+      "role": "AXStaticText",
+      "value": "4 of 6"
+    },
+    "view_back": {
+      "path": "window[0] > child[6] > child[2] > child[4]",
+      "role": "AXStaticText",
+      "value": "5 of 6"
+    },
+    "view_custom": {
+      "path": "window[0] > child[6] > child[2] > child[5]",
+      "role": "AXStaticText",
+      "value": "6 of 6"
+    },
+    "track_panner_area": {
+      "path": "window[1] > child[6] > child[0] > child[3] > child[0] > child[0] > child[8]",
+      "role": "AXLayoutArea",
+      "desc": "pan",
+      "note": "Pan area on Brit and Clean channel strip"
+    },
+    "planar_panner_indicator": {
+      "path": "window[1] > child[6] > child[0] > child[3] > child[0] > child[0] > child[8] > child[0]",
+      "role": "AXLayoutItem",
+      "desc": "planar panner value indicator",
+      "screen_pos": "426,621",
+      "screen_size": "5,5",
+      "note": "The 3D panner position dot — tiny 5x5 pixel indicator showing current XYZ position"
+    },
+    "track_surround_button": {
+      "path": "window[1] > child[6] > child[0] > child[3] > child[0] > child[0] > child[11]",
+      "role": "AXButton",
+      "desc": "Surround",
+      "screen_pos": "395,549",
+      "screen_size": "69,18",
+      "note": "Panner output selector on channel strip (opens panner type dropdown)"
+    },
+    "track_header_panner": {
+      "path": "window[1] > child[8] > child[1] > child[0] > child[1] > child[0] > child[0] > child[0] > child[5]",
+      "role": "AXButton",
+      "desc": "Surround",
+      "value": "63",
+      "screen_pos": "898,224",
+      "screen_size": "25,25",
+      "note": "Panner button in track header (timeline). Value is panning position. Click to open 3D panner popup."
+    },
+    "atmos_master_plugin": {
+      "path": "window[1] > child[6] > child[0] > child[3] > child[0] > child[1] > child[16]",
+      "role": "AXGroup",
+      "desc": "Atmos",
+      "screen_pos": "513,404",
+      "screen_size": "69,16",
+      "note": "Atmos plugin slot on Master channel strip"
+    },
+    "atmos_master_bypass": {
+      "path": "window[1] > child[6] > child[0] > child[3] > child[0] > child[1] > child[16] > child[0]",
+      "role": "AXCheckBox",
+      "desc": "bypass",
+      "screen_pos": "513,404",
+      "note": "Atmos plugin bypass on Master"
+    }
+  },
+  "fortress_paths": {
+    "binaural_mode": "window[0] > child[6] > child[0]",
+    "monitor_format": "window[0] > child[6] > child[1]"
+  },
+  "important_notes": [
+    "Logic Pro X requires uiElements() not AXChildren() for AX traversal",
+    "Paths are relative to the Logic Pro X process windows array",
+    "window[0] = Master (Atmos renderer), window[1] = Tracks window",
+    "Window order may change — use window title to identify",
+    "The 3D Object Panner is Apple's AUSoundFieldPanner (aupn ambi appl)",
+    "AU params only accessible inside Logic's audio engine, not standalone",
+    "AU param IDs need live enumeration: au_enum.py --jxa with Atmos project open"
+  ]
+}

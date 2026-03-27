@@ -20,6 +20,7 @@ class Intent(Enum):
     SET_PLUGIN_PARAMETER = "set_plugin_parameter"
     TRIGGER_PLUGIN_CONTROL = "trigger_plugin_control"
     RUN_MACRO = "run_macro"
+    SPATIAL_AUDIO = "spatial_audio"  # Dolby Atmos 3D panner + renderer control
     UNKNOWN = "unknown"
 
 
@@ -85,6 +86,51 @@ PATTERNS = {
     ],
     Intent.RUN_MACRO: [
         r"\b(?:run|execute)\s+macro\s+(.+)\b",
+    ],
+    Intent.SPATIAL_AUDIO: [
+        # Position / movement
+        r"\b(?:move|push|pull|place|put|pan|send|shift)\s+(?:the\s+)?(.+?)\s+"
+        r"(?:to\s+)?(?:the\s+)?(?:left|right|up|up\s*high|overhead|above|front|back|"
+        r"center|centre|wide|far|close|near)\b",
+        r"\b(?:move|push|place)\s+(?:the\s+)?(.+?)\s+(?:slightly|way|hard|all\s+the\s+way)?\s*"
+        r"(?:left|right|up|down|forward|back)\b",
+        r"\b(?:position|locate)\s+(?:the\s+)?(.+?)\s+at\b",
+        # 3D co-ordinates
+        r"\b(?:set|adjust)\s+(?:the\s+)?(.+?)\s+(?:x|y|z)[-_\s]?(?:position|pos|axis)\b",
+        r"\b(?:x|y|z)[-_\s]?(?:position|axis)\s+(?:to\s+)?(-?\d+(?:\.\d+)?)\b",
+        # Spread / size
+        r"\bspread\s+(?:the\s+)?(.+?)\s+(?:out|wide|wider)\b",
+        r"\b(?:set|make)\s+(?:the\s+)?(.+?)\s+(?:spread|size|width)\b",
+        # Renderer / binaural
+        r"\b(?:enable|disable|turn\s+on|turn\s+off)\s+binaural\b",
+        r"\bbinaural\s+(?:mode|render|monitoring)\b",
+        r"\b(?:set|change)\s+(?:monitor\s+)?(?:format|renderer)\b",
+        r"\b(?:set|change)\s+(?:the\s+)?(?:loudness|lufs)\s+(?:target|level)\b",
+        # LFE
+        r"\b(?:enable|disable|add|remove|turn\s+on|turn\s+off)\s+(?:the\s+)?lfe\b",
+        r"\blfe\s+(?:on|off|enable|disable)\b",
+        r"\b(?:sub|bass)\s+(?:enable|channel)\b",
+        # Head tracking
+        r"\bhead\s+track(?:ing)?\s+(?:on|off|enable|disable)\b",
+        r"\b(?:enable|disable|turn\s+on|turn\s+off)\s+head\s+track(?:ing)?\b",
+        # Spread / size — bare "set spread to X"
+        r"\b(?:set|adjust)\s+(?:the\s+)?spread\b",
+        r"\b(?:set|adjust)\s+(?:the\s+)?size\b",
+        # Push/move with directional words not caught above
+        r"\b(?:push|pull|move|send|place|put)\s+(?:the\s+)?(.+?)\s+"
+        r"(?:to\s+)?(?:the\s+)?(?:ceiling|floor|behind|ahead|above|below|overhead)\b",
+        # Numeric co-ordinate commands: "set x to 45", "set x position to -30"
+        r"\b(?:set|move)\s+(?:the\s+)?(?:x|y|z)(?:\s*[-_]?\s*(?:position|pos|axis))?\s+"
+        r"(?:to\s+)?(?:-?\d+(?:\.\d+)?)\b",
+        # Loudness with value: "set loudness to -18" / "set loudness to minus 18"
+        r"\b(?:set|change)\s+(?:the\s+)?(?:loudness|lufs|target)\s+(?:to\s+)?(?:minus\s+|negative\s+)?-?\d+\b",
+        # "move left 45 degrees" — directional + number
+        r"\b(?:move|push|pan|shift)\s+(?:the\s+)?(?:\w+\s+)?(?:left|right|up|down|forward|back)\s+\d+\b",
+        # Generic Atmos keywords — catch-all for NLP fallback
+        r"\batmos\b",
+        r"\b3d\s+(?:pan|panner|position|object)\b",
+        r"\bdolby\b",
+        r"\bsurround\b",
     ],
 }
 
