@@ -21,6 +21,7 @@ from .plugin_control import (
     PluginValidationError,
 )
 from .waves_catalog import scan_waves_plugins
+from .atmos.atmos_integration import handle_atmos_intent
 
 
 def _resolve_logic_app() -> tuple[str, Path]:
@@ -1556,6 +1557,32 @@ end tell
                 raise ValidationError("Missing macro_name")
             return self._handle_run_macro(macro_name)
 
+        if intent == "spatial_audio":
+            raw_text = entities.get("raw_text") or command.get("raw_text", "")
+            track_hint = entities.get("track_hint")
+            track_name = (
+                f"FRTRS_{track_hint.upper().replace(' ', '_')}"
+                if track_hint
+                else "FRTRS_ATMOS_OBJ"
+            )
+            result = handle_atmos_intent(str(raw_text), track_name=track_name)
+            if not result.get("matched"):
+                raise ValidationError(
+                    f"Could not parse Atmos command: '{raw_text}'. "
+                    "Try: 'move hi hat overhead', 'enable binaural mode', "
+                    "'spread strings out wide'"
+                )
+            if result.get("needs_value"):
+                return result["clarification"]
+            inner = result.get("result", {})
+            if isinstance(inner, dict) and inner.get("error"):
+                raise ValidationError(f"Atmos control error: {inner['error']}")
+            param = result.get("param_key", "")
+            value = result.get("value")
+            track = result.get("track", track_name)
+            value_str = f"{value:.3f}" if isinstance(value, (int, float)) else str(value)
+            return f"Atmos: set {param}={value_str} on {track}"
+
         raise ValidationError(f"Unsupported intent: {intent}")
 
     def execute(self, command: dict[str, Any]) -> str:
@@ -1581,4 +1608,23 @@ class FakeLogicBridge(CommandExecutor):
     """Test executor that does not require Logic Pro X."""
 
     def execute(self, command: dict[str, Any]) -> str:
+        intent = command.get("intent", "")
+        if intent == "spatial_audio":
+            entities = command.get("entities", {})
+            raw_text = entities.get("raw_text") or command.get("raw_text", "")
+            track_hint = entities.get("track_hint")
+            track_name = (
+                f"FRTRS_{track_hint.upper().replace(' ', '_')}"
+                if track_hint
+                else "FRTRS_ATMOS_OBJ"
+            )
+            parsed = handle_atmos_intent(str(raw_text), track_name=track_name)
+            if not parsed.get("matched"):
+                return f"Atmos: unrecognised command '{raw_text}'"
+            if parsed.get("needs_value"):
+                return parsed.get("clarification", "Needs a value")
+            param = parsed.get("param_key", "")
+            value = parsed.get("value")
+            value_str = f"{value:.3f}" if isinstance(value, (int, float)) else str(value)
+            return f"Atmos[dry-run]: set {param}={value_str} on {track_name}"
         return f"Would execute: {command}"

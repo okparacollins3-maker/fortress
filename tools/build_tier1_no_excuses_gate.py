@@ -2,11 +2,28 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 import sys
 
 
-ROOT = Path(__file__).resolve().parent.parent
+def _find_repo_root() -> Path:
+    try:
+        r = subprocess.run(
+            ["git", "rev-parse", "--git-common-dir"],
+            capture_output=True, text=True, cwd=Path(__file__).parent,
+        )
+        if r.returncode == 0:
+            d = Path(r.stdout.strip())
+            if not d.is_absolute():
+                d = (Path(__file__).parent / d).resolve()
+            return d.parent
+    except Exception:
+        pass
+    return Path(__file__).resolve().parent.parent
+
+
+ROOT = _find_repo_root()
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

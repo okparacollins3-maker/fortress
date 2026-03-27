@@ -186,3 +186,7 @@
 {"timestamp": 1773955422.600331, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
 {"timestamp": 1773961191.228864, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
 {"timestamp": 1773961323.2462862, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1774604875.8601532, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1774605084.0467489, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1774605249.376698, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}
+{"timestamp": 1774624656.254414, "plugin": "H-Reverb", "parameter": "mix", "value": 50.0, "method": "au_parameter", "success": true, "error": null}

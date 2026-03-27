@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 from collections import Counter
 from dataclasses import dataclass
@@ -9,7 +10,26 @@ from pathlib import Path
 from typing import Any
 
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+def _find_repo_root() -> Path:
+    """Return the main repository root, resolving git worktrees correctly."""
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--git-common-dir"],
+            capture_output=True,
+            text=True,
+            cwd=Path(__file__).parent,
+        )
+        if result.returncode == 0:
+            common_dir = Path(result.stdout.strip())
+            if not common_dir.is_absolute():
+                common_dir = (Path(__file__).parent / common_dir).resolve()
+            return common_dir.parent
+    except Exception:
+        pass
+    return Path(__file__).resolve().parents[2]
+
+
+REPO_ROOT = _find_repo_root()
 CORPUS_INDEX_PATH = REPO_ROOT / "research/waves_manual_corpus_index.json"
 EXPLICIT_MAP_PATH = REPO_ROOT / "data/waves_explicit_theory_map.json"
 STRATEGY_MAP_PATH = REPO_ROOT / "data/waves_strategy_map.json"
