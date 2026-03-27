@@ -157,13 +157,18 @@ def run_interactive() -> int:
                 val    = atmos_result["value"]
                 track  = atmos_result.get("track", "")
                 status = atmos_result.get("result", {})
-                ok     = status.get("ok", False) if isinstance(status, dict) else False
+                ok     = (status.get("ok") or status.get("success")) if isinstance(status, dict) else False
                 if ok:
-                    show_success(f"[ATMOS] {param} → {val:.3f}  (track: {track})")
+                    note = f"  [{status.get('note')}]" if isinstance(status, dict) and status.get("note") else ""
+                    show_success(f"[ATMOS] {param} → {val:.3f}  (track: {track}){note}")
                 else:
-                    err = status.get("error", "unknown error") if isinstance(status, dict) else str(status)
+                    err  = status.get("error", "unknown error") if isinstance(status, dict) else str(status)
+                    hint = status.get("hint", "") if isinstance(status, dict) else ""
                     show_error(f"[ATMOS] {param} set attempted but: {err}")
-                    show_tip("Is Logic Pro open with an Atmos project loaded?")
+                    if hint:
+                        show_tip(f"To fix: {hint}")
+                    else:
+                        show_tip("Is Logic Pro open with an Atmos project loaded?")
             print()
             continue
         # ── end Atmos handler ─────────────────────────────────────────────────

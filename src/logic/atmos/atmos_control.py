@@ -82,10 +82,17 @@ AU_PARAM = {
 # IMPORTANT: Logic Pro blocks AXChildren() — navigation uses uiElements() instead.
 # _path_to_navigation() converts these strings to JXA uiElements() chains.
 AX_PATHS = {
-    # Atmos renderer window (window[0] = "Master")
-    "binaural_mode":      "window[0] > child[6] > child[0]",   # AXCheckBox, desc="toggle button"  value 0/1
-    "monitor_format":     "window[0] > child[6] > child[1]",   # AXButton,   desc="button", shows current renderer name
-    "renderer_bypass":    "window[0] > child[5]",               # AXButton,   desc="bypass" — power toggle
+    # Atmos renderer plugin window.
+    # These paths are valid when the Dolby Atmos renderer plugin window is open.
+    # If the path fails at runtime, _set_ax_param() auto-retries with dynamic search.
+    # To open the renderer: click the "Dolby Atmos" plugin slot on the Master bus.
+    #
+    # Paths are stored as None here — dynamic search handles them at runtime.
+    # When you probe new paths with ax_mapper.py --live, call patch_ax_path() to
+    # update them permanently without editing this file.
+    "binaural_mode":      None,   # AXCheckBox, desc="toggle button" — inside renderer plugin GUI
+    "monitor_format":     None,   # AXButton — Apple/Binaural renderer toggle — inside renderer plugin GUI
+    "renderer_bypass":    None,   # AXButton, desc="bypass" — plugin bypass button
 
     # Track channel strip (window[1], position depends on track count — find by desc)
     "track_panner_area":  "window[1] > child[6] > child[0] > child[3] > child[0] > child[0] > child[8]",         # AXLayoutArea, desc="pan"
@@ -199,13 +206,26 @@ PARAM_SPECS: dict[str, ParamSpec] = {
 # ── Dynamic AX search keywords ────────────────────────────────────────────────
 # Used as fallback when AX_PATHS[key] is None — searched in element descriptions.
 AX_SEARCH_QUERIES: dict[str, str] = {
-    "binaural_mode":      "toggle button",     # AXCheckBox with desc "toggle button"
-    "monitor_format":     "apple renderer",    # AXButton showing renderer name
+    # Renderer plugin window elements (Dolby Atmos plugin must be open)
+    "binaural_mode":      "binaural",          # AXCheckBox or AXButton in renderer GUI
+    "monitor_format":     "renderer",          # AXButton showing renderer name (Apple/Binaural)
     "renderer_bypass":    "bypass",            # AXButton, desc="bypass"
+    # Renderer settings
     "loudness_target":    "loudness",          # slider or number field
     "bed_channel_config": "bed",               # popup
     "head_tracking":      "head tracking",     # checkbox
     "codec_output":       "codec",             # popup
+}
+
+# Human-readable precondition hints — shown when set_param fails for AX params
+AX_PRECONDITIONS: dict[str, str] = {
+    "binaural_mode":      "Open the Dolby Atmos renderer plugin window (click its slot on the Master bus)",
+    "monitor_format":     "Open the Dolby Atmos renderer plugin window",
+    "renderer_bypass":    "Open the Dolby Atmos renderer plugin window",
+    "loudness_target":    "Open the Dolby Atmos renderer plugin window → Loudness tab",
+    "bed_channel_config": "Open the Dolby Atmos renderer plugin window → Settings",
+    "head_tracking":      "Open the Dolby Atmos renderer plugin window → Settings",
+    "codec_output":       "Open the Dolby Atmos renderer plugin window → Output tab",
 }
 
 # ── Process names for the renderer ───────────────────────────────────────────
@@ -227,6 +247,28 @@ RENDERER_PROCESS_NAMES = [
 JXA_PANNER_CLICK = """
 function tryGet(fn, fb) {{ try {{ return fn(); }} catch(e) {{ return fb; }} }}
 
+// Depth-limited AXLayoutArea search — stops at depth 5 to stay fast.
+// AXLayoutArea with "pan" in description = the 3D panner canvas.
+function searchForPanner(el, depth) {{
+    if (depth < 0) return null;
+    var role = tryGet(function(){{ return el.role(); }}, "") || "";
+    var desc = tryGet(function(){{ return el.description(); }}, "") || "";
+    var descL = desc.toLowerCase();
+    if (role === "AXLayoutArea" && (descL.indexOf("pan") !== -1 || descL === "pan")) {{
+        return el;
+    }}
+    // Only recurse into containers that are likely to hold the panner
+    if (role === "AXWindow" || role === "AXGroup" || role === "AXSplitGroup" ||
+        role === "AXScrollArea" || role === "AXLayoutArea" || role === "") {{
+        var cs = tryGet(function(){{ return el.uiElements(); }}, []);
+        for (var i = 0; i < cs.length; i++) {{
+            var found = searchForPanner(cs[i], depth - 1);
+            if (found) return found;
+        }}
+    }}
+    return null;
+}}
+
 var se = Application("System Events");
 var target = null;
 try {{
@@ -237,43 +279,24 @@ if (!target) {{
     JSON.stringify({{error: "Logic Pro not found"}});
 }} else {{
     try {{
-        // Find the 3D panner layout area by description
         var pannerEl = null;
-        var wins = target.windows();
-        for (var w = 0; w < wins.length && !pannerEl; w++) {{
-            var kids = tryGet(function(){{ return wins[w].uiElements(); }}, []);
-            function searchForPanner(el, depth) {{
-                if (depth < 0) return null;
-                var desc = tryGet(function(){{ return el.description(); }}, "");
-                var role = tryGet(function(){{ return el.role(); }}, "");
-                if (role === "AXLayoutArea" && (desc.toLowerCase().includes("pan") || desc === "pan")) {{
-                    return el;
-                }}
-                var cs = tryGet(function(){{ return el.uiElements(); }}, []);
-                for (var i = 0; i < cs.length; i++) {{
-                    var found = searchForPanner(cs[i], depth - 1);
-                    if (found) return found;
-                }}
-                return null;
-            }}
-            for (var k = 0; k < kids.length && !pannerEl; k++) {{
-                pannerEl = searchForPanner(kids[k], 10);
-            }}
+        // Only check the first 2 windows (main window + any floating window)
+        var wins = tryGet(function(){{ return target.windows(); }}, []);
+        var maxWins = Math.min(wins.length, 2);
+        for (var w = 0; w < maxWins && !pannerEl; w++) {{
+            pannerEl = searchForPanner(wins[w], 5);
         }}
 
         if (!pannerEl) {{
-            JSON.stringify({{error: "3D panner area not found — make sure the channel strip is visible"}});
+            JSON.stringify({{error: "3D panner area not found — open the channel strip inspector and select a Dolby Atmos track"}});
         }} else {{
-            // Get bounding box and compute target pixel coordinates
             var pos  = tryGet(function(){{ return pannerEl.position(); }}, [0, 0]);
             var size = tryGet(function(){{ return pannerEl.size(); }}, [100, 100]);
             var px = pos[0] + (({nx}) * size[0]);
             var py = pos[1] + (({ny}) * size[1]);
-
-            // Click at the calculated position
             se.click({{at: [px, py]}});
             JSON.stringify({{
-                success: true,
+                ok: true,
                 nx: {nx}, ny: {ny},
                 px: Math.round(px), py: Math.round(py),
                 area_pos: pos, area_size: size
@@ -304,33 +327,45 @@ if (!target) {{
         var wantRole = "{ax_role}";   // e.g. "AXCheckBox", "AXButton", "" = any
         var found = null;
 
+        var searched = 0;
+        var MAX_NODES = 800;   // Abort after ~800 nodes to prevent timeout
+
         function search(el, depth) {{
-            if (depth < 0 || found) return;
-            var desc  = tryGet(function(){{ return el.description(); }}, "");
-            var title = tryGet(function(){{ return el.title(); }}, "");
-            var ident = tryGet(function(){{ return el.identifier(); }}, "");
-            var role  = tryGet(function(){{ return el.role(); }}, "");
-            var hit = desc.toLowerCase().includes(query) ||
-                      title.toLowerCase().includes(query) ||
-                      ident.toLowerCase().includes(query);
+            if (depth < 0 || found || searched > MAX_NODES) return;
+            searched++;
+            var desc  = tryGet(function(){{ return el.description(); }}, "") || "";
+            var title = tryGet(function(){{ return el.title(); }}, "") || "";
+            var ident = tryGet(function(){{ return el.identifier(); }}, "") || "";
+            var role  = tryGet(function(){{ return el.role(); }}, "") || "";
+            var hit = desc.toLowerCase().indexOf(query) !== -1 ||
+                      title.toLowerCase().indexOf(query) !== -1 ||
+                      ident.toLowerCase().indexOf(query) !== -1;
             if (hit && (!wantRole || role === wantRole)) {{
                 found = el;
                 return;
             }}
+            // Prune: skip huge scroll areas and known non-containers
+            if (role === "AXScrollBar" || role === "AXStaticText" ||
+                role === "AXImage" || role === "AXSeparator") return;
             var kids = tryGet(function(){{ return el.uiElements(); }}, []);
-            for (var i = 0; i < kids.length; i++) search(kids[i], depth - 1);
+            for (var i = 0; i < kids.length && !found; i++) search(kids[i], depth - 1);
         }}
 
-        var wins = target.windows();
-        for (var w = 0; w < wins.length && !found; w++) search(wins[w], 12);
+        // Search first 2 windows at depth 7 — fast enough without timeout
+        var wins = tryGet(function(){{ return target.windows(); }}, []);
+        var maxW = Math.min(wins.length, 2);
+        for (var w = 0; w < maxW && !found; w++) search(wins[w], 7);
 
         if (!found) {{
-            JSON.stringify({{error: "Element not found for query: {search_query}"}});
+            var msg = searched >= MAX_NODES
+                ? "Element not found for query: {search_query} (node limit reached — open the plugin window first)"
+                : "Element not found for query: {search_query}";
+            JSON.stringify({{error: msg, searched: searched}});
         }} else {{
             found.actions.byName("AXPress").perform();
             var val = tryGet(function(){{ return String(found.value()); }}, "");
             JSON.stringify({{
-                success: true,
+                ok: true,
                 query: "{search_query}",
                 desc: tryGet(function(){{ return found.description(); }}, ""),
                 role: tryGet(function(){{ return found.role(); }}, ""),
@@ -505,10 +540,10 @@ def _expand_jxa_template(template: str, **kwargs) -> str:
     return result
 
 
-def _run_jxa(script: str) -> dict:
+def _run_jxa(script: str, timeout: int = 15) -> dict:
     result = subprocess.run(
         ["osascript", "-l", "JavaScript", "-e", script],
-        capture_output=True, text=True, timeout=10
+        capture_output=True, text=True, timeout=timeout
     )
     raw = result.stdout.strip()
     if not raw:
@@ -789,12 +824,59 @@ def _get_au_param(spec: ParamSpec, track_name: str) -> dict:
     return _run_jxa(script)
 
 
+def _quick_window_check(keywords: list[str]) -> bool:
+    """
+    Fast check: does any Logic window title contain one of the keywords?
+    Uses a single osascript call with no deep traversal.
+    Returns True if a matching window is found (plugin window is open).
+    """
+    kw_json = json.dumps([k.lower() for k in keywords])
+    script = f"""
+    function tryGet(fn, fb) {{ try {{ return fn(); }} catch(e) {{ return fb; }} }}
+    var se = Application("System Events");
+    var byBundle = se.processes.whose({{bundleIdentifier: {{_equals: "com.apple.logic10"}}}});
+    if (byBundle.length === 0) {{ JSON.stringify({{found: false}}); }}
+    else {{
+        var proc = byBundle[0];
+        var wins = tryGet(function(){{ return proc.windows(); }}, []);
+        var keywords = {kw_json};
+        for (var w = 0; w < wins.length; w++) {{
+            var title = tryGet(function(){{ return wins[w].title(); }}, "") || "";
+            var titleL = title.toLowerCase();
+            for (var k = 0; k < keywords.length; k++) {{
+                if (titleL.indexOf(keywords[k]) !== -1) {{
+                    JSON.stringify({{found: true, window: title}});
+                    break;
+                }}
+            }}
+        }}
+        JSON.stringify({{found: false}});
+    }}
+    """
+    result = _run_jxa(script, timeout=5)
+    return bool(result.get("found"))
+
+
 def _set_ax_param(spec: ParamSpec, raw_value: float) -> dict:
     """Set a parameter via AX tree on the renderer process."""
-    # If no fixed path, fall back to dynamic search by element description
+    # If no fixed path, use dynamic search by element description
     if not spec.ax_path:
-        # Look up the best search keyword for this param
         param_key = next((k for k, s in PARAM_SPECS.items() if s is spec), None)
+
+        # Fast pre-check: if this param needs the renderer plugin window open,
+        # verify it's visible before doing a slow AX tree traversal.
+        if param_key in AX_PRECONDITIONS:
+            plugin_open = _quick_window_check(
+                ["dolby atmos", "atmos renderer", "atmos master", "dolby"]
+            )
+            if not plugin_open:
+                hint = AX_PRECONDITIONS[param_key]
+                return {
+                    "error": f"Dolby Atmos renderer plugin window not found",
+                    "hint":  hint,
+                    "ok":    False,
+                }
+
         search_kw = (
             AX_SEARCH_QUERIES.get(param_key or "")
             or spec.name.lower().split()[0]
@@ -860,9 +942,12 @@ def _set_ax_param(spec: ParamSpec, raw_value: float) -> dict:
             if fallback_result.get("ok") or fallback_result.get("success"):
                 fallback_result["note"] = f"used dynamic search fallback (hard path failed: {err[:60]})"
                 return fallback_result
-            # Return original error with fallback note
+            # Return original error with fallback note + precondition hint
+            param_key_final = next((k for k, s in PARAM_SPECS.items() if s is spec), None)
             result["fallback_error"] = fallback_result.get("error", "fallback also failed")
             result["fallback_tried"] = search_kw
+            if param_key_final and param_key_final in AX_PRECONDITIONS:
+                result["hint"] = AX_PRECONDITIONS[param_key_final]
 
     return result
 
