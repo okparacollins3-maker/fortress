@@ -29,10 +29,26 @@ class AUAtmosBackend:
 
     def __init__(self, project_root: Path | None = None) -> None:
         if project_root is None:
-            project_root = Path(__file__).resolve().parents[4]
+            project_root = self._find_project_root()
         self.project_root = project_root
         self.source_path = self.project_root / "tools" / self.SOURCE_NAME
         self.binary_path = self.project_root / "runtime" / "bin" / self.BINARY_NAME
+
+    @staticmethod
+    def _find_project_root() -> Path:
+        """
+        Walk upward from this file to find the Fortress project root.
+        The root is identified by containing 'runtime/bin' or 'main.py'.
+        Handles both normal layout and git worktree layout.
+        """
+        here = Path(__file__).resolve()
+        # Walk up to 8 levels to handle deep worktree paths like
+        # .claude/worktrees/nice-borg/src/logic/atmos/au_atmos_backend.py
+        for ancestor in [here, *here.parents[:8]]:
+            if (ancestor / "main.py").exists() or (ancestor / "runtime").exists():
+                return ancestor
+        # Fallback: 4 levels up (original behaviour)
+        return here.parents[4]
 
     # ── Build management ──────────────────────────────────────────────────────
 
