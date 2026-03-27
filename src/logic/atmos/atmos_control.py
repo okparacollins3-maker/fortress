@@ -1051,3 +1051,105 @@ if __name__ == "__main__":
             backend_str = spec.backend.name
             path_info   = spec.ax_path or spec.jxa_lane or f"AU param {spec.param_id}"
             print(f"  {key:<25} [{backend_str}]  {path_info}")
+
+
+# ── Project setup helper ───────────────────────────────────────────────────────
+
+JXA_ENABLE_ATMOS = """
+function tryGet(fn, fb) { try { return fn(); } catch(e) { return fb; } }
+
+var se    = Application("System Events");
+var Logic = Application("Logic Pro X");
+
+var proc = se.processes.whose({bundleIdentifier: {_equals: "com.apple.logic10"}})[0];
+
+// Step 1: bring Logic to front
+proc.frontmost = true;
+delay(0.5);
+
+// Step 2: open File > Project Settings > Audio via menu
+var menuBar = proc.menuBars()[0];
+var fileMenu = menuBar.menuBarItems.byName("File");
+fileMenu.click();
+delay(0.3);
+var projSettings = fileMenu.menus()[0].menuItems.byName("Project Settings");
+projSettings.click();
+delay(0.3);
+var audioItem = projSettings.menus()[0].menuItems.byName("Audio...");
+audioItem.click();
+delay(1.0);
+
+// Step 3: look for Spatial Audio section
+var wins = proc.windows();
+var settingsWin = null;
+for (var w = 0; w < wins.length; w++) {
+    var t = tryGet(function(){ return wins[w].title(); }, "") || "";
+    if (t.toLowerCase().indexOf("project settings") !== -1 || t.toLowerCase().indexOf("audio") !== -1) {
+        settingsWin = wins[w];
+        break;
+    }
+}
+
+if (!settingsWin) {
+    JSON.stringify({ok: false, error: "Could not open Project Settings > Audio"});
+} else {
+    JSON.stringify({ok: true, note: "Project Settings > Audio opened — set Spatial Audio to Dolby Atmos manually if not already done"});
+}
+"""
+
+
+def setup_atmos_project() -> dict:
+    """
+    Check if Logic has Dolby Atmos enabled. If not, open Project Settings > Audio
+    so the user can enable it. Returns status dict.
+
+    Full manual steps once the dialog opens:
+      1. Set "Spatial Audio" dropdown to "Dolby Atmos"
+      2. Logic will add the Atmos renderer track automatically
+      3. Click the "Dolby Atmos" plugin slot on the Master bus to open the renderer GUI
+      4. Then all binaural/monitor/loudness params become controllable
+    """
+    # Quick check — are any Atmos elements already present?
+    already_open = _quick_window_check(["dolby atmos", "atmos renderer", "atmos"])
+    if already_open:
+        return {
+            "ok":   True,
+            "note": "Dolby Atmos renderer window already open — all params ready",
+        }
+
+    # Try to open Project Settings > Audio
+    result = _run_jxa(JXA_ENABLE_ATMOS, timeout=10)
+    if result.get("ok"):
+        result["next_steps"] = [
+            "1. In Project Settings > Audio, set 'Spatial Audio' to 'Dolby Atmos'",
+            "2. Close the dialog — Logic adds the Atmos renderer track automatically",
+            "3. In the Mixer, click the 'Dolby Atmos' plugin slot on the Master bus",
+            "4. The renderer plugin window opens — all 16 Atmos params are now live",
+        ]
+    return result
+
+
+def check_atmos_ready() -> dict:
+    """
+    Return a readiness dict describing what's available right now.
+    Checks Logic state without making any changes.
+    """
+    renderer_open = _quick_window_check(["dolby atmos", "atmos renderer"])
+    panner_likely = _quick_window_check(["inspector", "tracks"])  # very rough proxy
+
+    return {
+        "renderer_plugin_open": renderer_open,
+        "params_available": {
+            "x_position":      "always (canvas click)",
+            "y_position":      "always (canvas click)",
+            "z_position":      "always (JXA automation)",
+            "spread":          "always (JXA automation)",
+            "lfe_enable":      "always (JXA automation)",
+            "binaural_mode":   "requires renderer window open" if not renderer_open else "ready",
+            "monitor_format":  "requires renderer window open" if not renderer_open else "ready",
+            "loudness_target": "requires renderer window open" if not renderer_open else "ready",
+            "head_tracking":   "requires renderer window open" if not renderer_open else "ready",
+            "bed_channel_config": "requires renderer window open" if not renderer_open else "ready",
+        },
+        "hint": None if renderer_open else "Run setup_atmos_project() or open the Dolby Atmos plugin window manually",
+    }
